@@ -60,14 +60,14 @@ h1{font-size:22px;font-weight:600;margin:0 0 4px}
 <div class="col">
 <div class="lab">Fish per kg of seafood</div>
 <div class="b src"><b>Fish share of seafood, by mass</b>0.527 (US); 0.928 Latvia; 0.732 EU; 0.724 World<span class="s">FAO (2026), items 2761 to 2764 over 2960, own arithmetic</span><span class="c">row 10 (I10:K10); Dataset r162:r165</span></div>
-<div class="b asm"><b>Mean live mass per fish</b>0.543 to 1.901 kg (US and NC); Latvia 0.030 to 0.313; EU 0.176 to 0.487; World 0.119 to 0.196<span class="s">Own arithmetic; Dataset locator points to FS-02.md section 2</span><span class="c">row 13 (I13:K13); Dataset r174:r183</span></div>
+<div class="b asm"><b>Mean live mass per fish</b>0.543 to 1.901 kg (US and NC); Latvia 0.028 to 0.313; EU 0.177 to 0.483; World 0.119 to 0.196<span class="s">Own arithmetic on Mood and Brooke (2024) for World, EUMOFA (2025) Table 9, p. 47 for the EU, the NFI 2023 list for the US and NC, and EUMOFA (2026b) for Latvia</span><span class="c">row 13 (I13:K13); Dataset r174:r183</span></div>
 <div class="a">&darr;</div>
 <div class="b grow"><b>Fish per kg of seafood eaten</b>0.277 / 0.519 / 0.971 = fish share &divide; mass. Low uses the high mass, high uses the low mass<span class="c">row 20: I20 = I10/K13; K20 = K10/I13</span></div>
 </div>
 </div>
 <div class="a">&darr; multiply the three: visitor-days &times; seafood per visitor-day &times; fish per kg</div>
 <div class="row g1">
-<div class="b res"><b>Fish killed, US</b>398 million / 1.99 billion / 9.97 billion = tourist-days &times; seafood per visitor-day &times; fish per kg. Central = square root of low &times; high<span class="c">I29 = I8*I9/365*(I15*I11+1-I15)*I10/K13; J29 = SQRT(I29*K29); K29 mirrors I29 with I13</span><span class="s">Same row gives NC 13.1 million (D29), Latvia 60.2 million (G29), EU 5.10 billion (M29). Row 29 restates rows 19 and 20 inside one formula; it does not reference them.</span></div>
+<div class="b res"><b>Fish killed, US</b>398 million / 1.99 billion / 9.97 billion = tourist-days &times; seafood per visitor-day &times; fish per kg. Central = square root of low &times; high<span class="c">I29 = I8*I9/365*(I15*I11+1-I15)*I10/K13; J29 = SQRT(I29*K29); K29 mirrors I29 with I13</span><span class="s">Same row gives NC 13.1 million (D29), Latvia 62.3 million (G29), EU 5.10 billion (M29). Row 29 restates rows 19 and 20 inside one formula; it does not reference them.</span></div>
 </div>
 
 <div class="h">Part 2. World chain (columns O:Q), low / central / high</div>
@@ -83,12 +83,12 @@ h1{font-size:22px;font-weight:600;margin:0 0 4px}
 <div class="a">&darr; split into three parts</div>
 <div class="row g3">
 <div class="b"><b>US part</b>Overnight days 9.14 billion &times; US kg per day = 1.13 / 1.68 / 8.08 billion kg<br>&times; US fish per kg = 0.31 / 0.87 / 7.85 billion fish<span class="c">row 21 = Calc_TD!I7:K7 * I19:K19; row 23 = O21*I20</span></div>
-<div class="b"><b>EU part</b>Overnight days 5.79 billion &times; EU kg per day = 0.70 / 0.95 / 3.67 billion kg<br>&times; EU fish per kg = 1.05 / 2.37 / 15.27 billion fish<span class="c">row 22 = Calc_TD!L7:N7 * L19:N19; row 24 = O22*L20</span></div>
+<div class="b"><b>EU part</b>Overnight days 5.79 billion &times; EU kg per day = 0.70 / 0.95 / 3.67 billion kg<br>&times; EU fish per kg = 1.06 / 2.37 / 15.18 billion fish<span class="c">row 22 = Calc_TD!L7:N7 * L19:N19; row 24 = O22*L20</span></div>
 <div class="b"><b>Rest of world</b>World kg minus US kg minus EU kg, &times; World fish per kg (3.69 / 4.74 / 6.08)<span class="c">inside O29: (... - O21 - O22) * O20; O20 = O10/Q13</span></div>
 </div>
 <div class="a">&darr;</div>
 <div class="row g1">
-<div class="b res"><b>Fish killed, World</b>6.39 billion / 21.27 billion / 70.80 billion<span class="c">O29 = (O8*O16*(O18+(O11-5)*(O18-O17))/O18 - O21 - O22)*O20 + O23 + O24; Q29 same in column Q; P29 = SQRT(O29*Q29)</span><span class="s">The central is the midpoint of O29 and Q29. The central cells P21:P24 are shown but feed nothing.</span></div>
+<div class="b res"><b>Fish killed, World</b>6.40 billion / 21.27 billion / 70.71 billion<span class="c">O29 = (O8*O16*(O18+(O11-5)*(O18-O17))/O18 - O21 - O22)*O20 + O23 + O24; Q29 same in column Q; P29 = SQRT(O29*Q29)</span><span class="s">The central is the midpoint of O29 and Q29. The central cells P21:P24 are shown but feed nothing.</span></div>
 </div>
 
 <div class="h">Part 3. After the chain</div>
@@ -96,7 +96,7 @@ h1{font-size:22px;font-weight:600;margin:0 0 4px}
 <div class="b asm"><b>Species split</b>100% fish<span class="c">row 40 = row 29 &times; share; Dataset r1277</span></div>
 <div class="b"><b>Output block</b>One line per species group<span class="c">Calc_FS-02!G61:U61</span></div>
 <div class="b"><b>Rollup</b>Category row and species row; World central in column T<span class="c">Rollup!G9:U9; Rollup!G190:U190</span></div>
-<div class="b src"><b>Checks on the sheet</b>World central is 0.172 of 124 billion farmed fish killed (Mood et al., 2023). Arithmetic-midpoint version: 12.17 billion<span class="c">P31 = P29/P14; Dataset r166:r168; P30</span></div>
+<div class="b src"><b>Checks on the sheet</b>World central is 0.172 of 124 billion farmed fish killed (Mood et al., 2023). Arithmetic-midpoint version: 12.18 billion<span class="c">P31 = P29/P14; Dataset r166:r168; P30</span></div>
 </div>
 <div class="lg">
 <span><i style="background:var(--src);border:1px solid var(--src-b)"></i>From a published source</span>
