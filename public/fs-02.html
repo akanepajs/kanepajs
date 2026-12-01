@@ -28,6 +28,12 @@ h1{font-size:22px;font-weight:600;margin:0 0 4px}
 .w .lg{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;font-size:12px;color:var(--tx2)}
 .w .lg span{display:inline-flex;align-items:center;gap:6px}
 .w .lg i{display:inline-block;width:22px;height:12px;border-radius:3px}
+.w .br{display:grid;grid-template-columns:0.8fr 1.3fr 1.3fr;gap:10px;align-items:stretch}
+.w .col{display:flex;flex-direction:column;gap:8px;border:1px dashed var(--line);border-radius:10px;padding:8px}
+.w .col .a{margin:0}
+.w .lab{font-size:12px;color:var(--tx2);font-weight:600}
+.w .grow{margin-top:auto}
+@media (max-width:720px){.w .br{grid-template-columns:1fr}}
 .g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g3w{grid-template-columns:1fr 1fr 1.2fr}.g1{grid-template-columns:1fr}
 @media (max-width:720px){.g4,.g3,.g3w{grid-template-columns:1fr}}
 </style>
@@ -38,25 +44,30 @@ h1{font-size:22px;font-weight:600;margin:0 0 4px}
 <p class="sub">Animals in tourism. Draft for internal review, 1 December 2026. Cell references are to sheet Calc_FS-02 of the master workbook.</p>
 <div class="w">
 <div class="h" style="margin-top:0">Part 1. Regional chain (NC C:E, Latvia F:H, US I:K, EU L:N). US values shown as low / central / high</div>
-<div class="row g4">
-<div class="b"><b>Tourist-days per year</b>11.62 billion (US, one value)<span class="c">Calc_FS-02!I8:K8 = Calc_TD!I6:K6</span></div>
+<div class="br">
+<div class="col">
+<div class="lab">Visitor-days</div>
+<div class="b grow"><b>Tourist-days per year</b>11.62 billion (US, one value)<span class="c">Calc_FS-02!I8:K8 = Calc_TD!I6:K6</span></div>
+</div>
+<div class="col">
+<div class="lab">Seafood per visitor-day</div>
 <div class="b src"><b>Seafood supply per person</b>23.74 kg live weight per year. NC reads the US value<span class="s">FAO (2026), Food Balance Sheets, item 2960</span><span class="c">row 9 (I9:K9); Dataset r103:r106</span></div>
 <div class="b src"><b>Marine-visitor share (m)</b>0.30 / 0.458 / 0.70<span class="s">US: Teh et al. (2026) p. 8. LV, EU: Eurostat coastal nights. NC: Visit North Carolina</span><span class="c">row 15 (I15:K15); Dataset r110:r117</span></div>
 <div class="b src"><b>Consumption factor (f)</b>4 / 5 / 19: a marine visitor eats f times the local rate. World value used everywhere<span class="s">Teh et al. (2026) p. 9</span><span class="c">row 11 (I11:K11); Dataset r107:r109</span></div>
-</div>
 <div class="a">&darr;</div>
-<div class="row g1">
-<div class="b"><b>Seafood eaten per visitor-day</b>0.124 / 0.184 / 0.885 kg = supply &divide; 365 &times; (m &times; f + 1 &minus; m)<span class="c">row 19 (I19:K19) = I9/365*(I15*I11+1-I15)</span></div>
+<div class="b grow"><b>Seafood eaten per visitor-day</b>0.124 / 0.184 / 0.885 kg = supply &divide; 365 &times; (m &times; f + 1 &minus; m)<span class="c">row 19 (I19:K19) = I9/365*(I15*I11+1-I15)</span></div>
 </div>
-<div class="a">&darr;</div>
-<div class="row g3w">
+<div class="col">
+<div class="lab">Fish per kg of seafood</div>
 <div class="b src"><b>Fish share of seafood, by mass</b>0.527 (US); 0.928 Latvia; 0.732 EU; 0.724 World<span class="s">FAO (2026), items 2761 to 2764 over 2960, own arithmetic</span><span class="c">row 10 (I10:K10); Dataset r162:r165</span></div>
 <div class="b asm"><b>Mean live mass per fish</b>0.543 to 1.901 kg (US and NC); Latvia 0.030 to 0.313; EU 0.176 to 0.487; World 0.119 to 0.196<span class="s">Own arithmetic; Dataset locator points to FS-02.md section 2</span><span class="c">row 13 (I13:K13); Dataset r174:r183</span></div>
-<div class="b"><b>Fish per kg of seafood eaten</b>0.277 / 0.519 / 0.971 = fish share &divide; mass. Low uses the high mass, high uses the low mass<span class="c">row 20: I20 = I10/K13; K20 = K10/I13</span></div>
-</div>
 <div class="a">&darr;</div>
+<div class="b grow"><b>Fish per kg of seafood eaten</b>0.277 / 0.519 / 0.971 = fish share &divide; mass. Low uses the high mass, high uses the low mass<span class="c">row 20: I20 = I10/K13; K20 = K10/I13</span></div>
+</div>
+</div>
+<div class="a">&darr; multiply the three: visitor-days &times; seafood per visitor-day &times; fish per kg</div>
 <div class="row g1">
-<div class="b res"><b>Fish killed, US</b>398 million / 1.99 billion / 9.97 billion. Central = square root of low &times; high<span class="c">I29 = I8*I9/365*(I15*I11+1-I15)*I10/K13; J29 = SQRT(I29*K29); K29 mirrors I29 with I13</span><span class="s">Same row gives NC 13.1 million (D29), Latvia 60.2 million (G29), EU 5.10 billion (M29). Row 29 restates rows 19 and 20 inside one formula; it does not reference them.</span></div>
+<div class="b res"><b>Fish killed, US</b>398 million / 1.99 billion / 9.97 billion = tourist-days &times; seafood per visitor-day &times; fish per kg. Central = square root of low &times; high<span class="c">I29 = I8*I9/365*(I15*I11+1-I15)*I10/K13; J29 = SQRT(I29*K29); K29 mirrors I29 with I13</span><span class="s">Same row gives NC 13.1 million (D29), Latvia 60.2 million (G29), EU 5.10 billion (M29). Row 29 restates rows 19 and 20 inside one formula; it does not reference them.</span></div>
 </div>
 
 <div class="h">Part 2. World chain (columns O:Q), low / central / high</div>
