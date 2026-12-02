@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SR-02 current calculation trace</title>
+<style>
+:root { --font-mono: Consolas, monospace; --text-primary: #1f1f1d; --text-secondary: #5f5e5a; --border-strong: #b4b2a9; }
+body { margin: 24px auto; max-width: 1032px; padding: 0 24px; background: white; color: var(--text-primary); font-family: system-ui, sans-serif; }
+h1 { margin: 0 0 4px; font-size: 24px; }
+p { margin: 0 0 12px; color: var(--text-secondary); font-size: 14px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.w{--calc:#f1efe8;--calc-b:#b4b2a9;--src:#e1f5ee;--src-b:#0f6e56;--asm:#faeeda;--asm-b:#854f0b;--res:#eeedfe;--res-b:#534ab7;--ink:#1f1f1d;--ink2:#5f5e5a;font-size:13px;line-height:1.45;padding:8px 0}
+[data-mode="dark"] .w{--calc:#2c2c2a;--calc-b:#5f5e5a;--src:#04342c;--src-b:#5dcaa5;--asm:#412402;--asm-b:#ef9f27;--res:#26215c;--res-b:#afa9ec;--ink:#ecebe6;--ink2:#b4b2a9}
+.w .b{border:1px solid var(--calc-b);border-radius:8px;padding:8px 10px;background:var(--calc);color:var(--ink)}
+.w .b b{display:block;font-weight:500;font-size:14px}
+.w .src{background:var(--src);border-color:var(--src-b)}
+.w .asm{background:var(--asm);border:1px dashed var(--asm-b)}
+.w .res{background:var(--res);border:1.5px solid var(--res-b)}
+.w .c{display:block;font-family:var(--font-mono);font-size:12px;color:var(--ink2);margin-top:3px;overflow-wrap:anywhere}
+.w .a{text-align:center;color:var(--text-secondary);font-size:13px;margin:6px 0}
+.w .h{font-weight:500;font-size:14px;margin:14px 0 8px;color:var(--text-primary)}
+.w .g3{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:10px}
+.w .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.w .col{display:flex;flex-direction:column;gap:7px;border:1px dashed var(--border-strong);border-radius:10px;padding:8px}
+.w .lab{font-size:12px;font-weight:500;color:var(--text-secondary)}
+.w .lg{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:12px;color:var(--text-secondary)}
+.w .lg i{display:inline-block;width:20px;height:11px;border-radius:3px;vertical-align:middle;margin-right:5px}
+
+.w .h { font-size: 15px; font-weight: 650; }
+.w .lab { font-weight: 650; }
+.w .b b { font-weight: 650; }
+.w .w-note { margin: 0 0 8px; }
+.w > .b { margin-bottom: 8px; }
+.w .lg .src i { background:var(--src);border:1px solid var(--src-b); }
+.w .lg .asm i { background:var(--asm);border:1px dashed var(--asm-b); }
+.w .lg .calc i { background:var(--calc);border:1px solid var(--calc-b); }
+.w .lg .res i { background:var(--res);border:1.5px solid var(--res-b); }
+@media (max-width: 720px) {
+  body { margin: 15px auto; padding: 0 14px; }
+  .w .g3, .w .g2 { grid-template-columns: minmax(0, 1fr); }
+}
+</style></head>
+<body><main>
+<h1>Inland recreational fishing by visitors (SR-02)</h1>
+<p>Calculation trace checked 2 December 2026 against the rebuilt workbook. Results are annual fish killed, shown as low / central / high.</p>
+<div class="w">
+<div class="h">1. United States</div>
+<div class="g3"><div class="col"><div class="lab">Fish caught</div>
+<div class="b src"><b>Annual catch in lakes, ponds, and reservoirs</b>2.30 / 3.84 / 6.40 billion fish. Covers the contiguous US. Rivers, streams, and the Great Lakes are outside this catch estimate.<span class="c">I8:K8 · Dataset rows 261–262 · Robertson et al. (2026), p. 452</span></div></div>
+<div class="col"><div class="lab">Share of the catch that dies</div>
+<div class="b calc"><b>Kept share</b>0.308 / 0.349 / 0.396. The bounds round the median of 2,454 survey shares and the mean of 27 state shares.<span class="c">I9:K9 · Dataset rows 263–264 · CreelCat companion, Result!B11:B12 · Sievert et al. (2023)</span></div>
+<div class="b src"><b>Mortality among released fish</b>0.078 / 0.111 / 0.159. The same bounds apply in every jurisdiction.<span class="c">I11:K11 · Dataset rows 265–266 · Hühn and Arlinghaus (2011), p. 141</span></div>
+<div class="b"><b>Share of caught fish that die</b>Kept share + (1 − kept share) × release mortality<span class="c">Example in I38: I9+(1-I9)*I11</span></div></div>
+<div class="col"><div class="lab">Visitor share of fishing days</div>
+<div class="b src"><b>Low bound</b>8% of freshwater fishing days are taken by US residents fishing out of state.<span class="c">I15 · Dataset row 1287 · US Fish and Wildlife Service (2018), Table 2</span></div>
+<div class="b asm"><b>High bound</b>30% assumes additional trips within the same state.<span class="c">K15 · Dataset row 1288</span></div></div></div>
+<div class="a">Catch × share of caught fish that die × visitor share</div>
+<div class="b res"><b>Fish killed per year by visitors in the US</b>66,603,584 / 250,840,613 / 944,709,120<span class="c">I38 = I8*(I9+(1-I9)*I11)*I15 · J38 = SQRT(I38*K38) · same catch chain at K38</span></div>
+<div class="h">2. North Carolina, the EU, and Latvia</div>
+<div class="g2"><div class="col"><div class="lab">North Carolina (columns C:E)</div>
+<div class="b calc"><b>Freshwater fishing days</b>17.44 / 18.70 / 20.05 million. The low uses residents&#x27; days anywhere in the US. The high divides by one minus the nonresident licence share of 13%.<span class="c">C17:E17 · E17 = C17/(1-E24) · Dataset rows 269–270 · US Fish and Wildlife Service (2020), Table 5, and Jewell et al. (2023)</span></div>
+<div class="b calc"><b>Catch per fishing day</b>US catch divided by 559 million US freshwater days. NC uses the US kept share.<span class="c">C8/C18 and E8/E18 · Dataset rows 261–264 and 268</span></div>
+<div class="b asm"><b>Visitor share of days</b>7% to 30%. The low uses nonresident days for all fishing. The high includes in-state visitor trips.<span class="c">C16:E16 · Dataset rows 271–272</span></div>
+<div class="b res"><b>Fish killed per year by visitors in North Carolina</b>1,818,611 / 7,850,124 / 33,885,440<span class="c">C38 = C17*C8/C18*(C9+(1-C9)*C11)*C16 · E38 applies the high inputs</span></div></div>
+<div class="col"><div class="lab">EU (columns L:N) and Latvia (columns F:H)</div>
+<div class="b src"><b>Inland fishers</b>27,278,262 across 23 EU member states. Latvia uses 96,000 to 120,000 angling cards or licences.<span class="c">L19:N19 · Dataset row 273 ← Data_Lynch!B4 · F19:H19 · Dataset rows 1289–1290</span></div>
+<div class="b calc"><b>Fishing days and catch per day</b>7.5 to 11.94 days per fisher and 3.9 to 11.45 fish per day. Low values come from the Netherlands. High values use Finland&#x27;s effort and the US catch rate.<span class="c">N20 = N25/N26 · Dataset rows 274–276 · N21 = N8/N18 · Dataset rows 261–262, 268, 278 · rates also used for Latvia</span></div>
+<div class="b calc"><b>Kept share and visitor share</b>EU kept share 4.8% to 50%. Latvia uses 1 − 71% (Sweden) and 25 ÷ 35 million kg (Finland), or 29% to 71.4%. EU visitor share 5.975% to 30%. Latvia uses 5% to 30%.<span class="c">L9:N9 · Dataset rows 279 and 1291 · F9 = 1-F27, H9 = H28/H29 · rows 281–283 · L15 = L30/L31 · rows 285–287, 290–291</span></div>
+<div class="b res"><b>Fish killed per year by visitors in the EU</b>5,828,418 / 61,462,723 / 648,146,145<span class="c">L38 = L19*L20*L21*(L9+(1-L9)*L11)*L15 · N38 applies the high inputs</span></div>
+<div class="b res"><b>Fish killed per year by visitors in Latvia</b>48,491 / 425,745 / 3,737,957<span class="c">F38 = F19*F20*F21*(F9+(1-F9)*F11)*F15 · H38 applies the high inputs</span></div></div></div>
+<div class="a">Catch × share of caught fish that die × visitor share</div>
+<div class="h">3. World (US + EU + rest of world)</div>
+<div class="g3"><div class="col"><div class="lab">Rest-of-world fish kept for consumption</div>
+<div class="b calc"><b>Rest-of-world annual harvest by weight</b>1.099 billion kg = 1,325,504,694 kg (Lynch Table 1 total, 56 countries) minus 89,968,900 kg (US row) minus 136,649,363 kg (23 EU member states). China and Canada are 88% of the remainder.<span class="c">O22-O32-O33 · Dataset rows 294–296 (r296 ← Data_Lynch!B5) · Lynch et al. (2024), Table 1</span></div>
+<div class="b calc"><b>Average mass per kept fish</b>0.146873 to 0.635 kg per fish. The larger mass gives the lower fish count.<span class="c">O23 · Dataset row 255 ← Data_Embke!B4 · Q23 · Dataset row 1293</span></div></div>
+<div class="col"><div class="lab">Rest-of-world kept and released fish that die</div>
+<div class="b asm"><b>Kept share</b>30.8% to 50%. The larger kept share gives the lower estimate. The 50% is a weight share used as a numbers share.<span class="c">O9:Q9 · Dataset rows 1292 and 298</span></div>
+<div class="b src"><b>Mortality among released fish</b>7.8% to 15.9% of released fish die.<span class="c">O11:Q11 · Dataset rows 265–266 · Hühn and Arlinghaus (2011), p. 141</span></div>
+<div class="b"><b>Deaths per kept fish</b>1 + release mortality × (1 − kept share) ÷ kept share<span class="c">O38 uses Q9 for kept share · Q38 uses O9</span></div></div>
+<div class="col"><div class="lab">Visitor share and regional addition</div>
+<div class="b asm"><b>Assumed rest-of-world visitor share</b>0.100 / 0.173 / 0.300<span class="c">O15:Q15 · Dataset rows 288–289</span></div>
+<div class="b calc"><b>Three regional blocks added at each bound</b>Rest of world: 186,551,114 low to 3,046,397,388 high. Plus US direct (66,603,584 to 944,709,120) and EU direct (5,828,418 to 648,146,145).<span class="c">World low adds US low (I) + EU low (L); World high adds US high (K) + EU high (N)</span></div></div></div>
+<div class="a">Rest-of-world (harvest weight ÷ mass × deaths per kept fish × visitor share) + US fish killed + EU fish killed</div>
+<div class="b res"><b>Fish killed per year by visitors worldwide</b>258,983,115 / 1,096,124,128 / 4,639,252,652<span class="c">O38 = (O22-O32-O33)/Q23*(1+O11*(1-Q9)/Q9)*O15 + I8*(I9+(1-I9)*I11)*I15 + L19*L20*L21*(L9+(1-L9)*L11)*L15 · Q38 mirrors with K and N · P38 = SQRT(O38*Q38)</span></div>
+<div class="h">How to read the estimates</div>
+<div class="b"><b>Scenario bounds and central estimate</b>Each central is the geometric midpoint of the two results. World equals US plus EU plus rest of world at both bounds, avoiding unit-weight double-counting of the US harvest. Transfer assumptions include visitors catching and keeping fish at residents&#x27; rates. Some kept shares use catch by weight as a proxy for the share by number. Visitor share is a major uncertainty.<span class="c">Calc_SR-02 rows 38 and 56–62 · Rollup!G13:U13</span></div>
+<div class="b"><b>World mass and scale check</b>The Embke mass calculation excludes China and species rows with mean weight below 1 g. China&#x27;s harvest stays in the rest-of-world weight. The central result is 2.33% of a 47.1 billion annual catch benchmark covering inland and marine fisheries.<span class="c">Data_Embke!B4:B5 · P40 = P38/P14 · Dataset row 94</span></div>
+<div class="lg"><span class="src"><i></i>Published input</span><span class="asm"><i></i>Assumption or proxy</span><span class="calc"><i></i>Workbook calculation</span><span class="res"><i></i>Low / central / high result</span></div>
+</div></main></body></html>

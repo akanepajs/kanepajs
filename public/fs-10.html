@@ -48,35 +48,35 @@ h1{font-size:22px;font-weight:600;margin:0 0 4px}
 <div class="br br4">
 <div class="col">
 <div class="lab">Visitor-days</div>
-<div class="b grow"><b>Tourist-days per year</b>17.49 / 18.14 / 18.82 million (Latvia)<span class="c">Calc_FS-10!F8:H8 = Calc_TD!F6:H6</span></div>
+<div class="b grow"><b>Tourist-days per year</b>17.52 / 18.17 / 18.85 million (Latvia)<span class="c">Calc_FS-10!F8:H8 = Calc_TD!F6:H6</span></div>
 </div>
 <div class="col">
 <div class="lab">Hen eggs eaten per visitor-day</div>
-<div class="b src"><b>Egg supply per person</b>9.0 kg per year, shell weight (Latvia); US 15.59; EU 13.92. NC reads the US value<span class="s">FAO (2026), Food Balance Sheets, item 2744 Eggs, year 2023</span><span class="c">row 15 (F15:H15); Dataset r441:r443</span></div>
+<div class="b src"><b>Egg supply per person</b>9.0 kg per year, shell weight (Latvia); US 15.59; EU 13.92. NC reads the US value<span class="s">FAO (2026), Food Balance Sheets, item 2744 Eggs, year 2023</span><span class="c">row 15 (F15:H15); Dataset r446:r448</span></div>
 <div class="a">&darr;</div>
 <div class="b"><b>Egg supply per person per day</b>0.0247 kg (Latvia) = supply &divide; 365<span class="c">row 9: F9 = F15/365</span></div>
-<div class="b src"><b>Hen-egg share of eggs</b>1 in NC, Latvia, the US, and the EU: no other egg series in the production data<span class="s">FAO (2025b), production data, year 2024</span><span class="c">row 10 (F10:H10); Dataset r1406:r1408</span></div>
+<div class="b src"><b>Hen-egg share of eggs</b>1 in NC, Latvia, the US, and the EU: no other egg series in the production data<span class="s">FAO (2025b), production data, year 2024</span><span class="c">row 10 (F10:H10); Dataset r1408:r1410</span></div>
 <div class="b asm grow"><b>Visitor intake relative to a resident</b>0.75 / 1 / 1.5. One assumption for every jurisdiction and every food category<span class="s">This study (assumption)</span><span class="c">row 11 (F11:H11); Dataset r71:r73</span></div>
 </div>
 <div class="col">
 <div class="lab">Kg of eggs per hen-year</div>
-<div class="b src"><b>Latvia: eggs per laying hen</b>301 eggs per year (2024)<span class="s">CSB (2026), table LAL070</span><span class="c">row 17 (F17:H17); Dataset r452</span></div>
-<div class="b asm"><b>Latvia: mass per egg</b>0.060 kg<span class="s">Own arithmetic on FAO production tonnes and egg numbers, 2023</span><span class="c">row 18 (F18:H18); Dataset r454</span></div>
-<div class="b src"><b>Elsewhere: yield per laying hen</b>17.264 kg per year (US and NC); 14.795 (EU)<span class="s">FAO (2025b), hen eggs in shell, yield, year 2024</span><span class="c">row 16 (I16:K16, L16:N16); Dataset r445, r446</span></div>
+<div class="b src"><b>Latvia: eggs per laying hen</b>301 eggs per year (2024)<span class="s">CSB (2026), table LAL070</span><span class="c">row 17 (F17:H17); Dataset r457</span></div>
+<div class="b asm"><b>Latvia: mass per egg</b>0.060 kg<span class="s">Own arithmetic on FAO production tonnes and egg numbers, 2023</span><span class="c">row 18 (F18:H18); Dataset r459</span></div>
+<div class="b src"><b>Elsewhere: yield per laying hen</b>17.264 kg per year (US and NC); 14.795 (EU)<span class="s">FAO (2025b), hen eggs in shell, yield, year 2024</span><span class="c">row 16 (I16:K16, L16:N16); Dataset r450, r451</span></div>
 <div class="a">&darr;</div>
 <div class="b grow"><b>Kg of eggs per hen-year used</b>18.06 kg (Latvia) = 301 &times; 0.060. The other columns read row 16<span class="c">row 13: F13 = IF(N(F17)&gt;0, F17*F18, F16)</span></div>
 </div>
 <div class="col">
 <div class="lab">Pullets per hen</div>
-<div class="b src"><b>Start of lay</b>17 weeks of age. EU value used in all five jurisdictions<span class="s">EFSA AHAW Panel (2023), section 3.1.3, p. 21</span><span class="c">row 19 (F19:H19); Dataset r1410</span></div>
-<div class="b src"><b>End of lay</b>70 to 100 weeks of age. EU values used in all five jurisdictions<span class="s">EFSA AHAW Panel (2023), section 3.1.3, p. 21</span><span class="c">row 20 (F20:H20); Dataset r455, r456</span></div>
+<div class="b src"><b>Start of lay</b>17 weeks of age. EU value used in all five jurisdictions<span class="s">EFSA AHAW Panel (2023), section 3.1.3, p. 21</span><span class="c">row 19 (F19:H19); Dataset r1412</span></div>
+<div class="b src"><b>End of lay</b>70 to 100 weeks of age. EU values used in all five jurisdictions<span class="s">EFSA AHAW Panel (2023), section 3.1.3, p. 21</span><span class="c">row 20 (F20:H20); Dataset r460, r461</span></div>
 <div class="a">&darr;</div>
 <div class="b grow"><b>Hens plus pullets per hen</b>1 + start &divide; (end &minus; start): adds 0.20 at 100 weeks (low) and 0.32 at 70 weeks (high). No cell of its own<span class="c">inside row 27: (1+F19/(H20-F19)); values as stated in A25</span></div>
 </div>
 </div>
 <div class="a">&darr; multiply the first two, divide by the third, multiply by the fourth</div>
 <div class="row g1">
-<div class="b res"><b>Hens and pullets held, Latvia</b>21,572 / 33,138 / 50,906 hen-years plus pullet-years. Central = square root of low &times; high<span class="c">F27 = F8*F9*F10*F11*F12/H13*(1+F19/(H20-F19)); H27 mirrors it with F13 and F20; G27 = SQRT(F27*H27)</span><span class="s">Same row gives NC 224,701 / 391,097 / 680,714 (C27:E27), US 26.0 / 38.5 / 57.0 million (I27:K27), EU 16.5 / 25.5 / 39.4 million (L27:N27). Row 12 (regional weighting) is 1 outside the World column.</span></div>
+<div class="b res"><b>Hens and pullets held, Latvia</b>21,613 / 33,199 / 50,997 hen-years plus pullet-years. Central = square root of low &times; high<span class="c">F27 = F8*F9*F10*F11*F12/H13*(1+F19/(H20-F19)); H27 mirrors it with F13 and F20; G27 = SQRT(F27*H27)</span><span class="s">Same row gives NC 224,815 / 391,442 / 681,567 (C27:E27), US 26.0 / 38.5 / 57.0 million (I27:K27), EU 16.5 / 25.5 / 39.4 million (L27:N27). Row 12 (regional weighting) is 1 outside the World column.</span></div>
 </div>
 
 <div class="h">Part 2. Hens and pullets held, World chain (columns O:Q), low / central / high</div>
@@ -87,15 +87,15 @@ h1{font-size:22px;font-weight:600;margin:0 0 4px}
 </div>
 <div class="col">
 <div class="lab">World-average hens per visitor-day</div>
-<div class="b src"><b>Egg supply per person, World</b>10.79 kg per year; 0.0296 kg per day<span class="s">FAO (2026), Food Balance Sheets, item 2744 Eggs, year 2023</span><span class="c">rows 15, 9 (O15:Q15, O9:Q9); Dataset r444</span></div>
-<div class="b src"><b>Hen-egg share of eggs, World</b>0.937 = 93,693,573 t of hen eggs over 99,994,497 t of all eggs<span class="s">FAO (2025b), production data, year 2024; own arithmetic</span><span class="c">row 10 (O10:Q10); Dataset r448</span></div>
+<div class="b src"><b>Egg supply per person, World</b>10.79 kg per year; 0.0296 kg per day<span class="s">FAO (2026), Food Balance Sheets, item 2744 Eggs, year 2023</span><span class="c">rows 15, 9 (O15:Q15, O9:Q9); Dataset r449</span></div>
+<div class="b src"><b>Hen-egg share of eggs, World</b>0.937 = 93,693,573 t of hen eggs over 99,994,497 t of all eggs<span class="s">FAO (2025b), production data, year 2024; own arithmetic</span><span class="c">row 10 (O10:Q10); Dataset r453</span></div>
 <div class="b asm"><b>Visitor intake relative to a resident</b>0.75 / 1 / 1.5<span class="s">This study (assumption)</span><span class="c">row 11 (O11:Q11); Dataset r71:r73</span></div>
-<div class="b src grow"><b>Yield per laying hen, World</b>10.837 kg per year<span class="s">FAO (2025b), hen eggs in shell, yield, year 2024</span><span class="c">rows 16, 13 (O13:Q13); Dataset r447</span></div>
+<div class="b src grow"><b>Yield per laying hen, World</b>10.837 kg per year<span class="s">FAO (2025b), hen eggs in shell, yield, year 2024</span><span class="c">rows 16, 13 (O13:Q13); Dataset r452</span></div>
 </div>
 <div class="col">
 <div class="lab">Visitor-days weighted by where they fall</div>
 <div class="b"><b>US and EU overnight days</b>US 9.14 billion; EU 5.55 / 5.79 / 6.05 billion. These days carry the US and EU egg supply, hen-egg share, and yield from Part 1<span class="c">Calc_TD!I7:K7, L7:N7; Calc_FS-10 rows 9, 10, 13, columns J and M</span></div>
-<div class="b asm"><b>Egg supply per person, rest of world</b>10.37 kg per year (World minus the US and the EU). All other World days carry this supply, at the World hen-egg share and yield<span class="s">Own arithmetic on FAO (2026), year 2023</span><span class="c">row 22 (O22:Q22); Dataset r1383</span></div>
+<div class="b asm"><b>Egg supply per person, rest of world</b>10.37 kg per year (World minus the US and the EU). All other World days carry this supply, at the World hen-egg share and yield<span class="s">Own arithmetic on FAO (2026), year 2023</span><span class="c">row 22 (O22:Q22); Dataset r1385</span></div>
 <div class="a">&darr;</div>
 <div class="b grow"><b>Regional weighting</b>0.972 / 0.970 / 0.969 = hens needed with the three groups of days counted separately, over hens needed if every World day used World averages<span class="c">O12 = (Calc_TD!I7*$J9*$J10/$J13 + Calc_TD!L7*$M9*$M10/$M13) / (Calc_TD!O6*O9*O10/O13) + (Calc_TD!O6-Calc_TD!I7-Calc_TD!L7)/Calc_TD!O6*O22/O15</span><span class="s">US and EU visitors eat more eggs than the world average (15.59 and 13.92 against 10.79 kg per person per year), but US and EU hens also lay more (17.264 and 14.795 against 10.837 kg of eggs per hen per year), so the hens needed per tourist-day are close to the world average.</span></div>
 </div>
@@ -113,26 +113,26 @@ h1{font-size:22px;font-weight:600;margin:0 0 4px}
 </div>
 <div class="col">
 <div class="lab">Hens placed per hen-year</div>
-<div class="b src"><b>Start and end of lay</b>17 weeks; 70 to 100 weeks. EU values used in all five jurisdictions<span class="s">EFSA AHAW Panel (2023), section 3.1.3, p. 21</span><span class="c">rows 19, 20; Dataset r1410, r455, r456</span></div>
+<div class="b src"><b>Start and end of lay</b>17 weeks; 70 to 100 weeks. EU values used in all five jurisdictions<span class="s">EFSA AHAW Panel (2023), section 3.1.3, p. 21</span><span class="c">rows 19, 20; Dataset r1412, r460, r461</span></div>
 <div class="a">&darr;</div>
 <div class="b grow"><b>Hens placed per hen-year</b>52.14 weeks &divide; (end &minus; start): 0.63 at 100 weeks (low), 0.98 at 70 weeks (high). No cell of its own<span class="c">inside row 27: (365/7)/(H20-F19); values as stated in A25</span></div>
 </div>
 <div class="col">
 <div class="lab">Male chicks per hen placed</div>
-<div class="b src"><b>Male share of laying-strain eggs hatched</b>0.5. EU value used in all five jurisdictions<span class="s">EFSA AHAW Panel (2023), section 3.1.2.2, p. 21</span><span class="c">row 21 (F21:H21); Dataset r457</span></div>
+<div class="b src"><b>Male share of laying-strain eggs hatched</b>0.5. EU value used in all five jurisdictions<span class="s">EFSA AHAW Panel (2023), section 3.1.2.2, p. 21</span><span class="c">row 21 (F21:H21); Dataset r462</span></div>
 <div class="a">&darr;</div>
 <div class="b grow"><b>Male chicks per hen placed</b>1 = male share &divide; (1 &minus; male share). No cell of its own<span class="c">inside row 27: F21/(1-F21)</span></div>
 </div>
 </div>
 <div class="a">&darr; multiply the three: hen-years &times; hens placed per hen-year &times; male chicks per hen placed</div>
 <div class="row g2">
-<div class="b res"><b>Male chicks killed per year, Latvia</b>11,248 / 20,653 / 37,920<span class="c">Calc_FS-10K!F27 = F8*F9*F10*F11*F12/H13*(365/7)/(H20-F19)*F21/(1-F21); G27 = SQRT(F27*H27)</span><span class="s">Same row gives NC 117,165 / 243,742 / 507,063, US 13.5 / 24.0 / 42.4 million, EU 8.58 / 15.9 / 29.3 million.</span></div>
+<div class="b res"><b>Male chicks killed per year, Latvia</b>11,270 / 20,691 / 37,987<span class="c">Calc_FS-10K!F27 = F8*F9*F10*F11*F12/H13*(365/7)/(H20-F19)*F21/(1-F21); G27 = SQRT(F27*H27)</span><span class="s">Same row gives NC 117,225 / 243,957 / 507,698, US 13.5 / 24.0 / 42.4 million, EU 8.58 / 15.9 / 29.3 million.</span></div>
 <div class="b res"><b>Male chicks killed per year, World</b>35.6 million / 76.1 million / 162.9 million<span class="c">Calc_FS-10K!O27 = O8*O9*O10*O11*O12/Q13*(365/7)/(Q20-O19)*O21/(1-O21); P27 = SQRT(O27*Q27)</span><span class="s">Killed per year, so it stays out of the animals held total.</span></div>
 </div>
 
 <div class="h">Part 4. After the chain (both sheets)</div>
 <div class="row g4">
-<div class="b asm"><b>Species split</b>100% birds<span class="c">row 35 = row 27 &times; share; Dataset r1409</span></div>
+<div class="b asm"><b>Species split</b>100% birds<span class="c">row 35 = row 27 &times; share; Dataset r1411</span></div>
 <div class="b"><b>Output block</b>One line per species group<span class="c">G56:U56 on each sheet</span></div>
 <div class="b"><b>Rollup</b>Category rows read row 27; World central in column T<span class="c">Rollup!G19:U19 (held), G20:U20 (killed); species rows G267:U267, G275:U275</span></div>
 <div class="b"><b>Checks on the sheet</b>Arithmetic-midpoint version, World: 113.7 million hens and pullets; 69.7 million male chicks. The benchmark row 14 is empty on both sheets<span class="c">P28 on each sheet; row 29 blank</span></div>
