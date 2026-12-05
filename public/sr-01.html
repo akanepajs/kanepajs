@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SR-01 current calculation trace</title>
+<style>
+:root { --font-mono: Consolas, monospace; --text-primary: #1f1f1d; --text-secondary: #5f5e5a; --border-strong: #b4b2a9; }
+body { margin: 24px auto; max-width: 1032px; padding: 0 24px; background: white; color: var(--text-primary); font-family: system-ui, sans-serif; }
+h1 { margin: 0 0 4px; font-size: 24px; }
+p { margin: 0 0 12px; color: var(--text-secondary); font-size: 14px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.w{--calc:#f1efe8;--calc-b:#b4b2a9;--src:#e1f5ee;--src-b:#0f6e56;--asm:#faeeda;--asm-b:#854f0b;--res:#eeedfe;--res-b:#534ab7;--ink:#1f1f1d;--ink2:#5f5e5a;font-size:13px;line-height:1.45;padding:8px 0}
+[data-mode="dark"] .w{--calc:#2c2c2a;--calc-b:#5f5e5a;--src:#04342c;--src-b:#5dcaa5;--asm:#412402;--asm-b:#ef9f27;--res:#26215c;--res-b:#afa9ec;--ink:#ecebe6;--ink2:#b4b2a9}
+.w .b{border:1px solid var(--calc-b);border-radius:8px;padding:8px 10px;background:var(--calc);color:var(--ink)}
+.w .b b{display:block;font-weight:500;font-size:14px}
+.w .src{background:var(--src);border-color:var(--src-b)}
+.w .asm{background:var(--asm);border:1px dashed var(--asm-b)}
+.w .res{background:var(--res);border:1.5px solid var(--res-b)}
+.w .c{display:block;font-family:var(--font-mono);font-size:12px;color:var(--ink2);margin-top:3px;overflow-wrap:anywhere}
+.w .a{text-align:center;color:var(--text-secondary);font-size:13px;margin:6px 0}
+.w .h{font-weight:500;font-size:14px;margin:14px 0 8px;color:var(--text-primary)}
+.w .g3{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:10px}
+.w .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.w .col{display:flex;flex-direction:column;gap:7px;border:1px dashed var(--border-strong);border-radius:10px;padding:8px}
+.w .lab{font-size:12px;font-weight:500;color:var(--text-secondary)}
+.w .lg{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:12px;color:var(--text-secondary)}
+.w .lg i{display:inline-block;width:20px;height:11px;border-radius:3px;vertical-align:middle;margin-right:5px}
+
+.w .h { font-size: 15px; font-weight: 650; }
+.w .lab { font-weight: 650; }
+.w .b b { font-weight: 650; }
+.w .w-note { margin: 0 0 8px; }
+.w > .b { margin-bottom: 8px; }
+.w .lg .src i { background:var(--src);border:1px solid var(--src-b); }
+.w .lg .asm i { background:var(--asm);border:1px dashed var(--asm-b); }
+.w .lg .calc i { background:var(--calc);border:1px solid var(--calc-b); }
+.w .lg .res i { background:var(--res);border:1.5px solid var(--res-b); }
+@media (max-width: 720px) {
+  body { margin: 15px auto; padding: 0 14px; }
+  .w .g3, .w .g2 { grid-template-columns: minmax(0, 1fr); }
+}
+</style></head>
+<body><main>
+<h1>Marine recreational fishing by visitors (SR-01)</h1>
+<p>Calculation trace checked 5 December 2026 against the workbook. Results are annual fish and marine invertebrates (crustaceans, cephalopods, echinoderms, jellyfish) killed by visiting recreational fishers and harvesters, shown as low / central / high. Molluscs are a separate line in no total. Every central is the geometric midpoint of the low and high results.</p>
+<div class="w">
+<div class="h">1. United States (columns I:K)</div>
+<div class="g3"><div class="col"><div class="lab">Fish caught and the share that die</div>
+<div class="b src"><b>Marine fish caught, high</b>1,089,247,000 fish in 2023, kept plus released.<span class="c">K8 · Dataset row 230 · NMFS (2026), Table 6</span></div>
+<div class="b asm"><b>Marine fish caught, low</b>909,521,000 fish = the high × 0.835, the North Carolina ratio of revised to pre-revision 2023 catch, applied to the whole US. The multiplication is done in the Dataset, not on the sheet.<span class="c">I8 · Dataset row 231 · own arithmetic on NOAA Fisheries (2026a) rows</span></div>
+<div class="b src"><b>Kept share</b>0.353 of the catch, one value for all bounds.<span class="c">I9:K9 · Dataset row 232 · NMFS (2026), Table 6</span></div>
+<div class="b src"><b>Mortality among released fish</b>0.11 / 0.141 / 0.18: the median and the mean of 274 study estimates. The same bounds apply in every jurisdiction.<span class="c">I11:K11 · Dataset rows 90–91 · Bartholomew and Bohnsack (2005)</span></div>
+<div class="b"><b>Share of caught fish that die</b>0.42417 low to 0.46946 high = kept share + (1 − kept share) × release mortality. No cell of its own.<span class="c">inside I46: I9+(1-I9)*I11</span></div></div>
+<div class="col"><div class="lab">Visitor share of fishing days</div>
+<div class="b src"><b>Low bound</b>0.19 of saltwater fishing days are taken by US residents fishing out of their home state.<span class="c">I15 · Dataset row 1285 · US Fish and Wildlife Service (2018), Table 2</span></div>
+<div class="b asm"><b>High bound</b>0.4 adds in-state overnight and long day trips. Assumption. Central 0.276.<span class="c">K15 · Dataset row 1286</span></div>
+<div class="b"><b>Fish killed by visitors, fish line</b>73,300,389 low to 204,543,159 high. No cell of its own.<span class="c">inside I46: I8*(I9+(1-I9)*I11)*I15</span></div></div>
+<div class="col"><div class="lab">Shellfish kept by visiting harvesters</div>
+<div class="b asm"><b>Marine crustaceans kept by recreational harvesters</b>33,632,269 / 83,019,858 / 204,931,067: blue crab, Dungeness crab, spiny lobster, and shrimp, built from state counts outside the sheet. Several state inputs are tagged [unsourced] in the Dataset (search snippets, pages not read).<span class="c">I26:K26 · Dataset rows 1325–1326 · own arithmetic</span></div>
+<div class="b asm"><b>Visitor share of shellfish harvesting days</b>0.06 / 0.155 / 0.4. The low is tagged [unsourced] in the Dataset (Maryland crabbing licence split from a search snippet); the high is an assumption.<span class="c">I25:K25 · Dataset rows 1318 and 1321</span></div>
+<div class="b"><b>Crustaceans killed by visitors</b>2,017,936 low to 81,972,427 high. No cell of its own.<span class="c">inside I46: I26*I25</span></div></div></div>
+<div class="a">Fish line + shellfish line, at each bound</div>
+<div class="b res"><b>Fish and crustaceans killed per year by visitors in the US</b>75,318,325 / 146,900,899 / 286,515,585<span class="c">I46 = I8*(I9+(1-I9)*I11)*I15+I26*I25 · K46 applies the high inputs · J46 = SQRT(I46*K46)</span></div>
+<div class="h">2. North Carolina (columns C:E)</div>
+<div class="g3"><div class="col"><div class="lab">Fish that die, all anglers</div>
+<div class="b src"><b>Fish harvested</b>12,165,571 fish in 2024: kept plus discarded dead.<span class="c">C17:E17 · Dataset row 88 · NOAA Fisheries (2026a)</span></div>
+<div class="b src"><b>Fish released alive</b>46,343,360 fish in 2024.<span class="c">C18:E18 · Dataset row 89 · NOAA Fisheries (2026a)</span></div>
+<div class="b"><b>Fish that die</b>17,263,341 low to 20,507,376 high = harvested + released × release mortality (US bounds 0.11 and 0.18). No cell of its own.<span class="c">inside C46: C17+C18*C11</span></div></div>
+<div class="col"><div class="lab">Visitor share of trips</div>
+<div class="b asm"><b>Visitor share of marine fishing trips</b>0.2 / 0.346 / 0.6. Assumption: no trip-based residency figure is published; non-residents bought 34.9% of coastal fishing licences in 2023.<span class="c">C16:E16 · Dataset rows 92–93</span></div>
+<div class="b"><b>Fish killed by visitors, fish line</b>3,452,668 low to 12,304,425 high. No cell of its own.<span class="c">inside C46: (C17+C18*C11)*C16</span></div></div>
+<div class="col"><div class="lab">Shellfish kept by visiting harvesters</div>
+<div class="b asm"><b>Marine crustaceans kept by recreational harvesters</b>534,980 / 2,252,649 / 9,485,262: crabs and shrimp from mail and gear-licence surveys, built outside the sheet. The high adds a coverage factor of 15.78 and a crab kill multiplier of 1.141 that the low does not have.<span class="c">C26:E26 · Dataset rows 1323–1324 · own arithmetic</span></div>
+<div class="b asm"><b>Visitor share of shellfish harvesting days</b>0.06 / 0.155 / 0.4, the US band. The low is tagged [unsourced] in the Dataset.<span class="c">C25:E25 · Dataset rows 1317 and 1320</span></div>
+<div class="b"><b>Crustaceans killed by visitors</b>32,099 low to 3,794,105 high. No cell of its own.<span class="c">inside C46: C26*C25</span></div></div></div>
+<div class="a">Fish line + shellfish line, at each bound</div>
+<div class="b res"><b>Fish and crustaceans killed per year by visitors in North Carolina</b>3,484,767 / 7,489,968 / 16,098,530<span class="c">C46 = (C17+C18*C11)*C16+C26*C25 · E46 applies the high inputs · D46 = SQRT(C46*E46)</span></div>
+<div class="h">3. EU and Latvia (fish only)</div>
+<div class="g2"><div class="col"><div class="lab">EU (columns L:N)</div>
+<div class="b src"><b>Marine fishing days</b>54,018,000 to 55,513,000 days a year, summed over 22 coastal member states. The high replaces the Latvia row with 41 thousand fishers × 37.30 days.<span class="c">L19:N19 · Dataset rows 237–238 · Hyder et al. (2018), p. 234</span></div>
+<div class="b asm"><b>Fish caught per day</b>2.6 (Germany, western Baltic cod only, a floor; Hyder et al. (2018), Table 6) to 6.6 (Netherlands, fish per trip used as fish per day; van der Hammen and de Graaf (2013), p. 12). Proxies.<span class="c">L20:N20 · Dataset rows 239–240 · also used for Latvia and the World row</span></div>
+<div class="b asm"><b>Kept share</b>0.3 (Netherlands, 2.0 of 6.6 fish; van der Hammen and de Graaf (2013), p. 12) to 0.68 (German cod; Hyder et al. (2018), Table 6). Proxies. Share of caught fish that die: 0.377 to 0.7376.<span class="c">L9:N9 · Dataset rows 241–242 · release mortality L11:N11 from rows 90–91</span></div>
+<div class="b asm"><b>Visitor share of fishing days</b>0.1 / 0.2 / 0.4. Assumption.<span class="c">L15:N15 · Dataset rows 243–244</span></div>
+<div class="b res"><b>Fish killed per year by visitors in the EU</b>5,294,844 / 23,924,142 / 108,098,466<span class="c">L46 = L19*L20*(L9+(1-L9)*L11)*L15 · N46 applies the high inputs · M46 = SQRT(L46*N46)</span></div></div>
+<div class="col"><div class="lab">Latvia (columns F:H)</div>
+<div class="b src"><b>Marine recreational fishers</b>30,000 (30% of 100,000 licence buyers) to 41,000.<span class="c">F21:H21 · Dataset rows 249–250 · Hyder et al. (2018)</span></div>
+<div class="b asm"><b>Sea-fishing days per fisher</b>6.15 (Denmark) to 10.7 (Finland). Proxies; the Latvian value in the same source table is not used.<span class="c">F22:H22 · Dataset rows 251–252 · Hyder et al. (2018), Table 3</span></div>
+<div class="b"><b>Fish caught</b>479,700 low to 2,895,420 high = fishers × days × the EU fish per day. No cell of its own.<span class="c">inside F46: F21*F22*F20</span></div>
+<div class="b asm"><b>Visitor share of fishing days</b>0.05 / 0.122 / 0.3. Assumption; no Latvian source.<span class="c">F15:H15 · Dataset rows 245–246 · kept share and release mortality as for the EU</span></div>
+<div class="b res"><b>Fish killed per year by visitors in Latvia</b>9,042 / 76,115 / 640,699<span class="c">F46 = F21*F22*F20*(F9+(1-F9)*F11)*F15 · H46 applies the high inputs · G46 = SQRT(F46*H46)</span></div></div></div>
+<div class="a">Fish caught × share of caught fish that die × visitor share. The EU and Latvia count fish only, because the catch rates behind them are fish per day.</div>
+<div class="h">4. World (columns O:Q), built from global landings</div>
+<div class="g3"><div class="col"><div class="lab">Fish landed, by weight and number</div>
+<div class="b src"><b>Marine recreational landings</b>900,000 t in 2014, kept fish and invertebrates.<span class="c">O23:Q23 · Dataset row 253 · Freire et al. (2020)</span></div>
+<div class="b src"><b>Invertebrate share of the tonnage</b>2.51%, five groups summed (shrimp, crabs and lobsters, cephalopods, other invertebrates, molluscs).<span class="c">O39 = O28+O29+O30+O31+O32 · Dataset rows 1331–1335 · Pauly et al. (2020)</span></div>
+<div class="b asm"><b>Gap factor for missing shellfish</b>1 to 3. Assumption. The low removes the invertebrate tonnage at 3 and adds the animals back at 1.<span class="c">O33:Q33 · Dataset rows 1336–1337</span></div>
+<div class="b"><b>Fish tonnage</b>832,224 t low to 877,408 t high. No cell of its own.<span class="c">inside O46: O23*(1-O39*Q33)</span></div>
+<div class="b asm"><b>Average mass per kept fish</b>0.429 kg (US marine harvest; NMFS (2026), p. 10, own division) to 0.635 kg (Cooke and Cowx (2004), p. 857). US proxies. The larger mass gives the lower count.<span class="c">O24:Q24 · Dataset rows 254 and 256</span></div></div>
+<div class="col"><div class="lab">Kept and released fish that die</div>
+<div class="b asm"><b>Kept share</b>0.3 to 0.68, the EU proxies. The larger kept share gives the lower estimate.<span class="c">O9:Q9 · Dataset rows 241–242</span></div>
+<div class="b src"><b>Mortality among released fish</b>0.11 to 0.18.<span class="c">O11:Q11 · Dataset rows 90–91 · Bartholomew and Bohnsack (2005)</span></div>
+<div class="b"><b>Deaths per kept fish</b>1.0518 low to 1.42 high = 1 + release mortality × (1 − kept share) ÷ kept share. No cell of its own.<span class="c">O46 uses O11 and Q9 · Q46 uses Q11 and O9</span></div>
+<div class="b asm"><b>Visitor share of fishing days</b>0.1 / 0.2 / 0.4. Assumption, as the EU.<span class="c">O15:Q15 · Dataset rows 247–248</span></div>
+<div class="b"><b>Fish killed by visitors, fish line</b>137,843,090 low to 1,161,696,285 high. No cell of its own.<span class="c">inside O46: O23*(1-O39*Q33)*1000/Q24*(1+O11*(1-Q9)/Q9)*O15</span></div></div>
+<div class="col"><div class="lab">Invertebrates kept by visitors</div>
+<div class="b asm"><b>Mass per animal</b>Shrimp 0.0172 kg (own arithmetic on North Carolina gear-licence data); crabs and lobsters 0.121 kg (Zhu et al. (2021), p. 10) to 0.5681 kg (Maine DMR (2003)); cephalopods 0.094 to 0.715 kg (own arithmetic, commercial mix); other invertebrates 0.05 to 0.5 kg (assumption, no source).<span class="c">O34:Q37 · Dataset rows 1338–1344</span></div>
+<div class="b"><b>Counted invertebrates per tonne of catch</b>126.05 / 165.51 / 269.50 = 1,000 × sum of (tonnage share ÷ kg per animal) for four groups, molluscs excluded. The low divides by the high masses.<span class="c">O40 = 1000*(O28/Q34+O29/Q35+O30/Q36+O31/Q37)</span></div>
+<div class="b asm"><b>Visitor share of shellfish harvesting days</b>0.06 / 0.155 / 0.4, the US band. The low is tagged [unsourced] in the Dataset.<span class="c">O25:Q25 · Dataset rows 1319 and 1322</span></div>
+<div class="b"><b>Invertebrates killed by visitors</b>6,806,716 low to 291,059,469 high = landings × gap factor × invertebrates per tonne × visitor share. No cell of its own.<span class="c">inside O46: O23*O33*O40*O25</span></div></div></div>
+<div class="a">Fish line + invertebrate line, at each bound</div>
+<div class="b res"><b>Fish and marine invertebrates killed per year by visitors worldwide</b>144,649,806 / 458,411,210 / 1,452,755,754<span class="c">O46 = O23*(1-O39*Q33)*1000/Q24*(1+O11*(1-Q9)/Q9)*O15+O23*O33*O40*O25 · Q46 mirrors it · P46 = SQRT(O46*Q46)</span></div>
+<div class="b"><b>How the World figure is built</b>The World figure starts from global landings. It is not the sum of the US, the EU, and a rest-of-world block: the sheet has no rest-of-world block, and the US and EU estimates sit inside the global landings. The Rollup reads the World column of row 46 directly.<span class="c">Calc_SR-01 row 46 · Rollup!S12:U12</span></div>
+<div class="h">5. Molluscs, reported separately and in no total</div>
+<div class="g3"><div class="col"><div class="lab">North Carolina</div>
+<div class="b asm"><b>Molluscs kept by recreational harvesters</b>349,465 / 1,388,265 / 5,514,942: hard clams and oysters; the high × 15.78.<span class="c">C27:E27 · Dataset rows 1327–1328 · own arithmetic</span></div>
+<div class="b res"><b>Molluscs taken by visitors</b>20,968 / 215,069 / 2,205,977<span class="c">C50 = C27*C25 · D50 = SQRT(C50*E50)</span></div></div>
+<div class="col"><div class="lab">United States</div>
+<div class="b asm"><b>Molluscs kept by recreational harvesters</b>4,880,458 / 13,590,441 / 37,844,826: Washington razor clams plus North Carolina; the high × 3. The high razor clam count is tagged [unsourced].<span class="c">I27:K27 · Dataset rows 1329–1330 · own arithmetic</span></div>
+<div class="b res"><b>Molluscs taken by visitors</b>292,827 / 2,105,422 / 15,137,930<span class="c">I50 = I27*I25 · J50 = SQRT(I50*K50)</span></div></div>
+<div class="col"><div class="lab">World</div>
+<div class="b"><b>Molluscs per tonne of catch</b>151.25 / 244.12 / 394.04 = 1,000 × 0.75% ÷ 0.0495 to 0.019 kg per mollusc.<span class="c">O41 = 1000*O32/Q38 · Dataset rows 1335, 1345–1346</span></div>
+<div class="b res"><b>Molluscs taken by visitors</b>8,167,306 / 58,954,863 / 425,559,638<span class="c">O50 = O23*O33*O41*O25 · P50 = SQRT(O50*Q50)</span></div></div></div>
+<div class="a">The EU and Latvia have no mollusc line. The Rollup carries these on a separate row (Rollup!G63:U63) outside every total.</div>
+<div class="h">6. Species groups and checks</div>
+<div class="b asm"><b>Species split</b>Each jurisdiction uses fixed shares, typed in the Dataset from the group centrals: North Carolina fish 94.92%, crustaceans 5.08%; US fish 90.49%, crustaceans 9.51%; World fish 90.92%, crustaceans 6.83%, cephalopods 1.71%, other invertebrates 0.55%; the EU and Latvia 100% fish. The same shares multiply the low and the high, so group lows and highs are not the group lines above.<span class="c">rows 58–61 = row 46 × share (T58:X61) · Dataset rows 1372–1381</span></div>
+<div class="g2"><div class="col"><div class="lab">World by species group</div>
+<div class="b"><b>Fish</b>131,513,799 / 416,781,753 / 1,320,827,407<span class="c">O58:Q58</span></div>
+<div class="b"><b>Crustaceans</b>9,877,506 / 31,302,908 / 99,202,373<span class="c">O60:Q60</span></div>
+<div class="b"><b>Cephalopods</b>2,469,663 / 7,826,634 / 24,803,469<span class="c">O59:Q59</span></div>
+<div class="b"><b>Other invertebrates</b>788,838 / 2,499,914 / 7,922,505<span class="c">O61:Q61</span></div></div>
+<div class="col"><div class="lab">Crustaceans, US and North Carolina</div>
+<div class="b"><b>US crustaceans</b>7,159,222 / 13,963,351 / 27,234,126<span class="c">I60:K60</span></div>
+<div class="b"><b>North Carolina crustaceans</b>177,098 / 380,644 / 818,136<span class="c">C60:E60</span></div>
+<div class="b"><b>Arithmetic-midpoint sensitivity</b>Central with arithmetic instead of geometric input midpoints: World 522,111,169; US 159,164,013; EU 35,517,754; North Carolina 8,706,471; Latvia 135,780.<span class="c">D47, G47, J47, M47, P47</span></div>
+<div class="b src"><b>Scale check</b>The World central is 0.97% of 47.1 billion fish caught a year by recreational fishers, inland and marine, in a 2004 estimate.<span class="c">P48 = P46/P14 · Dataset row 94 · Cooke and Cowx (2004), p. 857</span></div></div></div>
+<div class="lg"><span class="src"><i></i>Published input</span><span class="asm"><i></i>Assumption, proxy, or own arithmetic outside the sheet</span><span class="calc"><i></i>Workbook calculation</span><span class="res"><i></i>Low / central / high result</span></div>
+</div></main></body></html>
