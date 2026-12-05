@@ -36,6 +36,10 @@ p { margin: 0 0 12px; color: var(--text-secondary); font-size: 14px; }
 .w .lg .asm i { background:var(--asm);border:1px dashed var(--asm-b); }
 .w .lg .calc i { background:var(--calc);border:1px solid var(--calc-b); }
 .w .lg .res i { background:var(--res);border:1.5px solid var(--res-b); }
+.w table.t { border-collapse: collapse; width: 100%; margin: 6px 0 2px; font-size: 12px; }
+.w table.t th, .w table.t td { border-bottom: 1px solid var(--calc-b); padding: 2px 6px; text-align: left; vertical-align: top; }
+.w table.t th { font-weight: 650; }
+.w table.t .n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (max-width: 720px) {
   body { margin: 15px auto; padding: 0 14px; }
   .w .g4, .w .g3, .w .g2 { grid-template-columns: minmax(0, 1fr); }
@@ -54,37 +58,37 @@ p { margin: 0 0 12px; color: var(--text-secondary); font-size: 14px; }
 <div class="b src"><b>Seafood supply per person</b>23.74 kg live weight a year in 2023, the US value.<span class="c">C9:E9 · Dataset row 105 · FAO (2026)</span></div>
 <div class="b asm"><b>Marine-visitor share (m)</b>0.176 / 0.245 / 0.34. Proxies: the low is the coast's share of 2025 visitor spending used as a share of days; the high is own arithmetic on 2016 coastal trips and nights.<span class="c">C15:E15 · Dataset rows 111–112 · Visit North Carolina (2026), p. 2; Visit North Carolina (2017), p. 4</span></div>
 <div class="b src"><b>Cephalopod share of seafood supply</b>0.0219 by mass, the US value.<span class="c">C10:E10 · Dataset row 190 · FAO (2026), items 2766 over 2960</span></div>
-<div class="b asm"><b>Mass per cephalopod</b>0.055 / 0.173 / 0.545 kg, the US mix (see United States).<span class="c">C13:E13 · Dataset rows 205–206 · own arithmetic</span></div>
+<div class="b"><b>Mass per cephalopod</b>0.055 / 0.173 / 0.545 kg, the US mix, calculated on sheet Data_Cephalopod (section 4).<span class="c">C13:E13 · Dataset rows 205–206 = Data_Cephalopod!B8:B9</span></div>
 <div class="b"><b>Seafood eaten per visitor-day</b>0.0994 / 0.1287 / 0.4631 kg = supply ÷ 365 × (m × f + 1 − m).<span class="c">C19 = C9/365*(N(C15)*C11+1-N(C15))</span></div>
-<div class="b"><b>Cephalopods per kg of seafood</b>0.0402 / 0.1265 / 0.3982 = share ÷ mass. The low divides by the high mass.<span class="c">C20 = C10/E13 · E20 = E10/C13 · D20 = D10/D13</span></div>
-<div class="b res"><b>Cephalopods killed per year for visitors in North Carolina</b>401,597 / 3,208,938 / 25,640,853<span class="c">C29 = C8*C9/365*(C15*C11+1-C15)*C10/E13 · E29 = E8*E9/365*(E15*E11+1-E15)*E10/C13 · D29 = SQRT(C29*E29)</span></div></div>
+<div class="b"><b>Cephalopods per kg of seafood</b>0.0402 / 0.1266 / 0.3990 = share ÷ mass. The low divides by the high mass.<span class="c">C20 = C10/E13 · E20 = E10/C13 · D20 = D10/D13</span></div>
+<div class="b res"><b>Cephalopods killed per year for visitors in North Carolina</b>401,262 / 3,210,737 / 25,691,020<span class="c">C29 = C8*C9/365*(C15*C11+1-C15)*C10/E13 · E29 = E8*E9/365*(E15*E11+1-E15)*E10/C13 · D29 = SQRT(C29*E29)</span></div></div>
 <div class="col"><div class="lab">Latvia (columns F:H)</div>
 <div class="b"><b>Tourist-days per year</b>17,518,781 / 18,174,027 / 18,853,781, from the visitor-days sheet.<span class="c">row 8 = Calc_TD!F6:H6</span></div>
 <div class="b src"><b>Seafood supply per person</b>24.05 kg live weight a year in 2023.<span class="c">F9:H9 · Dataset row 104 · FAO (2026)</span></div>
 <div class="b src"><b>Marine-visitor share (m)</b>0.263 / 0.460 / 0.804: share of 2024 accommodation nights on the coast, without (low) and with (high) the coastal cities, so the high counts Riga.<span class="c">F15:H15 · Dataset rows 113–114 · Eurostat tour_occ_ninatdc (n.d.)</span></div>
 <div class="b src"><b>Cephalopod share of seafood supply</b>0.0062 by mass.<span class="c">F10:H10 · Dataset row 189 · FAO (2026), items 2766 over 2960</span></div>
-<div class="b asm"><b>Mass per cephalopod</b>0.082 / 0.260 / 0.825 kg, the EU mix (see EU).<span class="c">F13:H13 · Dataset rows 201–202 · own arithmetic</span></div>
+<div class="b"><b>Mass per cephalopod</b>0.081 / 0.259 / 0.822 kg, the EU mix, calculated on sheet Data_Cephalopod (section 4).<span class="c">F13:H13 · Dataset rows 201–202 = Data_Cephalopod!B6:B7</span></div>
 <div class="b"><b>Seafood eaten per visitor-day</b>0.1179 / 0.1871 / 1.0195 kg = supply ÷ 365 × (m × f + 1 − m).<span class="c">F19 = F9/365*(N(F15)*F11+1-N(F15))</span></div>
-<div class="b"><b>Cephalopods per kg of seafood</b>0.0075 / 0.0238 / 0.0756 = share ÷ mass. The low divides by the high mass.<span class="c">F20 = F10/H13 · H20 = H10/F13 · G20 = G10/G13</span></div>
-<div class="b res"><b>Cephalopods killed per year for visitors in Latvia</b>15,519 / 150,179 / 1,453,266<span class="c">F29 = F8*F9/365*(F15*F11+1-F15)*F10/H13 · H29 = H8*H9/365*(H15*H11+1-H15)*H10/F13 · G29 = SQRT(F29*H29)</span></div></div>
+<div class="b"><b>Cephalopods per kg of seafood</b>0.0075 / 0.0240 / 0.0762 = share ÷ mass. The low divides by the high mass.<span class="c">F20 = F10/H13 · H20 = H10/F13 · G20 = G10/G13</span></div>
+<div class="b res"><b>Cephalopods killed per year for visitors in Latvia</b>15,575 / 151,004 / 1,463,999<span class="c">F29 = F8*F9/365*(F15*F11+1-F15)*F10/H13 · H29 = H8*H9/365*(H15*H11+1-H15)*H10/F13 · G29 = SQRT(F29*H29)</span></div></div>
 <div class="col"><div class="lab">United States (columns I:K)</div>
 <div class="b"><b>Tourist-days per year</b>11,618,998,000, one value, from the visitor-days sheet.<span class="c">row 8 = Calc_TD!I6:K6</span></div>
 <div class="b src"><b>Seafood supply per person</b>23.74 kg live weight a year in 2023.<span class="c">I9:K9 · Dataset row 105 · FAO (2026)</span></div>
 <div class="b asm"><b>Marine-visitor share (m)</b>0.300 / 0.458 / 0.700: Teh's rule values (30% default, 70% for countries with coral reefs) used as the US band. No US coastal-visitor share was found; Teh's m is a share of visitors, not of days.<span class="c">I15:K15 · Dataset rows 115–116 · Teh et al. (2026), p. 8</span></div>
 <div class="b src"><b>Cephalopod share of seafood supply</b>0.0219 by mass.<span class="c">I10:K10 · Dataset row 190 · FAO (2026), items 2766 over 2960</span></div>
-<div class="b asm"><b>Mass per cephalopod</b>0.055 / 0.173 / 0.545 kg. Own arithmetic: a mix by mass of squid 0.90 at 50 to 500 g (assumption) and octopus 0.10 at 460 g (Leite et al. (2008), p. 6) to 3 kg (assumption); both shares are judgements.<span class="c">I13:K13 · Dataset rows 203–204 · own arithmetic</span></div>
+<div class="b"><b>Mass per cephalopod</b>0.055 / 0.173 / 0.545 kg, a mix by mass of squid and octopus, calculated on sheet Data_Cephalopod (section 4).<span class="c">I13:K13 · Dataset rows 203–204 = Data_Cephalopod!B8:B9</span></div>
 <div class="b"><b>Seafood eaten per visitor-day</b>0.1236 / 0.1843 / 0.8846 kg = supply ÷ 365 × (m × f + 1 − m).<span class="c">I19 = I9/365*(N(I15)*I11+1-N(I15))</span></div>
-<div class="b"><b>Cephalopods per kg of seafood</b>0.0402 / 0.1265 / 0.3982 = share ÷ mass. The low divides by the high mass.<span class="c">I20 = I10/K13 · K20 = K10/I13 · J20 = J10/J13</span></div>
-<div class="b res"><b>Cephalopods killed per year for visitors in the United States</b>57,697,599 / 485,922,826 / 4,092,388,549<span class="c">I29 = I8*I9/365*(I15*I11+1-I15)*I10/K13 · K29 = K8*K9/365*(K15*K11+1-K15)*K10/I13 · J29 = SQRT(I29*K29)</span></div></div>
+<div class="b"><b>Cephalopods per kg of seafood</b>0.0402 / 0.1266 / 0.3990 = share ÷ mass. The low divides by the high mass.<span class="c">I20 = I10/K13 · K20 = K10/I13 · J20 = J10/J13</span></div>
+<div class="b res"><b>Cephalopods killed per year for visitors in the United States</b>57,649,518 / 486,195,245 / 4,100,395,397<span class="c">I29 = I8*I9/365*(I15*I11+1-I15)*I10/K13 · K29 = K8*K9/365*(K15*K11+1-K15)*K10/I13 · J29 = SQRT(I29*K29)</span></div></div>
 <div class="col"><div class="lab">EU (columns L:N)</div>
 <div class="b"><b>Tourist-days per year</b>7,063,724,007 / 7,381,397,053 / 7,713,356,638, from the visitor-days sheet.<span class="c">row 8 = Calc_TD!L6:N6</span></div>
 <div class="b src"><b>Seafood supply per person</b>22.82 kg live weight a year in 2023.<span class="c">L9:N9 · Dataset row 106 · FAO (2026)</span></div>
 <div class="b src"><b>Marine-visitor share (m)</b>0.336 / 0.403 / 0.484: share of 2024 accommodation nights on the coast, without (low) and with (high) the coastal cities.<span class="c">L15:N15 · Dataset rows 117–118 · Eurostat tour_occ_ninatdc (n.d.)</span></div>
 <div class="b src"><b>Cephalopod share of seafood supply</b>0.0552 by mass.<span class="c">L10:N10 · Dataset row 191 · FAO (2026), items 2766 over 2960</span></div>
-<div class="b asm"><b>Mass per cephalopod</b>0.082 / 0.260 / 0.825 kg. Own arithmetic on 1.45 kg of cephalopods per person (EUMOFA (2025), p. 38): squid 0.61 kg at 50 to 500 g (assumption), the other 0.84 kg half octopus at 750 g to 3 kg (assumption) and half cuttlefish at 84 to 1,054 g (Jardas et al. (2004)).<span class="c">L13:N13 · Dataset rows 199–200 · own arithmetic</span></div>
+<div class="b"><b>Mass per cephalopod</b>0.081 / 0.259 / 0.822 kg, EU cephalopod supply split into squid, octopus, and cuttlefish, calculated on sheet Data_Cephalopod (section 4).<span class="c">L13:N13 · Dataset rows 199–200 = Data_Cephalopod!B6:B7</span></div>
 <div class="b"><b>Seafood eaten per visitor-day</b>0.1255 / 0.1634 / 0.6072 kg = supply ÷ 365 × (m × f + 1 − m).<span class="c">L19 = L9/365*(N(L15)*L11+1-N(L15))</span></div>
-<div class="b"><b>Cephalopods per kg of seafood</b>0.0669 / 0.2122 / 0.6732 = share ÷ mass. The low divides by the high mass.<span class="c">L20 = L10/N13 · N20 = N10/L13 · M20 = M10/M13</span></div>
-<div class="b res"><b>Cephalopods killed per year for visitors in the EU</b>59,334,233 / 432,516,531 / 3,152,826,606<span class="c">L29 = L8*L9/365*(L15*L11+1-L15)*L10/N13 · N29 = N8*N9/365*(N15*N11+1-N15)*N10/L13 · M29 = SQRT(L29*N29)</span></div></div>
+<div class="b"><b>Cephalopods per kg of seafood</b>0.0672 / 0.2134 / 0.6781 = share ÷ mass. The low divides by the high mass.<span class="c">L20 = L10/N13 · N20 = N10/L13 · M20 = M10/M13</span></div>
+<div class="b res"><b>Cephalopods killed per year for visitors in the EU</b>59,548,334 / 434,893,280 / 3,176,111,757<span class="c">L29 = L8*L9/365*(L15*L11+1-L15)*L10/N13 · N29 = N8*N9/365*(N15*N11+1-N15)*N10/L13 · M29 = SQRT(L29*N29)</span></div></div>
 </div>
 <div class="a">Row 29 repeats the arithmetic of rows 19 and 20 inside one formula; it does not reference them. The low uses the high mass and the high the low mass, as the chain text in A27 states.</div>
 <div class="h">2. World (columns O:Q), built from Teh's global seafood total</div>
@@ -97,30 +101,52 @@ p { margin: 0 0 12px; color: var(--text-secondary); font-size: 14px; }
 <div class="col"><div class="lab">US and EU parts, overnight days only</div>
 <div class="b"><b>US overnight tourist-days</b>9,138,998,000, one value.<span class="c">Calc_TD!I7:K7</span></div>
 <div class="b"><b>Seafood eaten on US overnight days</b>1,129,379,846 / 1,683,982,789 / 8,083,982,056 kg = US overnight days × US seafood per visitor-day.<span class="c">O21 = Calc_TD!I7*I19</span></div>
-<div class="b"><b>Cephalopods, US part</b>45,382,419 / 213,011,067 / 3,218,894,673 = US kg × US cephalopods per kg.<span class="c">O23 = O21*I20 · Q23 = Q21*K20</span></div>
+<div class="b"><b>Cephalopods, US part</b>45,344,601 / 213,130,485 / 3,225,192,510 = US kg × US cephalopods per kg.<span class="c">O23 = O21*I20 · Q23 = Q21*K20</span></div>
 <div class="b"><b>EU overnight tourist-days</b>5,545,899,921 / 5,790,581,089 / 6,046,057,416.<span class="c">Calc_TD!L7:N7</span></div>
 <div class="b"><b>Seafood eaten on EU overnight days</b>696,239,265 / 946,009,308 / 3,671,163,413 kg = EU overnight days × EU seafood per visitor-day.<span class="c">O22 = Calc_TD!L7*L19</span></div>
-<div class="b"><b>Cephalopods, EU part</b>46,584,736 / 200,770,817 / 2,471,319,761 = EU kg × EU cephalopods per kg.<span class="c">O24 = O22*L20 · Q24 = Q22*N20</span></div>
+<div class="b"><b>Cephalopods, EU part</b>46,752,832 / 201,874,086 / 2,489,571,654 = EU kg × EU cephalopods per kg.<span class="c">O24 = O22*L20 · Q24 = Q22*N20</span></div>
 <div class="b"><b>Central cells</b>P21:P22 feed P23:P24 and the sensitivity row (P30); P23:P24 feed nothing. The World central is taken from the low and high results, not from these cells.<span class="c">P23 = P21*J20 · P30 reads AM21:AM24</span></div></div>
 <div class="col"><div class="lab">Rest of world</div>
 <div class="b src"><b>Cephalopod share of seafood supply, World</b>0.0238 by mass.<span class="c">O10:Q10 · Dataset row 192 · FAO (2026), items 2766 over 2960</span></div>
-<div class="b asm"><b>Mass per cephalopod, World</b>0.094 / 0.259 / 0.715 kg. Own arithmetic on 2023 world capture of squids, cuttlefishes, and octopuses, 4,085,754 t by species, with weights per animal partly assumed. Jumbo flying squid, 1,225,798 t at 3 to 7 kg, is the largest species (IMARPE (2024); Chinese Taipei (2023)).<span class="c">O13:Q13 · Dataset rows 197–198 · FAO FishStat Global capture production, release 2026.1.0 (2026)</span></div>
+<div class="b"><b>Mass per cephalopod, World</b>0.094 / 0.259 / 0.715 kg, from World capture by species, calculated on sheet Data_Cephalopod (section 4).<span class="c">O13:Q13 · Dataset rows 197–198 = Data_Cephalopod!B4:B5</span></div>
 <div class="b"><b>Cephalopods per kg of seafood, World</b>0.0333 / 0.0918 / 0.2532 = share ÷ mass. The low divides by the high mass.<span class="c">O20 = O10/Q13 · Q20 = Q10/O13 · P20 = P10/P13</span></div>
 <div class="b"><b>Seafood eaten, rest of world</b>1,362,373,740 kg low to 7,837,691,887 kg high = all visitors minus the US and EU parts. No cell of its own.<span class="c">inside O29: O8*O16*(O18+(O11-5)*(O18-O17))/O18-O21-O22</span></div>
-<div class="b"><b>Cephalopods, rest of world</b>45,348,944 low to 1,984,436,882 high = rest-of-world kg × World cephalopods per kg. No cell of its own.<span class="c">inside O29: (...-O21-O22)*O20</span></div></div></div>
+<div class="b"><b>Cephalopods, rest of world</b>45,353,797 low to 1,984,744,590 high = rest-of-world kg × World cephalopods per kg. No cell of its own.<span class="c">inside O29: (...-O21-O22)*O20</span></div></div></div>
 <div class="a">US part + EU part + rest of world, at each bound</div>
-<div class="b res"><b>Cephalopods killed per year for visitors worldwide</b>137,316,100 / 1,026,573,517 / 7,674,651,316<span class="c">O29 = (O8*O16*(O18+(O11-5)*(O18-O17))/O18-O21-O22)*O20+O23+O24 · Q29 = (Q8*Q16*(Q18+(Q11-5)*(Q18-Q17))/Q18-Q21-Q22)*Q20+Q23+Q24 · P29 = SQRT(O29*Q29)</span></div>
-<div class="b"><b>How the World figure is built</b>World = US part + EU part + rest of world, as the chain text in A27 states. The US and EU parts count overnight days only, so they are smaller than the US and EU results in section 1 (US low 45,382,419 against 57,697,599). World is therefore not the sum of the section 1 results and a rest-of-world block.<span class="c">O23:Q24 against I29:K29 and L29:N29</span></div>
+<div class="b res"><b>Cephalopods killed per year for visitors worldwide</b>137,451,229 / 1,028,740,465 / 7,699,508,755<span class="c">O29 = (O8*O16*(O18+(O11-5)*(O18-O17))/O18-O21-O22)*O20+O23+O24 · Q29 = (Q8*Q16*(Q18+(Q11-5)*(Q18-Q17))/Q18-Q21-Q22)*Q20+Q23+Q24 · P29 = SQRT(O29*Q29)</span></div>
+<div class="b"><b>How the World figure is built</b>World = US part + EU part + rest of world, as the chain text in A27 states. The US and EU parts count overnight days only, so they are smaller than the US and EU results in section 1 (US low 45,344,601 against 57,649,518). World is therefore not the sum of the section 1 results and a rest-of-world block.<span class="c">O23:Q24 against I29:K29 and L29:N29</span></div>
 <div class="h">3. Species group, sensitivity, and where the results go</div>
 <div class="g3"><div class="col"><div class="lab">Species group</div>
 <div class="b asm"><b>Species split</b>100% cephalopods in every jurisdiction, a single-group category (assumption). Cephalopods count in the totals.<span class="c">row 41 = row 29 × share (B41, T41:X41) · Dataset row 1283</span></div>
 <div class="b"><b>Molluscs</b>This sheet has no mollusc line. Bivalves and other non-cephalopod molluscs are FS-04, reported on a separate line in no total.<span class="c">Rollup row 11 (FS-04) · Rollup row 75</span></div>
 <div class="b"><b>Overlap with marine recreational fishing</b>Cephalopods a visitor catches and then eats are counted in SR-01; FS-03 is not reduced for them.<span class="c">Rollup row 147</span></div></div>
-<div class="col"><div class="lab">Arithmetic-midpoint sensitivity</div>
-<div class="b"><b>Central with arithmetic instead of geometric input midpoints</b>North Carolina 1,172,726; Latvia 51,308; United States 165,501,008; EU 148,295,187; World 357,815,523. Source-stated centrals (f = 5) are kept. Every line is below its central result.<span class="c">D30, G30, J30, M30, P30</span></div>
+<div class="col"><div class="lab">Sensitivity: plain averages of the inputs</div>
+<div class="b"><b>The same chain with each input at the average of its low and high</b>The whole calculation is run once more with every uncertain input set to the plain average of its low and high, instead of taking the geometric midpoint of the low and high results. The source-stated f = 5 and single-value inputs are kept. North Carolina 1,172,048; Latvia 51,511; United States 165,405,308; EU 148,880,761; World 358,212,606, which is 35% of the World central result. Every line is below its central result.<span class="c">D30, G30, J30, M30, P30</span></div>
 <div class="b"><b>Benchmark</b>No benchmark input; the ratio row is blank.<span class="c">row 14 empty · row 31 blank</span></div></div>
 <div class="col"><div class="lab">Where the results go</div>
 <div class="b"><b>Output block</b>One line, cephalopods; the other species lines are blank.<span class="c">G62:U62 = row 41</span></div>
-<div class="b"><b>Rollup</b>Category row and species row, World central 1,026,573,517.<span class="c">Rollup!G10:U10 = row 29 · Rollup!G199:U199 = G62:U62</span></div></div></div>
+<div class="b"><b>Rollup</b>Category row and species row, World central 1,028,740,465.<span class="c">Rollup!G10:U10 = row 29 · Rollup!G199:U199 = G62:U62</span></div></div></div>
+<div class="h">4. Mass per cephalopod, calculated on sheet Data_Cephalopod</div>
+<div class="a">Mean mass per animal = kilograms ÷ animals, where the animals of each line are its kilograms ÷ its weight per animal. The low mean uses the low weights and the high mean the high weights.</div>
+<div class="g2"><div class="col"><div class="lab">EU (also used for Latvia)</div>
+<div class="b src"><b>Cephalopod supply</b>1.45 kg live weight per person in 2023, of which squid 0.614 kg.<span class="c">Data_Cephalopod!B53:B54 · EUMOFA (2025), p. 38</span></div>
+<div class="b asm"><b>Split and weights per animal</b>The other 0.836 kg is half octopus, half cuttlefish (judgement). Weights are assumptions except cuttlefish (Jardas et al. (2004)).
+<table class="t"><tr><th>Kind</th><th class="n">kg per person</th><th class="n">kg per animal, low to high</th></tr>
+<tr><td>Squid</td><td class="n">0.614</td><td class="n">0.05 to 0.5</td></tr>
+<tr><td>Octopus</td><td class="n">0.418</td><td class="n">0.75 to 3</td></tr>
+<tr><td>Cuttlefish</td><td class="n">0.418</td><td class="n">0.084 to 1.054</td></tr></table><span class="c">Data_Cephalopod!A54:D57 · octopus share B55 · B56 = (B53-B54)*B55 · B57 = (B53-B54)*(1-B55)</span></div>
+<div class="b"><b>Mass per cephalopod, EU</b>0.081 low to 0.822 high kg = 1.45 kg ÷ 17.81 animals per person at the low weights, or 1.76 at the high weights.<span class="c">B6 = B53/SUM(E54:E57) · B7 = B53/SUM(F54:F57) · Dataset rows 199–202</span></div></div>
+<div class="col"><div class="lab">United States (also used for North Carolina)</div>
+<div class="b asm"><b>Mix by mass and weights per animal</b>Both shares are judgements; weights are assumptions except the low octopus weight (Leite et al. (2008), p. 6).
+<table class="t"><tr><th>Kind</th><th class="n">share by mass</th><th class="n">kg per animal, low to high</th></tr>
+<tr><td>Squid</td><td class="n">0.90</td><td class="n">0.05 to 0.5</td></tr>
+<tr><td>Octopus</td><td class="n">0.10</td><td class="n">0.46 to 3</td></tr></table><span class="c">Data_Cephalopod!A61:D62</span></div>
+<div class="b"><b>Mass per cephalopod, US</b>0.055 low to 0.545 high kg = 1 ÷ 18.22 animals per kg at the low weights, or 1.83 at the high weights.<span class="c">B8 = SUM(B61:B62)/SUM(E61:E62) · B9 = SUM(B61:B62)/SUM(F61:F62) · Dataset rows 203–206</span></div></div></div>
+<div class="col"><div class="lab">World</div>
+<div class="b src"><b>Capture by species</b>4,076,391 t live weight in 2023 over 25 species lines, the largest of the FAO group for squids, cuttlefishes, and octopuses; jumbo flying squid is the largest line at 1,225,798 t. Each line is assigned to one of eight weight groups.<span class="c">Data_Cephalopod!A24:D48, C49 · FAO FishStat Global capture production, release 2026.1.0 (2026)</span></div>
+<div class="b asm"><b>Weight per animal by group</b>
+<table class="t"><tr><th>Weight group</th><th class="n">kg per animal, low to high</th><th>Basis</th></tr>
+<tr><td>Jumbo flying squid</td><td class="n">3 to 7</td><td>IMARPE (2024); Chinese Taipei (2023)</td></tr><tr><td>Argentine shortfin squid</td><td class="n">0.08 to 0.5</td><td>low: Hendrickson (2016); high: assumption</td></tr><tr><td>Other flying squids</td><td class="n">0.08 to 0.5</td><td>as Argentine shortfin squid</td></tr><tr><td>Inshore squids</td><td class="n">0.05 to 0.3</td><td>assumption</td></tr><tr><td>Squids not identified</td><td class="n">0.05 to 0.3</td><td>assumption</td></tr><tr><td>Cuttlefish</td><td class="n">0.084 to 1.054</td><td>Jardas et al. (2004)</td></tr><tr><td>Octopus</td><td class="n">0.46 to 3</td><td>low: Leite et al. (2008), p. 6; high: assumption</td></tr><tr><td>Cephalopods not identified</td><td class="n">0.05 to 2</td><td>assumption</td></tr></table><span class="c">Data_Cephalopod!A13:D20</span></div>
+<div class="b"><b>Mass per cephalopod, World</b>0.094 low to 0.715 high kg = 4,076,391 t × 1,000 ÷ 43,372,591,302 animals at the low weights, or 5,701,856,895 at the high weights.<span class="c">B4 = SUM(C24:C48)*1000/SUM(G24:G48) · B5 = SUM(C24:C48)*1000/SUM(H24:H48) · Dataset rows 197–198</span></div></div>
 <div class="lg"><span class="src"><i></i>Published input</span><span class="asm"><i></i>Assumption, proxy, or own arithmetic outside the sheet</span><span class="calc"><i></i>Workbook calculation</span><span class="res"><i></i>Low / central / high result</span></div>
 </div></main></body></html>
