@@ -41,7 +41,7 @@ h1{font-size:22px;font-weight:600;margin:0 0 4px}
 <body>
 <main>
 <h1>Fish eaten by visitors (FS-02): calculation trace</h1>
-<p class="sub">Animals in tourism. Draft for internal review, 1 December 2026. Cell references are to sheet Calc_FS-02 of the master workbook.</p>
+<p class="sub">Animals in tourism. Draft for internal review, checked 5 December 2026 against the workbook. Cell references are to sheet Calc_FS-02 of the master workbook.</p>
 <div class="w">
 <div class="h" style="margin-top:0">Part 1. Regional chain (NC C:E, Latvia F:H, US I:K, EU L:N). US values shown as low / central / high</div>
 <div class="br">
@@ -51,16 +51,16 @@ h1{font-size:22px;font-weight:600;margin:0 0 4px}
 </div>
 <div class="col">
 <div class="lab">Seafood per visitor-day</div>
-<div class="b src"><b>Seafood supply per person</b>23.74 kg live weight per year. NC reads the US value<span class="s">FAO (2026), Food Balance Sheets, item 2960</span><span class="c">row 9 (I9:K9); Dataset r103:r106</span></div>
-<div class="b src"><b>Marine-visitor share (m)</b>0.30 / 0.458 / 0.70<span class="s">US: Teh et al. (2026) p. 8. LV, EU: Eurostat coastal nights. NC: Visit North Carolina</span><span class="c">row 15 (I15:K15); Dataset r110:r117</span></div>
-<div class="b src"><b>Consumption factor (f)</b>4 / 5 / 19: a marine visitor eats f times the local rate. World value used everywhere<span class="s">Teh et al. (2026) p. 9</span><span class="c">row 11 (I11:K11); Dataset r107:r109</span></div>
+<div class="b src"><b>Seafood supply per person</b>23.74 kg live weight per year. NC reads the US value<span class="s">FAO (2026), Food Balance Sheets, item 2960</span><span class="c">row 9 (I9:K9); Dataset r104:r107</span></div>
+<div class="b src"><b>Marine-visitor share (m)</b>0.30 / 0.458 / 0.70<span class="s">US: Teh et al. (2026) p. 8. LV, EU: Eurostat coastal nights. NC: Visit North Carolina</span><span class="c">row 15 (I15:K15); Dataset r111:r118</span></div>
+<div class="b src"><b>Consumption factor (f)</b>4 / 5 / 19: a marine visitor eats f times the local rate. World value used everywhere<span class="s">Teh et al. (2026) p. 9</span><span class="c">row 11 (I11:K11); Dataset r108:r110</span></div>
 <div class="a">&darr;</div>
 <div class="b grow"><b>Seafood eaten per visitor-day</b>0.124 / 0.184 / 0.885 kg = supply &divide; 365 &times; (m &times; f + 1 &minus; m)<span class="c">row 19 (I19:K19) = I9/365*(I15*I11+1-I15)</span></div>
 </div>
 <div class="col">
 <div class="lab">Fish per kg of seafood</div>
-<div class="b src"><b>Fish share of seafood, by mass</b>0.527 (US); 0.928 Latvia; 0.732 EU; 0.724 World<span class="s">FAO (2026), items 2761 to 2764 over 2960, own arithmetic</span><span class="c">row 10 (I10:K10); Dataset r162:r165</span></div>
-<div class="b asm"><b>Mean live mass per fish</b>0.543 to 1.901 kg (US and NC); Latvia 0.028 to 0.313; EU 0.177 to 0.483; World 0.119 to 0.196<span class="s">Own arithmetic on Mood and Brooke (2024) for World, EUMOFA (2025) Table 9, p. 47 for the EU, the NFI 2023 list for the US and NC, and EUMOFA (2026b) for Latvia</span><span class="c">row 13 (I13:K13); Dataset r174:r183</span></div>
+<div class="b src"><b>Fish share of seafood, by mass</b>0.527 (US); 0.928 Latvia; 0.732 EU; 0.724 World<span class="s">FAO (2026), items 2761 to 2764 over 2960, own arithmetic</span><span class="c">row 10 (I10:K10); Dataset r163:r166</span></div>
+<div class="b asm"><b>Mean live mass per fish</b>0.543 to 1.901 kg (US and NC); Latvia 0.028 to 0.313; EU 0.177 to 0.483; World 0.119 to 0.196<span class="s">Own arithmetic on Mood and Brooke (2024) for World, EUMOFA (2025) Table 9, p. 47 for the EU, the NFI 2023 list for the US and NC, and EUMOFA (2026b) for Latvia</span><span class="c">row 13 (I13:K13); Dataset r175:r184</span></div>
 <div class="a">&darr;</div>
 <div class="b grow"><b>Fish per kg of seafood eaten</b>0.277 / 0.519 / 0.971 = fish share &divide; mass. Low uses the high mass, high uses the low mass<span class="c">row 20: I20 = I10/K13; K20 = K10/I13</span></div>
 </div>
@@ -73,8 +73,8 @@ h1{font-size:22px;font-weight:600;margin:0 0 4px}
 <div class="h">Part 2. World chain (columns O:Q), low / central / high</div>
 <div class="row g3">
 <div class="b"><b>World tourist-days</b>30.39 / 36.67 / 44.58 billion (overnight only)<span class="c">O8:Q8 = Calc_TD!O6:Q6</span></div>
-<div class="b src"><b>Seafood per tourist-day, world mean</b>0.1272 kg, at f = 5<span class="s">Teh et al. (2026) p. 10</span><span class="c">row 16 (O16:Q16); Dataset r118</span></div>
-<div class="b src"><b>Teh world totals at f = 4 and f = 5</b>4,845,948 t and 5,876,352 t. Used only to rescale to another f: T(f) = T(5) + (f &minus; 5) &times; (T(5) &minus; T(4))<span class="s">Teh et al. (2026) Table 2, p. 14</span><span class="c">rows 17, 18; Dataset r119, r120; f in O11:Q11</span></div>
+<div class="b src"><b>Seafood per tourist-day, world mean</b>0.1272 kg, at f = 5<span class="s">Teh et al. (2026) p. 10</span><span class="c">row 16 (O16:Q16); Dataset r119</span></div>
+<div class="b src"><b>Teh world totals at f = 4 and f = 5</b>4,845,948 t and 5,876,352 t. Used only to rescale to another f: T(f) = T(5) + (f &minus; 5) &times; (T(5) &minus; T(4))<span class="s">Teh et al. (2026) Table 2, p. 14</span><span class="c">rows 17, 18; Dataset r120, r121; f in O11:Q11</span></div>
 </div>
 <div class="a">&darr;</div>
 <div class="row g1">
@@ -93,10 +93,10 @@ h1{font-size:22px;font-weight:600;margin:0 0 4px}
 
 <div class="h">Part 3. After the chain</div>
 <div class="row g4">
-<div class="b asm"><b>Species split</b>100% fish<span class="c">row 40 = row 29 &times; share; Dataset r1277</span></div>
+<div class="b asm"><b>Species split</b>100% fish<span class="c">row 40 = row 29 &times; share; Dataset r1282</span></div>
 <div class="b"><b>Output block</b>One line per species group<span class="c">Calc_FS-02!G61:U61</span></div>
 <div class="b"><b>Rollup</b>Category row and species row; World central in column T<span class="c">Rollup!G9:U9; Rollup!G190:U190</span></div>
-<div class="b src"><b>Checks on the sheet</b>World central is 0.172 of 124 billion farmed fish killed (Mood et al., 2023). Arithmetic-midpoint version: 12.18 billion<span class="c">P31 = P29/P14; Dataset r166:r168; P30</span></div>
+<div class="b src"><b>Checks on the sheet</b>World central is 0.172 of 124 billion farmed fish killed (Mood et al., 2023). Arithmetic-midpoint version: 12.18 billion<span class="c">P31 = P29/P14; Dataset r167:r169; P30</span></div>
 </div>
 <div class="lg">
 <span><i style="background:var(--src);border:1px solid var(--src-b)"></i>From a published source</span>

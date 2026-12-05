@@ -42,7 +42,7 @@ h1{font-size:22px;font-weight:600;margin:0 0 4px}
 <body>
 <main>
 <h1>Egg-laying hens (FS-10): calculation trace</h1>
-<p class="sub">Animals in tourism. Draft for internal review, 1 December 2026. Cell references are to sheets Calc_FS-10 (hens and pullets held) and Calc_FS-10K (male chicks killed at hatching) of the master workbook. Rows 8 to 22 hold the same inputs on both sheets.</p>
+<p class="sub">Animals in tourism. Draft for internal review, checked 5 December 2026 against the workbook. Cell references are to sheets Calc_FS-10 (hens and pullets held) and Calc_FS-10K (male chicks killed at hatching) of the master workbook. Rows 8 to 22 hold the same inputs on both sheets.</p>
 <div class="w">
 <div class="h" style="margin-top:0">Part 1. Hens and pullets held, regional chain (NC C:E, Latvia F:H, US I:K, EU L:N). Latvia values shown as low / central / high</div>
 <div class="br br4">
@@ -56,7 +56,7 @@ h1{font-size:22px;font-weight:600;margin:0 0 4px}
 <div class="a">&darr;</div>
 <div class="b"><b>Egg supply per person per day</b>0.0247 kg (Latvia) = supply &divide; 365<span class="c">row 9: F9 = F15/365</span></div>
 <div class="b src"><b>Hen-egg share of eggs</b>1 in NC, Latvia, the US, and the EU: no other egg series in the production data<span class="s">FAO (2025b), production data, year 2024</span><span class="c">row 10 (F10:H10); Dataset r1408:r1410</span></div>
-<div class="b asm grow"><b>Visitor intake relative to a resident</b>0.75 / 1 / 1.5. One assumption for every jurisdiction and every food category<span class="s">This study (assumption)</span><span class="c">row 11 (F11:H11); Dataset r71:r73</span></div>
+<div class="b asm grow"><b>Visitor intake relative to a resident</b>0.5 / 1 / 2. One assumption for every jurisdiction and every food category: between half and twice a resident's intake, so the central 1 is exactly the geometric midpoint of 0.5 and 2<span class="s">This study (assumption)</span><span class="c">row 11 (F11:H11); Dataset r71:r73</span></div>
 </div>
 <div class="col">
 <div class="lab">Kg of eggs per hen-year</div>
@@ -76,7 +76,7 @@ h1{font-size:22px;font-weight:600;margin:0 0 4px}
 </div>
 <div class="a">&darr; multiply the first two, divide by the third, multiply by the fourth</div>
 <div class="row g1">
-<div class="b res"><b>Hens and pullets held, Latvia</b>21,613 / 33,199 / 50,997 hen-years plus pullet-years. Central = square root of low &times; high<span class="c">F27 = F8*F9*F10*F11*F12/H13*(1+F19/(H20-F19)); H27 mirrors it with F13 and F20; G27 = SQRT(F27*H27)</span><span class="s">Same row gives NC 224,815 / 391,442 / 681,567 (C27:E27), US 26.0 / 38.5 / 57.0 million (I27:K27), EU 16.5 / 25.5 / 39.4 million (L27:N27). Row 12 (regional weighting) is 1 outside the World column.</span></div>
+<div class="b res"><b>Hens and pullets held, Latvia</b>14,409 / 31,301 / 67,996 hen-years plus pullet-years. Central = square root of low &times; high<span class="c">F27 = F8*F9*F10*F11*F12/H13*(1+F19/(H20-F19)); H27 mirrors it with F13 and F20; G27 = SQRT(F27*H27)</span><span class="s">Same row gives NC 149,877 / 369,055 / 908,756 (C27:E27), US 17.3 / 36.3 / 75.9 million (I27:K27), EU 11.0 / 24.0 / 52.5 million (L27:N27). Row 12 (regional weighting) is 1 outside the World column.</span></div>
 </div>
 
 <div class="h">Part 2. Hens and pullets held, World chain (columns O:Q), low / central / high</div>
@@ -89,7 +89,7 @@ h1{font-size:22px;font-weight:600;margin:0 0 4px}
 <div class="lab">World-average hens per visitor-day</div>
 <div class="b src"><b>Egg supply per person, World</b>10.79 kg per year; 0.0296 kg per day<span class="s">FAO (2026), Food Balance Sheets, item 2744 Eggs, year 2023</span><span class="c">rows 15, 9 (O15:Q15, O9:Q9); Dataset r449</span></div>
 <div class="b src"><b>Hen-egg share of eggs, World</b>0.937 = 93,693,573 t of hen eggs over 99,994,497 t of all eggs<span class="s">FAO (2025b), production data, year 2024; own arithmetic</span><span class="c">row 10 (O10:Q10); Dataset r453</span></div>
-<div class="b asm"><b>Visitor intake relative to a resident</b>0.75 / 1 / 1.5<span class="s">This study (assumption)</span><span class="c">row 11 (O11:Q11); Dataset r71:r73</span></div>
+<div class="b asm"><b>Visitor intake relative to a resident</b>0.5 / 1 / 2<span class="s">This study (assumption)</span><span class="c">row 11 (O11:Q11); Dataset r71:r73</span></div>
 <div class="b src grow"><b>Yield per laying hen, World</b>10.837 kg per year<span class="s">FAO (2025b), hen eggs in shell, yield, year 2024</span><span class="c">rows 16, 13 (O13:Q13); Dataset r452</span></div>
 </div>
 <div class="col">
@@ -102,7 +102,7 @@ h1{font-size:22px;font-weight:600;margin:0 0 4px}
 </div>
 <div class="a">&darr; multiply the three, then by hens plus pullets per hen (Part 1, same EFSA ages)</div>
 <div class="row g1">
-<div class="b res"><b>Hens and pullets held, World</b>68.2 million / 122.2 million / 218.7 million<span class="c">O27 = O8*O9*O10*O11*O12/Q13*(1+O19/(Q20-O19)); Q27 mirrors it; P27 = SQRT(O27*Q27)</span><span class="s">The central is the midpoint of O27 and Q27. Input centrals feed only the sensitivity row 28.</span></div>
+<div class="b res"><b>Hens and pullets held, World</b>45.5 million / 115.2 million / 291.7 million<span class="c">O27 = O8*O9*O10*O11*O12/Q13*(1+O19/(Q20-O19)); Q27 mirrors it; P27 = SQRT(O27*Q27)</span><span class="s">The central is the midpoint of O27 and Q27. Input centrals feed only the sensitivity row 28.</span></div>
 </div>
 
 <div class="h">Part 3. Male chicks killed at hatching (sheet Calc_FS-10K), low / central / high</div>
@@ -126,8 +126,8 @@ h1{font-size:22px;font-weight:600;margin:0 0 4px}
 </div>
 <div class="a">&darr; multiply the three: hen-years &times; hens placed per hen-year &times; male chicks per hen placed</div>
 <div class="row g2">
-<div class="b res"><b>Male chicks killed per year, Latvia</b>11,270 / 20,691 / 37,987<span class="c">Calc_FS-10K!F27 = F8*F9*F10*F11*F12/H13*(365/7)/(H20-F19)*F21/(1-F21); G27 = SQRT(F27*H27)</span><span class="s">Same row gives NC 117,225 / 243,957 / 507,698, US 13.5 / 24.0 / 42.4 million, EU 8.58 / 15.9 / 29.3 million.</span></div>
-<div class="b res"><b>Male chicks killed per year, World</b>35.6 million / 76.1 million / 162.9 million<span class="c">Calc_FS-10K!O27 = O8*O9*O10*O11*O12/Q13*(365/7)/(Q20-O19)*O21/(1-O21); P27 = SQRT(O27*Q27)</span><span class="s">Killed per year, so it stays out of the animals held total.</span></div>
+<div class="b res"><b>Male chicks killed per year, Latvia</b>7,513 / 19,507 / 50,650<span class="c">Calc_FS-10K!F27 = F8*F9*F10*F11*F12/H13*(365/7)/(H20-F19)*F21/(1-F21); G27 = SQRT(F27*H27)</span><span class="s">Same row gives NC 78,150 / 230,005 / 676,930, US 9.0 / 22.6 / 56.6 million, EU 5.72 / 15.0 / 39.1 million.</span></div>
+<div class="b res"><b>Male chicks killed per year, World</b>23.7 million / 71.8 million / 217.3 million<span class="c">Calc_FS-10K!O27 = O8*O9*O10*O11*O12/Q13*(365/7)/(Q20-O19)*O21/(1-O21); P27 = SQRT(O27*Q27)</span><span class="s">Killed per year, so it stays out of the animals held total.</span></div>
 </div>
 
 <div class="h">Part 4. After the chain (both sheets)</div>
