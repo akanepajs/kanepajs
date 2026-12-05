@@ -56,7 +56,7 @@ h1{font-size:22px;font-weight:600;margin:0 0 4px}
 <div class="a">&darr;</div>
 <div class="b"><b>Egg supply per person per day</b>0.0247 kg (Latvia) = supply &divide; 365<span class="c">row 9: F9 = F15/365</span></div>
 <div class="b src"><b>Hen-egg share of eggs</b>1 in NC, Latvia, the US, and the EU: no other egg series in the production data<span class="s">FAO (2025b), production data, year 2024</span><span class="c">row 10 (F10:H10); Dataset r1408:r1410</span></div>
-<div class="b asm grow"><b>Visitor intake relative to a resident</b>0.5 / 1 / 2. One assumption for every jurisdiction and every food category: between half and twice a resident's intake, so the central 1 is exactly the geometric midpoint of 0.5 and 2<span class="s">This study (assumption)</span><span class="c">row 11 (F11:H11); Dataset r71:r73</span></div>
+<div class="b asm grow"><b>Visitor intake relative to a resident</b>0.5 / 1 / 2. How many eggs a visitor eats per day compared with a resident: from half as many to twice as many, with the same amount (1) as the central. One assumption for every jurisdiction and every food category<span class="s">This study (assumption)</span><span class="c">row 11 (F11:H11); Dataset r71:r73</span></div>
 </div>
 <div class="col">
 <div class="lab">Kg of eggs per hen-year</div>
@@ -102,7 +102,7 @@ h1{font-size:22px;font-weight:600;margin:0 0 4px}
 </div>
 <div class="a">&darr; multiply the three, then by hens plus pullets per hen (Part 1, same EFSA ages)</div>
 <div class="row g1">
-<div class="b res"><b>Hens and pullets held, World</b>45.5 million / 115.2 million / 291.7 million<span class="c">O27 = O8*O9*O10*O11*O12/Q13*(1+O19/(Q20-O19)); Q27 mirrors it; P27 = SQRT(O27*Q27)</span><span class="s">The central is the midpoint of O27 and Q27. Input centrals feed only the sensitivity row 28.</span></div>
+<div class="b res"><b>Hens and pullets held, World</b>45.5 million / 115.2 million / 291.7 million<span class="c">O27 = O8*O9*O10*O11*O12/Q13*(1+O19/(Q20-O19)); Q27 mirrors it; P27 = SQRT(O27*Q27)</span><span class="s">The central is the midpoint of O27 and Q27.</span></div>
 </div>
 
 <div class="h">Part 3. Male chicks killed at hatching (sheet Calc_FS-10K), low / central / high</div>
@@ -135,7 +135,7 @@ h1{font-size:22px;font-weight:600;margin:0 0 4px}
 <div class="b asm"><b>Species split</b>100% birds<span class="c">row 35 = row 27 &times; share; Dataset r1411</span></div>
 <div class="b"><b>Output block</b>One line per species group<span class="c">G56:U56 on each sheet</span></div>
 <div class="b"><b>Rollup</b>Category rows read row 27; World central in column T<span class="c">Rollup!G19:U19 (held), G20:U20 (killed); species rows G267:U267, G275:U275</span></div>
-<div class="b"><b>Checks on the sheet</b>Arithmetic-midpoint version, World: 113.7 million hens and pullets; 69.7 million male chicks. The benchmark row 14 is empty on both sheets<span class="c">P28 on each sheet; row 29 blank</span></div>
+<div class="b"><b>Checks on the sheet</b>Rerun with averages: row 28 runs the chain once more with the average of low and high, instead of the midpoint, for each input whose central is a midpoint. World: 113.7 million hens and pullets, 1.3% below the main result; 69.7 million male chicks, 2.8% below. The benchmark row 14 is empty on both sheets<span class="c">P28 on each sheet; row 29 blank</span></div>
 </div>
 <div class="lg">
 <span><i style="background:var(--src);border:1px solid var(--src-b)"></i>From a published source</span>

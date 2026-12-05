@@ -88,7 +88,7 @@ h1{font-size:22px;font-weight:600;margin:0 0 4px}
 </div>
 <div class="a">&darr;</div>
 <div class="row g1">
-<div class="b res"><b>Fish killed, World</b>6.40 billion / 21.27 billion / 70.71 billion<span class="c">O29 = (O8*O16*(O18+(O11-5)*(O18-O17))/O18 - O21 - O22)*O20 + O23 + O24; Q29 same in column Q; P29 = SQRT(O29*Q29)</span><span class="s">The central is the midpoint of O29 and Q29. The central cells P21:P24 are shown but feed nothing.</span></div>
+<div class="b res"><b>Fish killed, World</b>6.40 billion / 21.27 billion / 70.71 billion<span class="c">O29 = (O8*O16*(O18+(O11-5)*(O18-O17))/O18 - O21 - O22)*O20 + O23 + O24; Q29 same in column Q; P29 = SQRT(O29*Q29)</span><span class="s">The central is the midpoint of O29 and Q29.</span></div>
 </div>
 
 <div class="h">Part 3. After the chain</div>
@@ -96,7 +96,7 @@ h1{font-size:22px;font-weight:600;margin:0 0 4px}
 <div class="b asm"><b>Species split</b>100% fish<span class="c">row 40 = row 29 &times; share; Dataset r1282</span></div>
 <div class="b"><b>Output block</b>One line per species group<span class="c">Calc_FS-02!G61:U61</span></div>
 <div class="b"><b>Rollup</b>Category row and species row; World central in column T<span class="c">Rollup!G9:U9; Rollup!G190:U190</span></div>
-<div class="b src"><b>Checks on the sheet</b>World central is 0.172 of 124 billion farmed fish killed (Mood et al., 2023). Arithmetic-midpoint version: 12.18 billion<span class="c">P31 = P29/P14; Dataset r167:r169; P30</span></div>
+<div class="b src"><b>Checks on the sheet</b>World central is 0.172 of 124 billion farmed fish killed (Mood et al., 2023). Rerun with averages: row 30 runs the chain once more with the average of low and high, instead of the midpoint, for each input whose central is a midpoint. World: 12.18 billion, 43% below the main result<span class="c">P31 = P29/P14; Dataset r167:r169; P30</span></div>
 </div>
 <div class="lg">
 <span><i style="background:var(--src);border:1px solid var(--src-b)"></i>From a published source</span>
