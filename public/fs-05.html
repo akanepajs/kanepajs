@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Chickens killed for meat eaten by visitors (FS-05): calculation trace</title>
+<style>
+:root { --font-mono: Consolas, monospace; --text-primary: #1f1f1d; --text-secondary: #5f5e5a; --border-strong: #b4b2a9; }
+body { margin: 24px auto; max-width: 1032px; padding: 0 24px; background: white; color: var(--text-primary); font-family: system-ui, sans-serif; }
+h1 { margin: 0 0 4px; font-size: 24px; }
+p { margin: 0 0 12px; color: var(--text-secondary); font-size: 14px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.w{--calc:#f1efe8;--calc-b:#b4b2a9;--src:#e1f5ee;--src-b:#0f6e56;--asm:#faeeda;--asm-b:#854f0b;--res:#eeedfe;--res-b:#534ab7;--ink:#1f1f1d;--ink2:#5f5e5a;font-size:13px;line-height:1.45;padding:8px 0}
+[data-mode="dark"] .w{--calc:#2c2c2a;--calc-b:#5f5e5a;--src:#04342c;--src-b:#5dcaa5;--asm:#412402;--asm-b:#ef9f27;--res:#26215c;--res-b:#afa9ec;--ink:#ecebe6;--ink2:#b4b2a9}
+.w .b{border:1px solid var(--calc-b);border-radius:8px;padding:8px 10px;background:var(--calc);color:var(--ink)}
+.w .b b{display:block;font-weight:500;font-size:14px}
+.w .src{background:var(--src);border-color:var(--src-b)}
+.w .asm{background:var(--asm);border:1px dashed var(--asm-b)}
+.w .res{background:var(--res);border:1.5px solid var(--res-b)}
+.w .c{display:block;font-family:var(--font-mono);font-size:12px;color:var(--ink2);margin-top:3px;overflow-wrap:anywhere}
+.w .a{text-align:center;color:var(--text-secondary);font-size:13px;margin:6px 0}
+.w .h{font-weight:500;font-size:14px;margin:14px 0 8px;color:var(--text-primary)}
+.w .g3{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:10px}
+.w .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.w .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.w .col{display:flex;flex-direction:column;gap:7px;border:1px dashed var(--border-strong);border-radius:10px;padding:8px}
+.w .lab{font-size:12px;font-weight:500;color:var(--text-secondary)}
+.w .lg{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:12px;color:var(--text-secondary)}
+.w .lg i{display:inline-block;width:20px;height:11px;border-radius:3px;vertical-align:middle;margin-right:5px}
+
+.w .h { font-size: 15px; font-weight: 650; }
+.w .lab { font-weight: 650; }
+.w .b b { font-weight: 650; }
+.w .w-note { margin: 0 0 8px; }
+.w > .b { margin-bottom: 8px; }
+.w .lg .src i { background:var(--src);border:1px solid var(--src-b); }
+.w .lg .asm i { background:var(--asm);border:1px dashed var(--asm-b); }
+.w .lg .calc i { background:var(--calc);border:1px solid var(--calc-b); }
+.w .lg .res i { background:var(--res);border:1.5px solid var(--res-b); }
+@media (max-width: 720px) {
+  body { margin: 15px auto; padding: 0 14px; }
+  .w .g4, .w .g3, .w .g2 { grid-template-columns: minmax(0, 1fr); }
+}
+</style></head>
+<body><main>
+<h1>Chickens killed for meat eaten by visitors (FS-05)</h1>
+<p>Calculation trace checked 5 December 2026 against the workbook. Results are chickens killed per year for the chicken meat visitors eat, in North Carolina, Latvia, the US, the EU, and the World, shown as low / central / high. One sheet holds the whole chain (Calc_FS-05): there is no companion sheet and no second-line result. Cell references are to that sheet unless another sheet is named.</p>
+<div class="w">
+<div class="h">1. Inputs by jurisdiction (North Carolina C:E, Latvia F:H, US I:K, EU L:N, World O:Q)</div>
+<div class="g4"><div class="col"><div class="lab">Visitor-days</div>
+<div class="b"><b>Tourist-days per year</b>North Carolina 100.56 / 121.55 / 139.05 million; Latvia 17.52 / 18.17 / 18.85 million; US 11.62 billion, one survey total; EU 7.06 / 7.38 / 7.71 billion; World 30.39 / 36.67 / 44.58 billion. The North Carolina central uses the source-stated 3.5 nights per trip, not a midpoint. The World total leaves out same-day visits.<span class="c">row 8 = Calc_TD row 6 (C6:Q6)</span></div></div>
+<div class="col"><div class="lab">Chicken meat per visitor-day</div>
+<div class="b src"><b>Poultry meat food supply per person</b>54.55 kg per year, carcass weight (US, also used for North Carolina); Latvia 32.47; EU 23.53; World 17.01. All 2023, all poultry, availability at retail rather than intake.<span class="c">row 15 · Dataset rows 63–66 · FAO (2026), item 2734 Poultry Meat, element 645</span></div>
+<div class="b"><b>Supply per person per day</b>0.1495 kg (US and North Carolina); Latvia 0.0890; EU 0.0645; World 0.0466 = supply ÷ 365.<span class="c">row 9: C9 = C15/365</span></div>
+<div class="b src"><b>Chicken and poultry meat production</b>Chicken 20,176,637 t of 22,548,165 t of poultry (US, also used for North Carolina); Latvia 38,460 of 38,480; EU 11,761,942.78 of 13,884,924.66; World 128,307,229.46 of 146,150,986.09. All 2024.<span class="c">rows 16, 17 · Dataset rows 75–82 · FAO (2025b), item 1058 Meat of chickens and item 1808 Meat, Poultry, element 5510</span></div>
+<div class="b"><b>Chicken share of poultry meat</b>0.8948 (US and North Carolina); Latvia 0.9995; EU 0.8471; World 0.8779. A production share applied to the meat visitors eat; trade is not adjusted for.<span class="c">row 10: C10 = C16/C17</span></div></div>
+<div class="col"><div class="lab">Visitor intake relative to a resident</div>
+<div class="b asm"><b>Intake factor</b>0.75 / 1 / 1.5. Assumption with no in-class source; one set of values for every jurisdiction. The central 1 is a declared value, not the geometric midpoint of 0.75 and 1.5 (1.0607).<span class="c">row 11 (C11:Q11) · Dataset rows 71–73 · This study (assumption)</span></div></div>
+<div class="col"><div class="lab">Kg per chicken</div>
+<div class="b src"><b>Chicken carcass weight</b>2.107 kg per animal (US, also used for North Carolina); Latvia 1.752; EU 1.76; World 1.634. All 2024, point values.<span class="c">row 13 · Dataset rows 67–70 · FAO (2025b), item 1058, element 5424</span></div>
+<div class="b"><b>Chickens per 1,000 visitor-days at intake 1</b>63.47 (US and North Carolina); Latvia 50.75; EU 31.03; World 25.04 before the regional weighting. Chicken meat per visitor-day: 0.1337, 0.0889, 0.0546, and 0.0409 kg. No cell of its own.<span class="c">row 9 × row 10 × 1,000 ÷ row 13</span></div></div></div>
+<div class="a">Tourist-days × supply per day × chicken share × intake factor × regional weighting ÷ carcass weight. The low takes the low intake factor and the high carcass weight; the high the reverse (carcass weights are point values).</div>
+<div class="h">2. Results for North Carolina, Latvia, the US, and the EU (row 23)</div>
+<div class="g2">
+<div class="b res"><b>Chickens killed per year, North Carolina</b>4,787,044 / 7,960,831 / 13,238,824<span class="c">C23 = C8*C9*C21*C22, C21 = C10*C11, C22 = C12/E13 · E23 mirrors it, E22 = E12/C13 · D23 = SQRT(C23*E23)</span><span class="s">US supply, chicken share, and carcass weight (column R names the US; no state food balance).</span></div>
+<div class="b res"><b>Chickens killed per year, Latvia</b>666,799 / 978,266 / 1,435,223<span class="c">F23 = F8*F9*F21*F22, F21 = F10*F11, F22 = F12/H13 · H23 mirrors it, H22 = H12/F13 · G23 = SQRT(F23*H23)</span><span class="s">Latvia's own supply, chicken share, and carcass weight.</span></div>
+<div class="b res"><b>Chickens killed per year, the US</b>553,101,545 / 782,203,706 / 1,106,203,090<span class="c">I23 = I8*I9*I21*I22, I21 = I10*I11, I22 = I12/K13 · K23 mirrors it, K22 = K12/I13 · J23 = SQRT(I23*K23)</span><span class="s">Visitor-days are a point value, so the range comes from the intake factor alone.</span></div>
+<div class="b res"><b>Chickens killed per year, the EU</b>164,379,220 / 242,921,950 / 358,993,513<span class="c">L23 = L8*L9*L21*L22, L21 = L10*L11, L22 = L12/N13 · N23 mirrors it, N22 = N12/L13 · M23 = SQRT(L23*N23)</span><span class="s">EU supply, chicken share, and carcass weight.</span></div>
+</div>
+<div class="a">Regional weighting (row 12) is 1 outside the World column.</div>
+<div class="h">3. World (columns O:Q), visitor-days weighted by where they fall</div>
+<div class="g3"><div class="col"><div class="lab">Visitor-days in three groups</div>
+<div class="b"><b>US and EU overnight tourist-days</b>US 9.14 billion; EU 5.55 / 5.79 / 6.05 billion. Same-day visits are left out, as in the World total. These are 48% of World tourist-days at the low, 41% at the central, and 34% at the high.<span class="c">Calc_TD!I7:K7, L7:N7</span></div>
+<div class="b"><b>Other World tourist-days</b>15.71 billion low to 29.40 billion high = World minus US and EU overnight days. No cell of its own.<span class="c">Calc_TD!O6-I7-L7 · Q6-K7-N7</span></div></div>
+<div class="col"><div class="lab">Rates for each group</div>
+<div class="b"><b>US and EU days</b>Carry their own supply, chicken share, and carcass weight from section 1 (0.1337 and 0.0546 kg of chicken meat per day; 2.107 and 1.76 kg per chicken).<span class="c">rows 9, 10, 13, columns J and M</span></div>
+<div class="b asm"><b>Poultry meat food supply per person, rest of world</b>14.83 kg per year, 2023 = World minus the US and the EU in the food balance: (137,144 − 18,735 − 10,604) thousand t ÷ (8.063 − 0.343 − 0.451) billion people. Computed in the Dataset, not on the sheet. The other days carry it at the World chicken share (0.8779) and carcass weight (1.634 kg).<span class="c">O18:Q18 · Dataset row 1382 · This study (own arithmetic) on FAO (2026)</span></div>
+<div class="b"><b>Regional weighting</b>1.4390 / 1.3443 / 1.2626 = chickens needed with the three groups counted separately, over chickens needed if every World day used World averages. Above 1 because US and EU days carry more chicken meat per day than the World average.<span class="c">O12 = (Calc_TD!I7*$J9*$J10/$J13+Calc_TD!L7*$M9*$M10/$M13)/(Calc_TD!O6*O9*O10/O13)+(Calc_TD!O6-Calc_TD!I7-Calc_TD!L7)/Calc_TD!O6*O18/O15 · P12 and Q12 use Calc_TD columns J, M, P and K, N, Q</span></div></div>
+<div class="col"><div class="lab">The same result as three blocks</div>
+<div class="b"><b>US overnight block</b>435,045,596 low to 870,091,193 high. No cell of its own.<span class="c">O11*Calc_TD!I7*J9*J10/J13 · high: Q11, Calc_TD!K7</span></div>
+<div class="b"><b>EU overnight block</b>129,058,086 low to 281,394,404 high. No cell of its own.<span class="c">O11*Calc_TD!L7*M9*M10/M13 · high: Q11, Calc_TD!N7</span></div>
+<div class="b"><b>Rest of world block</b>257,159,718 low to 962,650,433 high. No cell of its own.<span class="c">O11*(Calc_TD!O6-I7-L7)*O18/365*O10/Q13 · high mirrors it</span></div>
+<div class="b"><b>Blocks add up to the World result</b>The three blocks sum to O23 and Q23, because the carcass weight is a point value. The US and EU blocks count overnight days only, so they are smaller than the US and EU results in section 2, which include same-day visits.<span class="c">sum of blocks = O23, Q23</span></div></div></div>
+<div class="a">World tourist-days × World supply per day × World chicken share × intake factor × regional weighting ÷ World carcass weight</div>
+<div class="b res"><b>Chickens killed per year, World</b>821,263,401 / 1,317,673,156 / 2,114,136,029<span class="c">O23 = O8*O9*O21*O22, O21 = O10*O11, O22 = O12/Q13 · Q23 mirrors it, Q22 = Q12/O13 · P23 = SQRT(O23*Q23)</span><span class="s">The central regional weighting P12 feeds only the sensitivity row 24.</span></div>
+<div class="h">4. Centrals, checks, and where the results go</div>
+<div class="g2">
+<div class="b"><b>Every central is the geometric midpoint of the results</b>Each central in row 23 is SQRT(low × high), in all five jurisdictions. So the central carries the intake factor as 1.0607, not the declared 1, and visitor-days as the midpoint of their low and high, not the row 8 central. The declared 1 and the row 8 centrals enter only row 24.<span class="c">D23, G23, J23, M23, P23 = SQRT(low*high)</span></div>
+<div class="b"><b>Sensitivity: the chain at input centrals</b>North Carolina 7,715,019; Latvia 922,318; US 737,468,727; EU 229,029,010; World 1,234,415,370. That is 3.09% below the central in North Carolina, 5.72% in Latvia, the US, and the EU, and 6.32% for the World, mostly because the intake factor enters at 1.<span class="c">D24 = W8*W9*W10*W11*W12/W13 (helper columns W, AA, AE, AI, AM; W11 = D11)</span></div>
+<div class="b src"><b>Scale check</b>Central as a share of chickens slaughtered in 2024: North Carolina 0.85% of 941,626,000; Latvia 4.46% of 21,951,000; US 8.17% of 9,574,243,000; EU 3.64% of 6,682,259,000; World 1.68% of 78,533,920,000. The meat visitors eat includes imports, so this is a scale check, not a claim on local slaughter.<span class="c">D25 = D23/D14 · row 14 · Dataset rows 83–87 · USDA NASS (2025d), p. 19 (North Carolina); FAO (2025b) for the others, with the Locator quoting Our World in Data for Latvia, the US, and the World</span></div>
+<div class="b asm"><b>Species split and Rollup</b>100% birds. Output row 52 carries row 23 to the Rollup: category row 7 and species row 171. A cruise-ship case (Dataset row 355) is filed under this category, but no cell of the sheet reads it.<span class="c">row 31 = row 23 × share (T31:X31, from B31) · Dataset row 74 · This study (assumption) · G52:U52 · Rollup!G7:U7, G171:U171</span></div>
+</div>
+<div class="lg"><span class="src"><i></i>Published input</span><span class="asm"><i></i>Assumption, proxy, or own arithmetic outside the sheet</span><span class="calc"><i></i>Workbook calculation</span><span class="res"><i></i>Low / central / high result</span></div>
+</div></main></body></html>
