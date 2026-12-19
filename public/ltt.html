@@ -69,6 +69,10 @@ a{color:var(--acc)}
 .ev .ts{font-size:.8rem;margin-top:6px;display:inline-block}
 .era{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:22px 0 8px -22px;padding-left:22px}
 .note{font-size:.84rem;color:var(--mut)}
+.fix{margin-top:8px;padding:7px 10px;border-radius:8px;background:rgba(215,133,28,.12);border-left:3px solid var(--uk);font-size:.84rem}
+.fix b{color:var(--uk)}
+.fix a{color:inherit}
+.ev .tag.f{border-color:var(--uk);color:var(--uk)}
 .q{border-left:3px solid var(--acc);padding:2px 0 2px 12px;margin:10px 0}
 ul.tight{padding-left:20px;margin:.4em 0} ul.tight li{margin:.2em 0}
 footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-size:.82rem;color:var(--mut)}
@@ -147,7 +151,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
 
 <!-- ====================== LAIKA LĪNIJA ====================== -->
 <h2>2. Kā līdz tam nonāca: laika līnija</h2>
-<p class="note">● pilns aplis = mainās īpašuma struktūra · ○ = notikums vai piedāvājums · raustīta josla = <b>tikai piedāvāts</b>, nav īstenots.</p>
+<p class="note">● pilns aplis = mainās īpašuma struktūra · ○ = notikums vai piedāvājums · raustīta josla = <b>tikai piedāvāts</b>, nav īstenots · <span style="color:var(--uk)">▍<b>labots</b></span> = video teiktais atšķiras no ārējiem avotiem; video versija norādīta zem kartītes.</p>
 
 <div class="tl" id="tl"></div>
 
@@ -169,6 +173,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-si
 <footer>
 <p><b>Avots:</b> Andris Šuvajevs, <a href="https://youtu.be/gcxZVpT8mnk" target="_blank" rel="noopener">“LMT, Tet un Telia politiskā drāma: kurš melo? | SLĒGTĀ SĒDE ar Šuvajevu #1”</a>, YouTube, 15.12.2026 (ierakstīts 14.12.2026). Teksts veidots pēc automātiskā LV transkripta; procenti un datumi ir tādi, kā tos min autors, un nav pārbaudīti pret primārajiem dokumentiem.</p>
 <p><b>Vienkāršojumi:</b> Telia un valsts daļas tiek turētas caur meitas uzņēmumiem un vairākām kapitālsabiedrībām; šeit tie apvienoti. LMT sākotnējā valsts daļa (51%) attēlota kā VEF 23% + citas valsts struktūras 28%. Tilts Communications britu/somu proporcija 1994. gadā podkāstā nav minēta.</p>
+<p><b>Labojumi (19.12.2026):</b> 2000–2004 šķīrējtiesas apraksts labots pēc ārējiem avotiem (atzīmēts kartītē). 2025. gada lēmumam pievienots precīzs datums (17.07.2025); tas sakrīt ar video teikto “2025. gada vasarā”.</p>
 <p>Vizualizācija: <a href="https://kanepajs.eu/ltt">kanepajs.eu/ltt</a></p>
 </footer>
 </main>
@@ -217,9 +222,12 @@ const T = [
   p:'Somi apvienojas ar zviedriem. No vairākiem 90. gadu investoriem paliek <b>viens</b>: Telia tagad ir gan Lattelekom (49%), gan LMT (49%). Šī ir šodienas struktūra.',
   bars:[['Lattelekom',[['state',51],['telia',49,'Telia 49%']]],['LMT',[['tet',23],['state',28],['telia',49,'Telia 49%']]]]},
 
- {era:'2003–2019: plāni nāk un iet, struktūra paliek'},
- {y:'2003', t:'Monopols beidzas; šķīrējtiesa', ts:1515,
-  p:'Telia iesūdz Lattelekom (pretprasība no Lattelekom), Stokholmas šķīrējtiesa. Repšes valdības laikā mierizlīgums; Saeima to nosoda, bet puses atsauc prasības.'},
+ {era:'2000–2019: plāni nāk un iet, struktūra paliek'},
+ {y:'2000–2004', t:'Šķīrējtiesa par monopola saīsināšanu', ts:1515,
+  p:'Valsts saīsina Lattelekom monopolu no 2013. līdz 2003. gada beigām. <b>2000. gada vasarā Tilts Communications</b> (toreiz somu Sonera meita) vēršas pret <b>Latvijas valsti</b> ICC šķīrējtiesā Parīzē, prasot kompensāciju; valsts ceļ pretprasību par tīkla modernizācijas saistību nepildīšanu. Pēc 2002. gada apvienošanās prasību (~80 milj. latu) pārņem TeliaSonera. <b>03.03.2004</b> Repšes atkāpušās valdības laikā noslēgts mierizlīgums, abas puses atsauc prasības; <b>04.03.2004</b> Saeima to nosoda.',
+  fix:{video:'“2003. gadā Telija iesūdz tiesā Lattelekom, Lattelekom iet ar pretprasību, Stokholmas šķīrējtiesā.”',
+    note:'Prasītājs bija Tilts Communications (Sonera), atbildētājs — valsts, nevis Lattelekom; process sākās 2000. gadā; tiesa — ICC (Parīze). Daļā toreizējo mediju gan minēta arī Stokholma.',
+    src:[['Baltic Times, 2000','https://www.baltictimes.com/news/articles/1925/'],['Baltic Times, 2003','https://www.baltictimes.com/news/articles/8307/'],['Saeimas paziņojums, 04.03.2004','https://www.vestnesis.lv/ta/id/85478'],['Baltic Times, 2004','https://www.baltictimes.com/news/articles/9840/']]}},
  {y:'2007', t:'Kalvīša valdība: privatizēt abus', prop:true, ts:1547,
   p:'Valsts pārdotu LMT daļas TeliaSonera; Lattelecom — vadības un darbinieku izpirkums (MBO) ar finanšu investoriem. Finanšu krīze to aptur.'},
  {y:'2009–2014', t:'Abi uzņēmumi aug un sāk konkurēt', ts:1643,
@@ -234,8 +242,9 @@ const T = [
  {y:'Vasara 2024', t:'Telia piedāvājums (Siliņas valdība)', prop:true, ts:1811,
   p:'Sadalīt Tet: telekomunikāciju biznesu pārdot LMT; Telia pārdod valstij savus 49% Tet; Tet pārdod 1% LMT, lai LMT būtu <b>50/50</b> valstij un Telia. (Pēc LETA rīcībā nonākuša EM IP ziņojuma.)',
   bars:[['Tet (plāns)',[['state',100,'valsts 100% (bez telekom.)']]],['LMT (plāns)',[['state',50],['telia',50]]]], prop2:true},
- {y:'Vasara 2025', t:'Siliņas valdība: valsts izpirks Telia', prop:true, ts:2012,
-  p:'Telia piedāvājuma vietā — izpirkt Telia daļas abos uzņēmumos ar Latvenergo un LVRTC naudu (un, iespējams, stratēģisko investoru). Publiski minētas summas: simtiem miljonu, līdz pusmiljardam.',
+ {y:'17.07.2025', t:'Siliņas valdība: valsts izpirks Telia', prop:true, ts:2012,
+  p:'Telia piedāvājuma vietā — izpirkt Telia daļas abos uzņēmumos ar Latvenergo un LVRTC naudu (un, iespējams, stratēģisko investoru). 17. jūlijā valdība atbalsta Latvenergo un LVRTC iniciatīvu, un tajā pašā dienā Latvenergo, LVRTC un Telia paraksta saprašanās memorandu. Publiski minētas summas: simtiem miljonu, līdz pusmiljardam.',
+  src:[['LVRTC: darījuma hronoloģija','https://www.lvrtc.lv/en/?p=32749'],['Latvenergo, 17.07.2025','https://latvenergo.lv/jaunumi/preses-relizes/relize/latvenergo-and-lvrtc-enter-memorandum-understanding-telia-company-purchase-tet-and-lmt-shares']],
   bars:[['Tet (plāns)',[['state',100,'valsts 100%']]],['LMT (plāns)',[['state',100,'valsts (+ investors?)']]]], prop2:true},
  {y:'Maijs 2026', t:'Siliņas valdība krīt; nāk Kulbergs', ts:2155,
   p:'Process faktiski restartējas.'},
@@ -254,12 +263,15 @@ const T = [
 document.getElementById('tl').innerHTML = T.map(e=>{
   if(e.era) return `<div class="era">${e.era}</div>`;
   const cls = 'ev' + (e.s?' struct':'') + (e.prop?' prop':'');
-  const tag = e.s ? '<span class="tag s">struktūras maiņa</span>' : (e.prop ? '<span class="tag">piedāvājums</span>' : '');
+  const tag = (e.s ? '<span class="tag s">struktūras maiņa</span>' : (e.prop ? '<span class="tag">piedāvājums</span>' : '')) + (e.fix ? '<span class="tag f">labots</span>' : '');
+  const srcs = l => l.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(' · ');
+  const fix = e.fix ? `<div class="fix"><b>Video teikts citādi:</b> ${e.fix.video}<br>${e.fix.note}<br>Avoti: ${srcs(e.fix.src)}</div>` : '';
+  const src = e.src ? `<div class="note" style="margin-top:6px">Datums precizēts pēc: ${srcs(e.src)}</div>` : '';
   const bars = (e.bars||[]).map(([n,parts])=>bar(n, parts, {prop:!!e.prop2})).join('');
   return `<div class="${cls}"><div class="card">
     <div><span class="yr">${e.y}</span>${tag}</div>
     <div style="font-weight:600;margin-top:2px">${e.t}</div>
-    <p>${e.p}</p>${bars}
+    <p>${e.p}</p>${bars}${fix}${src}
     ${e.ts!==undefined?`<a class="ts" href="${yt(e.ts)}" target="_blank" rel="noopener">⏱ ${mmss(e.ts)} video</a>`:''}
   </div></div>`;
 }).join('');
