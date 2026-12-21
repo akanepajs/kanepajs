@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Phasing out cages for EU laying hens: support scenarios</title>
+<style>
+:root{--bg:#ffffff;--tx:#1f1f1d;--tx2:#5f5e5a;--tx3:#888780;--line:#d3d1c7;--grid:#ecebe6;--card:#f8f7f3;--card-b:#d3d1c7;
+--nolaw:#3d3d3a;--ref:#8a8983;
+--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--bg:#1c1c1a;--tx:#ecebe6;--tx2:#b4b2a9;--tx3:#888780;--line:#444441;--grid:#2e2e2c;--card:#242422;--card-b:#444441;
+--nolaw:#c9c8c2;--ref:#8f8e88;
+--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.45}
+main{max-width:1280px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:22px;font-weight:600;margin:0 0 4px}
+h2{font-size:16px;font-weight:600;margin:28px 0 10px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.sub{color:var(--tx2);font-size:14px;margin:0 0 4px;max-width:920px}
+.draft{color:var(--tx2);font-size:13px;margin:0 0 2px}
+.prose{max-width:920px}
+.prose p,.prose li{font-size:14px}
+.prose ul{padding-left:20px}
+.prose li{margin-bottom:4px}
+.note{color:var(--tx2);font-size:12.5px;max-width:920px;margin:8px 0 0}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media (max-width:1100px){.cards{grid-template-columns:repeat(5,236px);overflow-x:auto;padding-bottom:6px}}
+@media (max-width:640px){.cards{grid-template-columns:1fr;overflow-x:visible}}
+.card{border:1px solid var(--card-b);border-radius:8px;background:var(--card);padding:9px 10px;font-size:13px;min-width:0}
+.card .top{display:flex;align-items:flex-start;gap:6px;margin-bottom:8px}
+.card .top textarea{flex:1;resize:none;height:44px;line-height:1.25;overflow:hidden;min-width:0;font:inherit;font-weight:600;font-size:13.5px;border:1px solid var(--line);border-radius:5px;padding:3px 5px;background:var(--bg);color:var(--tx)}
+.sw{flex:none;width:30px;height:14px}
+.card label.row{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:5px 0}
+.card label.row span{color:var(--tx2)}
+.card select{font:inherit;font-size:12.5px;padding:2px 3px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--tx);max-width:100%}
+.card select:disabled{opacity:.45}
+.card .preset{width:100%;margin:6px 0 4px}
+.card .mode{display:flex;gap:10px;margin:6px 0;flex-wrap:wrap}
+.card .mode label{display:flex;align-items:center;gap:4px;color:var(--tx2)}
+.card .chk{display:flex;align-items:flex-start;gap:6px;color:var(--tx2);margin:5px 0}
+.card .chk input{margin-top:2px}
+.card .years{display:grid;grid-template-columns:1fr 1fr;gap:3px 8px;margin:4px 0 6px}
+.card .years label{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:12px;color:var(--tx2)}
+.card .sep{border-top:1px solid var(--line);margin:7px 0}
+.card .cnote{color:var(--tx2);font-size:12px;margin:2px 0 4px;line-height:1.35}
+.setting{border:1px solid var(--line);border-radius:8px;padding:8px 12px 10px;margin:0 0 12px;max-width:920px}
+.setting legend{font-weight:600;padding:0 4px;font-size:13.5px}
+.setting label{display:flex;align-items:flex-start;gap:6px;margin:4px 0;font-size:13.5px}
+.setting label input{margin-top:3px}
+.setting .note{margin-top:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--tx2);margin:6px 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.toggles{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--tx2);margin:0 0 6px}
+.toggles label{display:flex;align-items:center;gap:5px}
+#chartwrap,#chartwrap2{position:relative;width:100%}
+#chart,#chart2{display:block;width:100%;outline:none}
+#chart:focus-visible,#chart2:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+#tip,#tip2{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:12px;line-height:1.4;box-shadow:0 2px 8px rgba(0,0,0,.12);display:none;min-width:170px;max-width:260px;z-index:2}
+#tip b,#tip2 b{display:block;margin-bottom:2px}
+#tip .tr,#tip2 .tr{display:flex;align-items:center;gap:6px;justify-content:space-between}
+#tip .tr span:last-child,#tip2 .tr span:last-child{font-variant-numeric:tabular-nums}
+#tip2 .tr span:first-child{display:inline-flex;align-items:center;gap:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tip .tr span:first-child{display:inline-flex;align-items:center;gap:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tip .tr span:last-child{font-variant-numeric:tabular-nums}
+.tblwrap{overflow-x:auto}
+table.res{border-collapse:collapse;font-size:13px;min-width:820px;width:100%;table-layout:fixed}
+table.res col.c0{width:31%}
+table.res th,table.res td{border-bottom:1px solid var(--line);padding:5px 8px;vertical-align:top}
+table.res th{text-align:left;font-weight:600}
+table.res td.v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.res td.lab{color:var(--tx);max-width:360px}
+table.res thead th{border-bottom:2px solid var(--line);text-align:right}
+table.res thead th:first-child{text-align:left}
+table.res thead th .hd{display:inline-flex;align-items:center;gap:6px}
+table.res tr.grp td{color:var(--tx2);font-size:12px;padding-top:10px;border-bottom:none;font-weight:600}
+table.res .off{opacity:.5}
+button{font:inherit;font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--tx);cursor:pointer}
+button:hover{border-color:var(--tx3)}
+#copied{color:var(--tx2);font-size:12.5px;margin-left:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>Phasing out cages for EU laying hens: support scenarios</h1>
+<p class="sub">Compare up to five ways of phasing out cages, with and without public support for the cost of converting cage houses, and see how many hens stay in cages each year and what the transition costs.</p>
+<p class="draft">Draft for discussion, 21 December 2026. Figures may change.</p>
+<p class="draft">Griffin Carpenter and Arturs Kanepajs</p>
+
+<h2>Scenarios</h2>
+<fieldset class="setting" id="setting">
+<legend>Farms that would go cage-free anyway, if they convert before their cage wears out:</legend>
+<label><input type="radio" name="anyway" value="1"> bear the full extra cost of cage-free production in those years</label>
+<label><input type="radio" name="anyway" value="0"> bear none of it (the price they get covers it)</label>
+<p class="note" id="settingnote"></p>
+</fieldset>
+<div class="cards" id="cards"></div>
+<p class="note" id="presetnote"></p>
+<p style="margin:12px 0 0"><button type="button" id="copylink">Copy link to these scenarios</button><span id="copied" aria-live="polite"></span></p>
+
+<h2>Hens in cages</h2>
+<div class="toggles">
+<label><input type="checkbox" id="tgV" checked> Vertical lines at each &ldquo;No cages from&rdquo; year</label>
+<label><input type="checkbox" id="tgH" checked> Horizontal lines at the hens still in cages without a new EU law in each &ldquo;No cages from&rdquo; year</label>
+</div>
+<div class="legend" id="legend"></div>
+<div id="chartwrap"><svg id="chart" tabindex="0" role="img" aria-label="Hens in cages, million, by year, for each scenario and without a new EU law. Use the left and right arrow keys to read values."></svg><div id="tip"></div></div>
+<p class="note" id="chartnote"></p>
+<p class="note">Lines that coincide are drawn on top of each other: each scenario has its own colour, dash pattern, and line width, so a wider line showing at the edges of a narrower one means the two scenarios give the same path. Hover over the chart, or select it and use the arrow keys, to read the values in each year.</p>
+
+<h2>Extra cost per egg</h2>
+<div class="toggles">
+<label><input type="checkbox" id="tgC" checked> Cost levels given by the European Commission</label>
+</div>
+<div class="legend" id="legend2"></div>
+<div id="chartwrap2"><svg id="chart2" tabindex="0" role="img" aria-label="Extra cost per egg over all EU eggs, cents, by year, for each scenario, compared with no new EU law. Use the left and right arrow keys to read values."></svg><div id="tip2"></div></div>
+<p class="note" id="costnote"></p>
+
+<h2>Results</h2>
+<div class="tblwrap"><table class="res" id="results"></table></div>
+<p class="note" id="resnote"></p>
+
+<h2>How a farm decides</h2>
+<div class="prose" id="farm"></div>
+
+<h2>Key assumptions</h2>
+<div class="prose" id="assumptions"></div>
+</main>
+
+<script>
+/* DATA-START */
+const PAGE_DATA = {"source": {"file": "master_workbook_20261221_1620.xlsx", "md5": "19a92f15c0fc0a16112835e7f64983c5", "note": "Griffin's master workbook, saved 21 Dec 2026 16:20"}, "years": [2025, 2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035, 2036, 2037, 2038, 2039, 2040, 2041, 2042, 2043, 2044, 2045, 2046, 2047, 2048, 2049, 2050, 2051, 2052, 2053, 2054, 2055, 2056, 2057, 2058, 2059, 2060], "T": [135206438.0, 131381523.42416821, 125375033.20095794, 122070926.31273702, 119140127.03064172, 116482755.34259574, 113945146.9768387, 111519460.99450785, 109198504.66587824, 106975667.98128004, 104844866.75878258, 98924952.3576901, 96965565.76715843, 95082615.39087754, 93271677.39991112, 91528655.54945141, 89849753.29438888, 88231448.64140601, 86670471.40250543, 85163782.56918362, 83708555.56972328, 82302159.20683226, 80942142.10103153, 79626218.4882484, 78352255.23911715, 77118259.9833774, 75922370.2361414, 74762843.43417649, 73638047.8001023, 72546453.96083766, 71486627.25397934, 70457220.6622418, 69456968.32177696, 68484679.55524203, 67539233.38498695, 66619573.485763855], "A": [86484064.75, 83875971.54967566, 80314323.74211212, 78043464.65868339, 76079415.72927797, 74278664.00855243, 72562446.61158837, 70925082.89379245, 69361368.48635036, 67866526.74110018, 66436166.58917468, 62159590.322275534, 60849184.62551169, 59592029.35434, 58384948.21139251, 57225003.996618204, 56109478.05842404, 55035851.77551323, 54001789.81943186, 53005124.98847884, 52043844.43600254, 51116077.142102286, 50220082.49881524, 49354239.896096066, 48517039.21012171, 47707072.107313596, 46923024.087453045, 46163667.197747156, 45427853.35697209, 44714508.23510314, 44022625.63931125, 43351262.36200282, 42699533.45081086, 42066607.864199445, 41451704.47968915, 40854088.42470511], "wear_out_years": [2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035, 2036, 2037, 2038, 2039, 2040, 2041, 2042, 2043, 2044, 2045, 2046, 2047, 2048, 2049, 2050, 2051, 2052, 2053, 2054, 2055, 2056, 2057, 2058, 2059, 2060, 2061, 2062, 2063, 2064, 2065, 2066, 2067, 2068, 2069, 2070, 2071, 2072, 2073, 2074, 2075, 2076, 2077, 2078, 2079, 2080, 2081, 2082, 2083, 2084, 2085], "f": [0.04370755357142167, 0.05703765170323804, 0.0712555182127259, 0.0847019625814869, 0.09536873237516723, 0.1013781972660735, 0.10152855292164878, 0.09568855577137625, 0.08486451211167848, 0.07090128444823231, 0.055943624638783475, 0.0418796565849515, 0.029966416211909333, 0.02072531646214312, 0.014068521432423254, 0.00954227883040491, 0.006570334429394767, 0.0046255587117151244, 0.0033119393138819264, 0.002375486138386805, 0.001675304368827525, 0.00114239735351003, 0.0007435752572014494, 0.00045777381399206014, 0.0002648914068712755, 0.00014344844913177394, 7.247901203624214e-05, 3.4092525371232654e-05, 1.4904631868403457e-05, 6.048517189832372e-06, 2.276194416879956e-06, 7.936967035473736e-07, 2.5627130733289743e-07, 7.657896385443644e-08, 2.1168247323799527e-08, 5.4107588276492255e-09, 1.2784554742465333e-09, 2.791536692379165e-10, 5.631499309346096e-11, 1.0493799993245612e-11, 1.8058291366535629e-12, 2.8695569205810294e-13, 4.2170438035959425e-14, 5.6555106403910606e-15, 6.147294174338109e-16, 2.4589176697352435e-16, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -2.220446049250313e-16], "fm": [88.55254468975465, 115.61648891873176, 144.50737287088637, 171.86131823615156, 193.59924672647287, 205.8993863044632, 206.3057753833177, 194.53411630890136, 172.6133524628807, 144.28287643059494, 113.89998573554689, 85.30776459311755, 61.070672170584146, 42.25826282900315, 28.69932631515988, 19.47548749338595, 13.416425219461555, 9.449885596472363, 6.769513094509767, 4.857802433024907, 3.42762204411308, 2.338448921753059, 1.5228138971443541, 0.9379589196450085, 0.5430146203318541, 0.29420505573447603, 0.1487226171871049, 0.06998972374889867, 0.0306130495249405, 0.012429234455868568, 0.0046796656817732875, 0.0016325630396059854, 0.0005273818463640151, 0.00015766830127423226, 4.3604309794071524e-05, 1.1150958998013432e-05, 2.6360222084951678e-06, 5.758589004420649e-07, 1.162266691790097e-07, 2.1668275183488612e-08, 3.730692791304358e-09, 5.931005609810039e-10, 8.70521747050075e-11, 1.1794902398177739e-11, 1.4749315006573028e-12, 1.699794232728273e-13, 1.8433325975576195e-14, 2.0446781373324466e-15, 2.3297590257477236e-18, 2.0123735996458296e-19, 1.601976555008097e-20, 1.1753123951867476e-21, 7.946937926946248e-23, 4.952168771987643e-24, 2.8440679399136955e-25, 1.5053352722045233e-26, 7.343026612690259e-28, 3.301151305772907e-29, 1.3677417676783633e-30, -4.630740235711528e-13], "life_left_new": [19.500000007491927, 18.5000000389136, 17.500000187115795, 16.500000833289967, 15.500003438401416, 14.500013152730958, 13.500046669046204, 12.500153704218295, 11.500470238624203, 10.501337540109667, 9.503540695028834, 8.508733071886148, 7.520096639514448, 6.543214430093456, 5.586987706739897, 4.664249474189911, 3.7916041470569013, 2.988090782799291, 2.2726021696577554, 1.6605217381641477, 1.1605217381641477, 0.7726021696577556, 0.4880907827992911, 0.29160414705690185, 0.16424947418991087, 0.08698770673989747, 0.043214430093455214, 0.020096639514448456, 0.008733071886147747, 0.003540695028833085, 0.0013375401096669404, 0.0004702386242035313, 0.00015370421829567554, 4.666904620344737e-05, 1.3152730958519026e-05, 3.438401416411006e-06, 8.332899652024536e-07, 1.87115793879622e-07, 3.8913602649092107e-08, 7.491929191335987e-09], "scalars": {"base_year": 2025, "mid_year": 0.5, "life_mean": 20.0, "life_sd": 3.5, "start_year_workbook": 2029, "patch_years": 6, "cage_cost_new": 20.462551598348853, "upkeep_rise": 0.10231275799174426, "extra_cost_place_year": 4.901753164923786, "premium_share": 0.0, "farm_rate": 0.05, "eggs_total_million": 106624.0, "eggs_per_place": 272.2915165479344, "discount_rate": 0.03, "equip_cost_cagefree": 22.776768743400208, "building_cost_cagefree": 6.578114561949354, "extra_cost_cents_per_egg": 1.8001857814255031, "hens_per_place": 0.86, "capital_per_place": 29.35488330534956, "cap_ceiling": 0.65, "cap_ceiling_welfare": 0.8, "afp_rate": 0.4, "eggs_per_household": 512.9, "persons_per_household": 2.3000000000000003}, "cells": {"base_year": "Scenarios!B12", "mid_year": "Scenarios!B14", "life_mean": "Equipment_age!D35", "life_sd": "Equipment_age!D36", "start_year_workbook": "Equipment_age!D37", "patch_years": "Postponement!D30", "cage_cost_new": "Postponement!D34", "upkeep_rise": "Postponement!D37", "extra_cost_place_year": "Postponement!D40", "premium_share": "Postponement!D41", "farm_rate": "Postponement!D43", "eggs_total_million": "Annual_cost!D62", "eggs_per_place": "Annual_cost!D64", "discount_rate": "Annual_cost!D68", "equip_cost_cagefree": "Annual_cost!D69", "building_cost_cagefree": "Annual_cost!D89", "extra_cost_cents_per_egg": "Annual_cost!F80", "hens_per_place": "Counterfactual!C52", "capital_per_place": "Payers!B16", "cap_ceiling": "Funding!B39", "cap_ceiling_welfare": "Funding!B40", "afp_rate": "Funding!B41", "cohorts": "Equipment_age!B6:C30", "states": "Cage_places!A6:M32", "eggs_per_household": "Consumer_cost!C11", "persons_per_household": "Consumer_cost!C12 / Consumer_cost!C13"}, "benchmarks": {"eggs_billion": 98.6, "cage_ban_12y_eur_million": 178.10000000000002, "all_egg_measures_eur_million": 281.0, "pig_eur_per_person": 1.1, "levels": [{"id": "pig", "cents": 0.493273542600897}, {"id": "all_egg", "cents": 0.2849898580121704}, {"id": "cage12", "cents": 0.18062880324543612}]}, "settings": {"anyway_early_cost_share": 1.0}};
+/* DATA-END */
+
+/* MODEL-START */
+// Port of scripts/egg_grant_model.py (decide, simulate, results, moved_share, run). No DOM access.
+// pySum mirrors Python's built-in sum() for floats (compensated summation, Python 3.12 and later).
+function pySum(xs) {
+  let s = 0, c = 0;
+  for (const x of xs) {
+    const t = s + x;
+    if (Math.abs(s) >= Math.abs(x)) c += (s - t) + x; else c += (x - t) + s;
+    s = t;
+  }
+  if (c !== 0 && Number.isFinite(c)) s += c;
+  return s;
+}
+
+function modelTables(data) {
+  if (data.__tab) return data.__tab;
+  const years = data.years;
+  const idx = {}; years.forEach((t, i) => { idx[t] = i; });
+  const R = data.T.map((v, i) => v - data.A[i]);
+  const ws = data.wear_out_years;
+  Object.defineProperty(data, "__tab", {value: {years, idx, R, ws, base: data.scalars.base_year, mid: data.scalars.mid_year}, enumerable: false});
+  return data.__tab;
+}
+
+function lifeLeftNew(data, k) { return data.life_left_new[k - 1]; }
+
+// anywayShare: share of the extra cost of cage-free production that a farm going cage-free anyway (group A)
+// bears in the years before its own wear-out year if it converts early (Python: inp["anyway_early_cost_share"]).
+function decide(data, S, D, Y, g, respond, anywayShare) {
+  const sc = data.scalars, tab = modelTables(data);
+  const P = sc.patch_years, L = sc.life_mean;
+  const e = sc.extra_cost_place_year * (1 - sc.premium_share);
+  const u = sc.upkeep_rise, cNew = sc.cage_cost_new, K = sc.capital_per_place, r = sc.farm_rate;
+  const first = sc.base_year + 1;
+  const out = [];
+  const disc = (t) => Math.pow(1 + r, -(t - Y));
+  const gv = (t) => (g[t] !== undefined ? g[t] : 0.0);
+  for (let i = 0; i < tab.ws.length; i++) {
+    const w = tab.ws[i];
+    for (const grp of ["A", "R"]) {
+      let key, b, last;
+      if (grp === "A") { key = "A"; b = Math.min(w, D); last = Math.min(w + P, D); }
+      else if (w >= S) { key = "R"; b = Math.min(w + P, D); last = Math.min(w + P, D); }
+      else { key = "N"; b = D; last = D; }
+      if (!respond || b < Y) { out.push({grp: key, w, i, tau: b}); continue; }
+      const lo = key === "N" ? Math.max(Y, first, w) : Math.max(Y, first);
+      let best = b, bestCost = null, costB = null;
+      for (let tau = lo; tau <= last; tau++) {
+        let cost = 0.0;
+        if (key === "N") {
+          const xs = []; for (let t = tau; t < D; t++) xs.push(e * disc(t));
+          cost += pySum(xs);
+          if (tau > w) cost += lifeLeftNew(data, tau - w) / L * cNew * disc(tau);
+        } else {
+          const stop = grp === "A" ? Math.min(w, D) : D;
+          const eGrp = grp === "A" ? e * anywayShare : e;
+          const xs = []; for (let t = tau; t < stop; t++) xs.push(eGrp * disc(t));
+          cost += pySum(xs);
+          if (tau < w) cost += (w - tau) / L * cNew * disc(tau);
+          const ys = []; for (let t = w; t < tau; t++) ys.push((t - w + 1) * u * disc(t));
+          cost += pySum(ys);
+        }
+        cost -= gv(tau) * K * disc(tau);
+        if (tau === b) costB = cost;
+        if (bestCost === null || cost < bestCost - 1e-9) { best = tau; bestCost = cost; }
+      }
+      if (Math.abs(bestCost - costB) <= 1e-9) best = b;   // ties go to the baseline year
+      out.push({grp: key, w, i, tau: best});
+    }
+  }
+  return out;
+}
+
+function simulate(data, S, D, Y, g, respond, anywayShare) {
+  const sc = data.scalars, tab = modelTables(data);
+  const years = tab.years, T = data.T, A = data.A, R = tab.R, f = data.f, fm = data.fm;
+  const base = sc.base_year, mid = tab.mid, L = sc.life_mean, cNew = sc.cage_cost_new, u = sc.upkeep_rise;
+  const noLaw = D === null || D === undefined;
+  if (Y === null || Y === undefined) Y = S;
+  const gf = {};
+  for (const k of Object.keys(g || {})) {
+    const t = parseInt(k, 10), v = Number(g[k]);
+    if (t >= Y && (noLaw || t <= D)) gf[t] = v;
+  }
+  let tau;
+  if (noLaw) {
+    tau = [];
+    for (let i = 0; i < tab.ws.length; i++) {
+      const w = tab.ws[i];
+      tau.push({grp: "A", w, i, tau: w});
+      tau.push({grp: "R", w, i, tau: null});
+    }
+  } else {
+    tau = decide(data, S, D, Y, gf, respond, anywayShare);
+  }
+  const stock = [], upkeep = [], retired = [];
+  for (let j = 0; j < years.length; j++) {
+    const t = years[j];
+    if (t === base) { stock.push(T[j]); upkeep.push(0.0); retired.push(0.0); continue; }
+    let ca = 0.0, cr = 0.0, upA = 0.0, upR = 0.0, retA = 0.0, retR = 0.0;
+    const atEnd = (!noLaw) && t === D;
+    for (const it of tau) {
+      const w = it.w, tt = it.tau, m = f[it.i];
+      if (it.grp === "A") {
+        if (tt !== null && tt <= t) {
+          ca += m;
+          if (tt === t && (w > t || (atEnd && w === t))) retA += fm[it.i] - (t - mid) * m;
+        } else if (w <= t) {
+          upA += m * (t - w + mid);
+        }
+      } else if (it.grp === "R") {
+        if (tt !== null && tt <= t) {
+          cr += m;
+          if (tt === t && (w > t || (atEnd && w === t))) retR += fm[it.i] - (t - mid) * m;
+        } else if (tt !== null && w <= t) {
+          upR += m * (t - w + mid);
+        }
+      } else {
+        if (tt <= t) {
+          cr += m;
+          if (tt === t && tt > w) retR += m * lifeLeftNew(data, t - w);
+        }
+      }
+    }
+    stock.push(A[j] * (1 - ca) + R[j] * (1 - cr));
+    upkeep.push(u * (A[j] * upA + R[j] * upR));
+    retired.push(cNew / L * (A[j] * retA + R[j] * retR));
+  }
+  return {stock, upkeep, retired, tau, g: gf, S, D: noLaw ? null : D, Y};
+}
+
+function results(data, sim, ref) {
+  const sc = data.scalars, tab = modelTables(data);
+  const years = tab.years, base = sc.base_year, dr = sc.discount_rate, K = sc.capital_per_place;
+  const eggsPP = sc.eggs_per_place, cents = sc.extra_cost_cents_per_egg, D = sim.D;
+  const gv = (t) => (sim.g[t] !== undefined ? sim.g[t] : 0.0);
+  const pv = (vals, yrs) => pySum(vals.map((v, k) => v / Math.pow(1 + dr, yrs[k] - base)));
+  const moved = years.map((t, j) => ref.stock[j] - sim.stock[j]);
+  const prod = moved.map((v) => v * eggsPP * cents / 100);
+  const cost = prod.map((v, j) => v + sim.upkeep[j]);
+  const cy = years.slice(1);
+  const conv = cy.map((t, k) => sim.stock[k] - sim.stock[k + 1]);
+  const convRef = cy.map((t, k) => ref.stock[k] - ref.stock[k + 1]);
+  const grant = cy.map((t, k) => gv(t) * K * conv[k]);
+  const grantAnyway = [];
+  let done = 0.0, doneRef = 0.0, counted = 0.0;
+  for (let k = 0; k < cy.length; k++) {
+    done += conv[k]; doneRef += convRef[k];
+    const a = Math.min(conv[k], Math.max(0.0, doneRef - counted));   // capped at the year's conversions
+    counted += a;
+    grantAnyway.push(gv(cy[k]) * K * a);
+  }
+  const invest = conv.map((v) => K * v);
+  const placeYears = pySum(moved);
+  const henDays = placeYears * sc.hens_per_place * 365;
+  const place0 = sim.stock[0];
+  const shareOut = sim.stock.map((v) => 1 - v / place0);
+  const firstYear = (level) => { for (let j = 0; j < years.length; j++) if (shareOut[j] >= level - 1e-12) return years[j]; return null; };
+  const totalCost = pySum(cost);
+  const costPv = pv(cost, years), retPv = pv(sim.retired, years);
+  const grantTotal = pySum(grant), grantAny = pySum(grantAnyway);
+  const dIdx = D !== null ? tab.idx[D] : null;
+  return {
+    share_out: shareOut, stock: sim.stock,
+    place_years_avoided: placeYears,
+    hen_cage_days_avoided: henDays,
+    cost_total: totalCost, cost_pv: costPv, upkeep_pv: pv(sim.upkeep, years),
+    retired_value: pySum(sim.retired), retired_value_pv: retPv,
+    cost_pv_plus_retired: costPv + retPv,
+    eur_per_hen_cage_day: henDays ? totalCost / henDays : null,
+    eur_per_hen_cage_day_with_retired: henDays ? (totalCost + pySum(sim.retired)) / henDays : null,
+    investment_all_years: pySum(invest),
+    cents_per_egg_end_year: D !== null ? cost[dIdx] * 100 / (sc.eggs_total_million * 1e6) : null,
+    cents_per_egg_by_year: cost.map((v) => v * 100 / (sc.eggs_total_million * 1e6)),
+    investment_total: pySum(invest.filter((v, k) => cy[k] >= sim.S)),
+    grant_total: grantTotal, grant_pv: pv(grant, cy),
+    grant_anyway: grantAny,
+    grant_law: grantTotal - grantAny,
+    grant_per_hen_cage_day: henDays ? grantTotal / henDays : null,
+    year_50: firstYear(0.5), year_90: firstYear(0.9), year_100: firstYear(1.0),
+    conversions: conv, grant_by_year: grant, cost_by_year: cost,
+  };
+}
+
+function movedShare(data, sim, simOff) {
+  const tab = modelTables(data);
+  const y = Math.max(sim.Y, tab.years[0] + 1), j = tab.idx[y];
+  let moved = 0.0;
+  for (let k = 0; k < sim.tau.length; k++) {
+    const it = sim.tau[k];
+    if (simOff.tau[k].tau !== it.tau) moved += data.f[it.i] * (it.grp === "A" ? data.A[j] : tab.R[j]);
+  }
+  return moved / data.T[j];
+}
+
+function noLawStock(data) {
+  return simulate(data, data.scalars.start_year_workbook, null, null, {}, true).stock;
+}
+
+// opts: {S, D, Y, g, respond, anywayEarlyCostShare}; g maps year to share (0 to 1).
+function runScenario(data, opts) {
+  const S = opts.S, D = opts.D, Y = (opts.Y === undefined || opts.Y === null) ? S : opts.Y;
+  const respond = opts.respond === undefined ? true : !!opts.respond;
+  const a = (opts.anywayEarlyCostShare === undefined || opts.anywayEarlyCostShare === null)
+    ? data.settings.anyway_early_cost_share : Number(opts.anywayEarlyCostShare);
+  const g = opts.g || {};
+  const ref = simulate(data, S, null, null, {}, true, a);
+  const sim = simulate(data, S, D, Y, g, respond, a);
+  const res = results(data, sim, ref);
+  // against the same law and announcement year with support at zero and the farm response on
+  res.moved_share = respond ? movedShare(data, sim, simulate(data, S, D, Y, {}, true, a)) : 0.0;
+  return res;
+}
+/* MODEL-END */
+</script>
+
+<script>
+(function () {
+  "use strict";
+  const DATA = PAGE_DATA, SC = DATA.scalars;
+  const $ = (s) => document.querySelector(s);
+  const N = 5, YMIN = 2026, YMAX_END = 2045, S_MIN = 2027, S_MAX = 2035, X0 = 2025, X1 = 2050;
+  const HORIZON = DATA.years[DATA.years.length - 1], HPP = SC.hens_per_place, K = SC.capital_per_place;
+  const COLORS = ["var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)", "var(--s5)"];
+  const DASH = ["", "10 5", "2 4", "12 4 3 4", "6 3"];
+  const WIDTH = [4.2, 3.3, 2.6, 2.1, 1.6];
+  const pctCap = Math.round(SC.cap_ceiling * 100), pctCapW = Math.round(SC.cap_ceiling_welfare * 100);
+  const LEVELS = (() => { const s = new Set(); for (let v = 0; v <= 100; v += 10) s.add(v); s.add(pctCap); s.add(pctCapW); return [...s].sort((a, b) => a - b); })();
+  const NC = "\u201cNo cages from\u201d", NB = "\u201cNew cages banned from\u201d";
+
+  // ---------- number formats ----------
+  const nf = (v, d) => v.toLocaleString("en-GB", {minimumFractionDigits: d, maximumFractionDigits: d});
+  const eur = (v, d) => "\u20ac" + nf(v, d);
+  const rng = (a, b) => a + "\u2013" + b;
+  const hensM = (places) => places * HPP / 1e6;
+
+  // ---------- presets (support shares counted from the year farms are told) ----------
+  const PRESETS = [
+    {id: "none", label: "No support", same: 0},
+    {id: "cz40", label: "40% every year (base rate of the Czech scheme for moving hens out of cages; up to 60% with top-ups)", same: 40},
+    {id: "f50", label: "50% every year", same: 50},
+    {id: "cap", label: pctCap + "% every year (CAP ceiling rate for investment support; time limit not applied, see note)", same: pctCap},
+    {id: "capw", label: pctCapW + "% every year (CAP ceiling rate for animal welfare investments; time limit not applied, see note)", same: pctCapW},
+    {id: "first3", label: pctCap + "% in the first three years only (our choice, close to the 36-month CAP window proposed for after 2027)", steps: [pctCap, pctCap, pctCap]},
+    {id: "pl50", label: "Staggered, five equal steps: 50, 40, 30, 20, and 10% (shape from the Polish fur law; levels set by the authors)", steps: [50, 40, 30, 20, 10]},
+    {id: "pl100", label: "Staggered, five equal steps: 100, 80, 60, 40, and 20% (shape from the Polish fur law; levels set by the authors)", steps: [100, 80, 60, 40, 20]},
+    {id: "lt60", label: "Staggered, three steps: 60, 40, and 20% (shape from the Lithuanian fur law; levels set by the authors)", steps: [60, 40, 20]},
+    {id: "lt90", label: "Staggered, three steps: 90, 60, and 30% (shape from the Lithuanian fur law; levels set by the authors)", steps: [90, 60, 30]},
+  ];
+
+  function blankEach() { const e = {}; for (let t = YMIN; t <= YMAX_END; t++) e[t] = 0; return e; }
+  function eachFrom(y0, steps) { const e = blankEach(); steps.forEach((v, k) => { if (y0 + k <= YMAX_END) e[y0 + k] = v; }); return e; }
+  function eachRange(a, b, v) { const e = blankEach(); for (let t = a; t <= b; t++) e[t] = v; return e; }
+
+  function defaults() {
+    return [
+      {name: "No support", show: true, S: 2029, D: 2041, Y: 2029, mode: "same", same: 0, each: blankEach(), respond: true, preset: "none"},
+      {name: "50% from 2029, farms told in 2029", show: true, S: 2029, D: 2041, Y: 2029, mode: "same", same: 50, each: blankEach(), respond: true, preset: "f50"},
+      {name: "50% from 2029, farms told in 2026", show: true, S: 2029, D: 2041, Y: 2026, mode: "each", same: 0, each: eachRange(2029, 2041, 50), respond: true, preset: ""},
+      {name: "50% in 2029 to 2031 only", show: true, S: 2029, D: 2041, Y: 2029, mode: "each", same: 0, each: eachRange(2029, 2031, 50), respond: true, preset: ""},
+      {name: "Staggered 100% to 20%", show: true, S: 2029, D: 2041, Y: 2029, mode: "each", same: 0, each: eachFrom(2029, [100, 80, 60, 40, 20]), respond: true, preset: "pl100"},
+    ];
+  }
+  const ANYWAY_DEFAULT = DATA.settings.anyway_early_cost_share;
+
+  let state = defaults();
+  let anyway = ANYWAY_DEFAULT;
+  let res = [];
+  const noLaw = noLawStock(DATA);
+  const noLawShare = noLaw.map((v) => 1 - v / noLaw[0]);
+  const noLawH = noLaw.map(hensM);
+  const yearIdx = {}; DATA.years.forEach((t, i) => { yearIdx[t] = i; });
+
+  function supportOf(s, t) {
+    if (t < s.Y || t > s.D) return 0;
+    return s.mode === "same" ? s.same : (s.each[t] || 0);
+  }
+  function gOf(s) { const g = {}; for (let t = s.Y; t <= s.D; t++) { const v = supportOf(s, t); if (v > 0) g[t] = v / 100; } return g; }
+
+  function compute() {
+    res = state.map((s) => runScenario(DATA, {S: s.S, D: s.D, Y: s.Y, g: gOf(s), respond: s.respond, anywayEarlyCostShare: anyway}));
+  }
+
+  // ---------- page-wide setting ----------
+  function syncSetting() {
+    document.querySelectorAll('input[name="anyway"]').forEach((el) => { el.checked = (+el.value === anyway); });
+  }
+  function settingNote() {
+    // For the default ban years: the support levels, the same in every year, at which the two choices give different results.
+    const d = defaults()[0], diff = [];
+    for (const v of LEVELS) {
+      if (v === 0) continue;
+      const g = {}; for (let t = d.S; t <= d.D; t++) g[t] = v / 100;
+      const a = runScenario(DATA, {S: d.S, D: d.D, Y: d.S, g, respond: true, anywayEarlyCostShare: 1});
+      const b = runScenario(DATA, {S: d.S, D: d.D, Y: d.S, g, respond: true, anywayEarlyCostShare: 0});
+      if (Math.abs(a.hen_cage_days_avoided - b.hen_cage_days_avoided) > 1e-9 * a.hen_cage_days_avoided) diff.push(v);
+    }
+    const cl = SC.cage_cost_new / SC.life_mean;
+    let same;
+    if (!diff.length) same = "This choice does not change the results for support that is the same in every year";
+    else {
+      const below = LEVELS.filter((v) => v < diff[0]);
+      same = `This choice does not change the results for support that is the same in every year up to ${below[below.length - 1]}% (with new cages banned from ${d.S} and no cages from ${d.D}); from ${diff[0]}% it does`;
+    }
+    $("#settingnote").textContent = `${same}, and it changes the results for support that ends early or falls from year to year. With the second choice, converting a year early costs such a farm only the cage life it gives up, about ${eur(cl, 2)} per hen place, so support that is about to fall pulls it forward.`;
+  }
+
+  // ---------- cards ----------
+  function opt(v, label, sel, dis) { return `<option value="${v}"${sel ? " selected" : ""}${dis ? " disabled" : ""}>${label}</option>`; }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function swatch(i, w) {
+    return `<svg${w ? "" : ' class="sw"'} viewBox="0 0 30 14" width="${w || 30}" height="14" aria-hidden="true"><line x1="1" y1="7" x2="29" y2="7" style="stroke:${COLORS[i]};stroke-width:${Math.min(WIDTH[i], 3.4)};stroke-dasharray:${DASH[i] || "none"}"/></svg>`;
+  }
+  function levelSelect(i, key, val, dis, aria) {
+    let h = `<select data-i="${i}" data-k="${key}"${dis ? " disabled" : ""} aria-label="${aria}">`;
+    const levels = LEVELS.includes(val) ? LEVELS : [...LEVELS, val].sort((a, b) => a - b);
+    for (const v of levels) h += opt(v, v + "%", v === val);
+    return h + "</select>";
+  }
+
+  function cardHTML(s, i) {
+    let h = `<div class="top"><div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px;flex:none">${swatch(i)}`;
+    h += `<label title="Show on the chart" style="display:flex;align-items:center;gap:3px;color:var(--tx2);font-size:12px"><input type="checkbox" data-i="${i}" data-k="show"${s.show ? " checked" : ""}>show</label></div>`;
+    h += `<textarea rows="2" maxlength="80" data-i="${i}" data-k="name" aria-label="Scenario ${i + 1} name">${esc(s.name)}</textarea></div>`;
+    h += `<label class="row"><span>New cages banned from</span><select data-i="${i}" data-k="S">`;
+    for (let t = S_MIN; t <= S_MAX; t++) h += opt(t, t, t === s.S);
+    h += `</select></label><label class="row"><span>No cages from</span><select data-i="${i}" data-k="D">`;
+    for (let t = s.S + 1; t <= YMAX_END; t++) h += opt(t, t, t === s.D);
+    h += `</select></label><label class="row"><span>Farms are told about the support in</span><select data-i="${i}" data-k="Y">`;
+    for (let t = YMIN; t <= s.D; t++) h += opt(t, t, t === s.Y);
+    h += `</select></label><div class="sep"></div>`;
+    h += `<p class="cnote">Support: a share of the ${eur(K, 2)} cost of converting one hen place (equipment and buildings), paid in the year the place leaves cages. Zero before the year farms are told.</p>`;
+    h += `<select class="preset" data-i="${i}" data-k="preset" aria-label="Support preset">` + opt("", s.preset ? "Preset: choose" : "Preset: custom schedule", !s.preset);
+    for (const p of PRESETS) h += opt(p.id, p.label, p.id === s.preset);
+    h += `</select>`;
+    h += `<div class="mode"><label><input type="radio" name="mode${i}" data-i="${i}" data-k="mode" value="same"${s.mode === "same" ? " checked" : ""}>Same support every year</label>`;
+    h += `<label><input type="radio" name="mode${i}" data-i="${i}" data-k="mode" value="each"${s.mode === "each" ? " checked" : ""}>Set each year</label></div>`;
+    if (s.mode === "same") {
+      h += `<label class="row"><span>Share of the cost, <span style="white-space:nowrap">${rng(s.Y, s.D)}</span></span>${levelSelect(i, "same", s.same, false, `Support share of the cost of converting, ${s.Y} to ${s.D}`)}</label>`;
+    } else {
+      h += `<div class="years">`;
+      for (let t = YMIN; t <= s.D; t++) {
+        const dis = t < s.Y;
+        h += `<label><span>${t}</span>${levelSelect(i, "y" + t, dis ? 0 : (s.each[t] || 0), dis, `Support share of the cost of converting in ${t}`)}</label>`;
+      }
+      h += `</div>`;
+    }
+    h += `<div class="sep"></div><label class="chk"><input type="checkbox" data-i="${i}" data-k="respond"${s.respond ? " checked" : ""}><span>Farms move their conversion year in response to support</span></label>`;
+    return h;
+  }
+
+  function renderCards(focusSel) {
+    const box = $("#cards");
+    box.innerHTML = state.map((s, i) => `<div class="card" id="card${i}">${cardHTML(s, i)}</div>`).join("");
+    if (focusSel) { const el = box.querySelector(focusSel); if (el) el.focus(); }
+  }
+
+  function applyPreset(s, id) {
+    const p = PRESETS.find((q) => q.id === id);
+    if (!p) return;
+    s.preset = id;
+    if (p.same !== undefined) { s.mode = "same"; s.same = p.same; }
+    else { s.mode = "each"; s.each = eachFrom(s.Y, p.steps); }
+  }
+
+  function onChange(ev) {
+    const el = ev.target, k = el.dataset.k;
+    if (!k) return;
+    const i = +el.dataset.i, s = state[i];
+    let rebuild = true;
+    if (k === "name") { s.name = el.value; rebuild = false; }
+    else if (k === "show") { s.show = el.checked; rebuild = false; }
+    else if (k === "respond") { s.respond = el.checked; rebuild = false; }
+    else if (k === "S") {
+      const old = s.S; s.S = +el.value;
+      if (s.D <= s.S) s.D = s.S + 1;
+      if (s.Y === old) s.Y = s.S;
+      if (s.Y > s.D) s.Y = s.D;
+    }
+    else if (k === "D") { s.D = +el.value; if (s.Y > s.D) s.Y = s.D; }
+    else if (k === "Y") {
+      s.Y = +el.value;
+      const p = PRESETS.find((q) => q.id === s.preset);
+      if (p && p.steps) s.each = eachFrom(s.Y, p.steps);
+    }
+    else if (k === "preset") { if (!el.value) return; applyPreset(s, el.value); }
+    else if (k === "mode") {
+      if (el.value === "each" && s.mode === "same") { const e = blankEach(); for (let t = s.Y; t <= YMAX_END; t++) e[t] = s.same; s.each = e; }
+      s.mode = el.value;
+      s.preset = "";
+    }
+    else if (k === "same") { s.same = +el.value; s.preset = ""; rebuild = true; }
+    else if (k[0] === "y") { s.each[+k.slice(1)] = +el.value; s.preset = ""; }
+    if (rebuild) renderCards(`[data-i="${i}"][data-k="${k}"]` + (k === "mode" ? `[value="${el.value}"]` : ""));
+    update();
+  }
+
+  // ---------- chart: hens in cages (million) ----------
+  let geom = null, hoverYear = null;
+  const halo = "paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round";
+
+  function drawChart() {
+    const wrap = $("#chartwrap"), svg = $("#chart");
+    const W = Math.max(300, wrap.clientWidth), narrow = W < 600;
+    const H = narrow ? 340 : 440;
+    const m = {l: narrow ? 34 : 44, r: narrow ? 10 : 16, t: 44, b: narrow ? 44 : 48};
+    const pw = W - m.l - m.r, ph = H - m.t - m.b;
+    const top = Math.max(...noLawH, ...res.map((r) => Math.max(...r.stock.map(hensM))));
+    const yMax = Math.ceil(top * 1.02 / 20) * 20;
+    const x = (t) => m.l + (t - X0) / (X1 - X0) * pw;
+    const y = (v) => m.t + (1 - v / yMax) * ph;
+    geom = {W, H, m, x, y, pw, ph};
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.setAttribute("width", W); svg.setAttribute("height", H);
+    const fs = narrow ? 11 : 12;
+    let h = "";
+    for (let v = 0; v <= yMax + 1e-9; v += 20) {
+      h += `<line x1="${m.l}" x2="${m.l + pw}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--grid);stroke-width:1"/>`;
+      h += `<text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end" style="fill:var(--tx2);font-size:${fs}px">${v}</text>`;
+    }
+    for (let t = X0; t <= X1; t += 5) {
+      h += `<line x1="${x(t)}" x2="${x(t)}" y1="${m.t + ph}" y2="${m.t + ph + 4}" style="stroke:var(--tx3)"/>`;
+      h += `<text x="${x(t)}" y="${m.t + ph + 17}" text-anchor="middle" style="fill:var(--tx2);font-size:${fs}px">${t}</text>`;
+    }
+    h += `<line x1="${m.l}" x2="${m.l + pw}" y1="${m.t + ph}" y2="${m.t + ph}" style="stroke:var(--tx3)"/>`;
+    h += `<text x="${m.l + pw / 2}" y="${H - 6}" text-anchor="middle" style="fill:var(--tx2);font-size:${fs}px">Year</text>`;
+    h += `<text x="${m.l - (narrow ? 28 : 36)}" y="${m.t - 30}" text-anchor="start" style="fill:var(--tx);font-size:${fs + 1}px;font-weight:600">Hens in cages (million)</text>`;
+
+    const shown = state.map((s, i) => i).filter((i) => state[i].show);
+    const ends = [...new Set(shown.map((i) => state[i].D))].sort((a, b) => a - b);
+    if ($("#tgV").checked) {
+      let lastX = -1e9, row = 0;
+      for (const d of ends) {
+        const xx = x(d);
+        row = (xx - lastX < 34) ? 1 - row : 0; lastX = xx;
+        h += `<line x1="${xx}" x2="${xx}" y1="${m.t}" y2="${m.t + ph}" style="stroke:var(--ref);stroke-width:1;stroke-dasharray:2 3"/>`;
+        h += `<text x="${xx}" y="${m.t - 4 - row * 12}" text-anchor="middle" style="fill:var(--tx2);font-size:${fs - 1}px">${d}</text>`;
+      }
+    }
+    let hLabels = "";
+    if ($("#tgH").checked) {
+      const items = ends.map((d) => ({d, v: noLawH[yearIdx[d]]}));
+      const ys = items.map((it) => y(it.v));
+      // labels sit just above their line, right-aligned, pushed apart by at least 13 px; drawn over the data lines
+      const order = items.map((it, k) => k).sort((a, b) => ys[a] - ys[b]);
+      const ly = {}; let prev = -1e9;
+      for (const k of order) { const v = Math.max(ys[k] - 4, prev + 13); ly[k] = v; prev = v; }
+      items.forEach((it, k) => {
+        h += `<line x1="${m.l}" x2="${m.l + pw}" y1="${ys[k]}" y2="${ys[k]}" style="stroke:var(--ref);stroke-width:1;stroke-dasharray:2 3"/>`;
+        hLabels += `<text x="${m.l + pw - 4}" y="${ly[k]}" text-anchor="end" style="fill:var(--tx2);font-size:${fs - 1}px;${halo}">${nf(it.v, 1)} million without a new EU law in ${it.d}</text>`;
+      });
+    }
+    const path = (arr) => { let d = ""; for (let t = X0; t <= X1; t++) { const v = arr[yearIdx[t]]; d += (t === X0 ? "M" : "L") + x(t).toFixed(1) + "," + y(v).toFixed(1); } return d; };
+    h += `<path d="${path(noLawH)}" fill="none" style="stroke:var(--nolaw);stroke-width:2"/>`;
+    for (const i of shown) {
+      h += `<path d="${path(res[i].stock.map(hensM))}" fill="none" stroke-linejoin="round" style="stroke:${COLORS[i]};stroke-width:${WIDTH[i]};stroke-dasharray:${DASH[i] || "none"}"/>`;
+    }
+    h += hLabels;
+    h += `<line id="xhair" x1="0" x2="0" y1="${m.t}" y2="${m.t + ph}" style="stroke:var(--tx3);stroke-width:1;display:none"/>`;
+    h += `<g id="dots"></g>`;
+    h += `<rect id="hit" x="${m.l}" y="${m.t}" width="${pw}" height="${ph}" fill="transparent"/>`;
+    svg.innerHTML = h;
+    const hit = svg.querySelector("#hit");
+    hit.addEventListener("pointermove", (ev) => {
+      const r = svg.getBoundingClientRect();
+      const px = (ev.clientX - r.left) * (W / r.width);
+      const t = Math.round(X0 + (px - m.l) / pw * (X1 - X0));
+      showTip(Math.min(X1, Math.max(X0, t)));
+    });
+    hit.addEventListener("pointerleave", () => hideTip());
+    if (hoverYear !== null) showTip(hoverYear);
+  }
+
+  function showTip(t) {
+    hoverYear = t;
+    const svg = $("#chart"), tip = $("#tip"), g = geom;
+    const xh = svg.querySelector("#xhair");
+    xh.setAttribute("x1", g.x(t)); xh.setAttribute("x2", g.x(t)); xh.style.display = "";
+    const j = yearIdx[t];
+    let dots = `<circle cx="${g.x(t)}" cy="${g.y(noLawH[j])}" r="4" style="fill:var(--nolaw);stroke:var(--bg);stroke-width:2"/>`;
+    let rows = `<div class="tr"><span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" style="stroke:var(--nolaw);stroke-width:2"/></svg>No new EU law</span><span>${nf(noLawH[j], 1)}</span></div>`;
+    state.forEach((s, i) => {
+      if (!s.show) return;
+      const v = hensM(res[i].stock[j]);
+      dots += `<circle cx="${g.x(t)}" cy="${g.y(v)}" r="4" style="fill:${COLORS[i]};stroke:var(--bg);stroke-width:2"/>`;
+      rows += `<div class="tr"><span>${swatch(i, 22)}${esc(s.name)}</span><span>${nf(v, 1)}</span></div>`;
+    });
+    svg.querySelector("#dots").innerHTML = dots;
+    tip.innerHTML = `<b>${t}: hens in cages (million)</b>${rows}`;
+    tip.style.display = "block";
+    const wrapW = $("#chartwrap").clientWidth, tw = tip.offsetWidth;
+    const scale = svg.getBoundingClientRect().width / g.W;
+    let left = g.x(t) * scale + 12;
+    if (left + tw > wrapW) left = g.x(t) * scale - tw - 12;
+    tip.style.left = Math.max(0, left) + "px";
+    tip.style.top = (g.m.t * scale + 4) + "px";
+  }
+  function hideTip() {
+    hoverYear = null;
+    $("#tip").style.display = "none";
+    const xh = $("#chart").querySelector("#xhair"); if (xh) xh.style.display = "none";
+    const d = $("#chart").querySelector("#dots"); if (d) d.innerHTML = "";
+  }
+
+  function renderLegend() {
+    let h = `<span><svg width="30" height="14" aria-hidden="true"><line x1="1" y1="7" x2="29" y2="7" style="stroke:var(--nolaw);stroke-width:2"/></svg>No new EU law</span>`;
+    let h2 = "";
+    state.forEach((s, i) => { if (s.show) { h += `<span>${swatch(i)}${esc(s.name)}</span>`; h2 += `<span>${swatch(i)}${esc(s.name)}</span>`; } });
+    $("#legend").innerHTML = h;
+    $("#legend2").innerHTML = h2;
+  }
+
+  // ---------- chart: extra cost per egg over all EU eggs (cents), by year ----------
+  const BM = DATA.benchmarks, EHH = SC.eggs_per_household;
+  const signed = (v, d, f) => (v < -1e-9 ? "\u2212" : "") + f(Math.abs(v), d);
+  let geom2 = null, hoverYear2 = null;
+  function bmLabel(b, narrow) {
+    if (b.id === "pig") {
+      return `Commission, pig measures: ${eur(b.cents * EHH / 100, 2)} per household` +
+        (narrow ? " a year" : ` (${eur(BM.pig_eur_per_person, 2)} per person) a year, \u201cmarginal\u201d`);
+    }
+    if (b.id === "all_egg") return `Commission, all egg measures: ${nf(b.cents, 1)} cents` + (narrow ? "" : ", \u201climited\u201d");
+    return `Commission, cage ban over 12 years: ${nf(b.cents, 1)} cents` + (narrow ? "" : ", \u201climits economic impacts\u201d");
+  }
+
+  function drawCost() {
+    const wrap = $("#chartwrap2"), svg = $("#chart2");
+    const W = Math.max(300, wrap.clientWidth), narrow = W < 600;
+    const H = narrow ? 340 : 440;
+    const m = {l: narrow ? 34 : 44, r: narrow ? 46 : 58, t: 44, b: narrow ? 44 : 48};
+    const pw = W - m.l - m.r, ph = H - m.t - m.b;
+    const shown = state.map((s, i) => i).filter((i) => state[i].show);
+    const showC = $("#tgC").checked, step = 0.1;
+    let hi = 0, lo = 0;
+    for (const i of shown) for (let t = X0; t <= X1; t++) { const v = res[i].cents_per_egg_by_year[yearIdx[t]]; if (v > hi) hi = v; if (v < lo) lo = v; }
+    if (showC) hi = Math.max(hi, ...BM.levels.map((b) => b.cents));
+    const n1 = Math.max(1, Math.ceil(hi * 1.08 / step - 1e-9)), n0 = Math.floor(lo / step + 1e-9);
+    const yMax = n1 * step, yMin = n0 * step;
+    const x = (t) => m.l + (t - X0) / (X1 - X0) * pw;
+    const y = (v) => m.t + (1 - (v - yMin) / (yMax - yMin)) * ph;
+    geom2 = {W, H, m, x, y, pw, ph};
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.setAttribute("width", W); svg.setAttribute("height", H);
+    const fs = narrow ? 11 : 12;
+    let h = "";
+    for (let n = n0; n <= n1; n++) {
+      const v = n * step;
+      h += `<line x1="${m.l}" x2="${m.l + pw}" y1="${y(v)}" y2="${y(v)}" style="stroke:${n === 0 && n0 < 0 ? "var(--tx3)" : "var(--grid)"};stroke-width:1"/>`;
+      h += `<text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end" style="fill:var(--tx2);font-size:${fs}px">${signed(v, 1, nf)}</text>`;
+    }
+    // right-hand axis: the same cost per household a year, at round euro values
+    const perHH = EHH / 100;
+    for (let k = Math.ceil(yMin * perHH / 0.5 - 1e-9); k * 0.5 <= yMax * perHH + 1e-9; k++) {
+      const e = k * 0.5, yy = y(e / perHH);
+      h += `<line x1="${m.l + pw}" x2="${m.l + pw + 4}" y1="${yy}" y2="${yy}" style="stroke:var(--tx3)"/>`;
+      h += `<text x="${m.l + pw + 7}" y="${yy + 4}" text-anchor="start" style="fill:var(--tx2);font-size:${fs}px">${signed(e, 2, eur)}</text>`;
+    }
+    h += `<line x1="${m.l + pw}" x2="${m.l + pw}" y1="${m.t}" y2="${m.t + ph}" style="stroke:var(--tx3)"/>`;
+    for (let t = X0; t <= X1; t += 5) {
+      h += `<line x1="${x(t)}" x2="${x(t)}" y1="${m.t + ph}" y2="${m.t + ph + 4}" style="stroke:var(--tx3)"/>`;
+      h += `<text x="${x(t)}" y="${m.t + ph + 17}" text-anchor="middle" style="fill:var(--tx2);font-size:${fs}px">${t}</text>`;
+    }
+    h += `<line x1="${m.l}" x2="${m.l + pw}" y1="${m.t + ph}" y2="${m.t + ph}" style="stroke:var(--tx3)"/>`;
+    h += `<text x="${m.l + pw / 2}" y="${H - 6}" text-anchor="middle" style="fill:var(--tx2);font-size:${fs}px">Year</text>`;
+    h += `<text x="${m.l - (narrow ? 28 : 36)}" y="${m.t - 30}" text-anchor="start" style="fill:var(--tx);font-size:${fs + 1}px;font-weight:600">${narrow ? "Extra cost per egg (cents)" : "Extra cost per egg, over all EU eggs (cents)"}</text>`;
+    h += `<text x="${W - 2}" y="${m.t - 30}" text-anchor="end" style="fill:var(--tx);font-size:${fs + 1}px;font-weight:600">${narrow ? "Per household a year" : "Cost per household a year"}</text>`;
+
+    const ends = [...new Set(shown.map((i) => state[i].D))].sort((a, b) => a - b);
+    if ($("#tgV").checked) {
+      let lastX = -1e9, row = 0;
+      for (const d of ends) {
+        const xx = x(d);
+        row = (xx - lastX < 34) ? 1 - row : 0; lastX = xx;
+        h += `<line x1="${xx}" x2="${xx}" y1="${m.t}" y2="${m.t + ph}" style="stroke:var(--ref);stroke-width:1;stroke-dasharray:2 3"/>`;
+        h += `<text x="${xx}" y="${m.t - 4 - row * 12}" text-anchor="middle" style="fill:var(--tx2);font-size:${fs - 1}px">${d}</text>`;
+      }
+    }
+    let labels = "";
+    if (showC) {
+      for (const b of BM.levels) {
+        const yy = y(b.cents);
+        h += `<line x1="${m.l}" x2="${m.l + pw}" y1="${yy}" y2="${yy}" style="stroke:var(--ref);stroke-width:1.3;stroke-dasharray:7 4"/>`;
+        labels += `<text x="${m.l + pw - 4}" y="${yy - 5}" text-anchor="end" style="fill:var(--tx2);font-size:${fs - 1}px;${halo}">${bmLabel(b, narrow)}</text>`;
+      }
+    }
+    const path = (arr) => { let d = ""; for (let t = X0; t <= X1; t++) { d += (t === X0 ? "M" : "L") + x(t).toFixed(1) + "," + y(arr[yearIdx[t]]).toFixed(1); } return d; };
+    for (const i of shown) {
+      h += `<path d="${path(res[i].cents_per_egg_by_year)}" fill="none" stroke-linejoin="round" style="stroke:${COLORS[i]};stroke-width:${WIDTH[i]};stroke-dasharray:${DASH[i] || "none"}"/>`;
+    }
+    h += labels;
+    h += `<line id="xhair2" x1="0" x2="0" y1="${m.t}" y2="${m.t + ph}" style="stroke:var(--tx3);stroke-width:1;display:none"/>`;
+    h += `<g id="dots2"></g>`;
+    h += `<rect id="hit2" x="${m.l}" y="${m.t}" width="${pw}" height="${ph}" fill="transparent"/>`;
+    svg.innerHTML = h;
+    const hit = svg.querySelector("#hit2");
+    hit.addEventListener("pointermove", (ev) => {
+      const r = svg.getBoundingClientRect();
+      const px = (ev.clientX - r.left) * (W / r.width);
+      const t = Math.round(X0 + (px - m.l) / pw * (X1 - X0));
+      showTip2(Math.min(X1, Math.max(X0, t)));
+    });
+    hit.addEventListener("pointerleave", () => hideTip2());
+    if (hoverYear2 !== null) showTip2(hoverYear2);
+  }
+
+  function showTip2(t) {
+    hoverYear2 = t;
+    const svg = $("#chart2"), tip = $("#tip2"), g = geom2;
+    const xh = svg.querySelector("#xhair2");
+    xh.setAttribute("x1", g.x(t)); xh.setAttribute("x2", g.x(t)); xh.style.display = "";
+    const j = yearIdx[t];
+    let dots = "", rows = "";
+    state.forEach((s, i) => {
+      if (!s.show) return;
+      const v = res[i].cents_per_egg_by_year[j];
+      dots += `<circle cx="${g.x(t)}" cy="${g.y(v)}" r="4" style="fill:${COLORS[i]};stroke:var(--bg);stroke-width:2"/>`;
+      rows += `<div class="tr"><span>${swatch(i, 22)}${esc(s.name)}</span><span>${signed(v, 3, nf)}</span></div>`;
+    });
+    svg.querySelector("#dots2").innerHTML = dots;
+    tip.innerHTML = `<b>${t}: extra cost per egg (cents)</b>${rows}`;
+    tip.style.display = "block";
+    const wrapW = $("#chartwrap2").clientWidth, tw = tip.offsetWidth;
+    const scale = svg.getBoundingClientRect().width / g.W;
+    let left = g.x(t) * scale + 12;
+    if (left + tw > wrapW) left = g.x(t) * scale - tw - 12;
+    tip.style.left = Math.max(0, left) + "px";
+    tip.style.top = (g.m.t * scale + 4) + "px";
+  }
+  function hideTip2() {
+    hoverYear2 = null;
+    $("#tip2").style.display = "none";
+    const xh = $("#chart2").querySelector("#xhair2"); if (xh) xh.style.display = "none";
+    const d = $("#chart2").querySelector("#dots2"); if (d) d.innerHTML = "";
+  }
+
+  // ---------- results table ----------
+  const B = (v) => nf(v / 1e9, 2);
+  const yr = (v) => (v === null ? `not by ${HORIZON}` : String(v));
+  const PV = `present value ${rng(SC.base_year, HORIZON)} at ${nf(SC.discount_rate * 100, 0)}%`;
+  const ROWS = [
+    {grp: "Timing"},
+    {lab: "New cages banned from (year)", f: (r, s) => String(s.S)},
+    {lab: "No cages from (year)", f: (r, s) => String(s.D)},
+    {lab: "Farms are told about the support in (year)", f: (r, s) => String(s.Y)},
+    {lab: "50% of the 2025 caged hen places out of cages (year)", f: (r) => yr(r.year_50)},
+    {lab: "90% of the 2025 caged hen places out of cages (year)", f: (r) => yr(r.year_90)},
+    {lab: "100% of the 2025 caged hen places out of cages (year)", f: (r) => yr(r.year_100)},
+    {grp: "Hens and cost, compared with no new EU law (national phase-outs included)"},
+    {lab: `Hen-cage-days avoided, ${rng(SC.base_year, HORIZON)} (billion)`, f: (r) => B(r.hen_cage_days_avoided)},
+    {lab: `Extra production cost plus upkeep of worn-out cages, ${PV} (EUR billion)`, f: (r) => B(r.cost_pv)},
+    {lab: "Remaining value of cages retired early, present value (EUR billion)", f: (r) => B(r.retired_value_pv)},
+    {lab: "Cost of the transition: the sum of the two (EUR billion)", f: (r) => B(r.cost_pv_plus_retired), bold: true},
+    {lab: "Extra production cost plus upkeep of worn-out cages, not discounted (EUR billion)", f: (r) => B(r.cost_total)},
+    {lab: "Cost per hen-cage-day avoided: extra production cost plus upkeep, not discounted, without cages retired early (EUR)", f: (r) => r.eur_per_hen_cage_day === null ? "n/a" : eur(r.eur_per_hen_cage_day, 4)},
+    {lab: "Cost of the transition per hen-cage-day avoided, with cages retired early (EUR, not discounted)", f: (r) => r.eur_per_hen_cage_day_with_retired === null ? "n/a" : eur(r.eur_per_hen_cage_day_with_retired, 4)},
+    {lab: `Extra cost per egg in the ${NC} year, over all EU eggs (cents)`, f: (r) => r.cents_per_egg_end_year === null ? "n/a" : nf(r.cents_per_egg_end_year, 3)},
+    {grp: "Investment and public support: gross totals, not compared with no new EU law"},
+    {lab: `Cage-free equipment and buildings for every hen place that leaves cages from 2026 to the ${NC} year, with or without the law (EUR billion)`, f: (r) => B(r.investment_all_years)},
+    {lab: "Public support paid, not discounted (EUR billion)", f: (r) => B(r.grant_total), bold: true},
+    {lab: "of which on conversions that would have happened by that year without a new EU law (EUR billion and % of support)", f: (r) => B(r.grant_anyway) + (r.grant_total > 0 ? ` (${nf(r.grant_anyway / r.grant_total * 100, 1)}%)` : "")},
+    {lab: "of which on conversions the law or the support brings forward (EUR billion)", f: (r) => B(r.grant_law)},
+    {lab: "Public support divided by all hen-cage-days the law with support avoids, compared with no new EU law (EUR)", f: (r) => r.grant_per_hen_cage_day === null ? "n/a" : eur(r.grant_per_hen_cage_day, 4)},
+    {lab: "Hen places whose conversion year the support moved, compared with the same law and no support (% of caged hen places in the year farms are told, on the member-state 2019\u20132025 trend before conversions at the end of cage life)", f: (r) => nf(r.moved_share * 100, 1) + "%"},
+  ];
+
+  function renderTable() {
+    let h = `<colgroup><col class="c0">${"<col>".repeat(N)}</colgroup><thead><tr><th>Measure (unit)</th>`;
+    state.forEach((s, i) => { h += `<th class="${s.show ? "" : "off"}"><span class="hd">${swatch(i)}${esc(s.name)}</span></th>`; });
+    h += `</tr></thead><tbody>`;
+    for (const row of ROWS) {
+      if (row.grp) { h += `<tr class="grp"><td colspan="${N + 1}">${row.grp}</td></tr>`; continue; }
+      h += `<tr><td class="lab">${row.bold ? "<b>" + row.lab + "</b>" : row.lab}</td>`;
+      state.forEach((s, i) => { const v = row.f(res[i], s); h += `<td class="v${s.show ? "" : " off"}">${row.bold ? "<b>" + v + "</b>" : v}</td>`; });
+      h += `</tr>`;
+    }
+    $("#results").innerHTML = h + "</tbody>";
+    $("#resnote").textContent = `Money in 2025 prices. The timing rows are calendar years. The rows under \u201cHens and cost\u201d are set against the path without a new EU law (national phase-outs included), ${rng(SC.base_year, HORIZON)}. The investment and support rows are gross totals: they include hen places that would have left cages without a new EU law. Do not add the support or investment rows to the cost rows: the yearly charge for cage-free housing and equipment is already inside the extra cost per egg. Public support is a transfer from taxpayers to farms: it changes who pays, and changes the cost of the transition only through the conversion years it moves. Faded columns are hidden from the chart.`;
+  }
+
+  // ---------- explanatory text, every number from the data ----------
+  function renderText() {
+    const e = SC.extra_cost_place_year * (1 - SC.premium_share), u = SC.upkeep_rise;
+    const c = SC.cage_cost_new, L = SC.life_mean, r = SC.farm_rate, P = SC.patch_years;
+    const cl = c / L, thr = e - u, thrPP = thr / K * 100, thrW = e + cl, thrWPP = thrW / K * 100, thrA = u / K * 100, thrA0 = cl / K * 100;
+    const early = (share) => share * K * r / (1 + r);          // value of getting a one-off grant one year earlier
+    const firstYear = SC.base_year + 1;
+    $("#farm").innerHTML = `
+<p>When the box \u201cFarms move their conversion year in response to support\u201d is ticked, each farm that has not yet converted when it is told about the support picks the year in which it moves its hens out of cages. It can pick any year from the year it is told (${firstYear} at the earliest) to the ${NC} year, but no later than ${P} years after its own cage wears out. For each of these years it adds up, per hen place:</p>
+<ul>
+<li>the extra yearly cost of cage-free production, ${eur(e, 2)} a year, for each year before the ${NC} year in which it already runs cage-free. This is the full extra cost, including the yearly charge for cage-free housing and equipment (depreciation, interest, and maintenance). A farm that would go cage-free anyway when its cage wears out counts it only for the years before its own cage wears out, because from then on it bears that cost in any case (the setting above the scenario cards lets it count none of it);</li>
+<li>the cost of keeping a worn-out cage going: ${eur(u, 3)} in the first year past replacement age, ${eur(2 * u, 3)} in the second, and so on. Any farm may keep a worn-out cage for up to ${P} years after it wears out, if waiting pays;</li>
+<li>the working life lost when a cage that still works is taken out: a new cage costs ${eur(c, 2)} and lasts ${nf(L, 0)} years on average, so ${eur(cl, 2)} for each year of life lost;</li>
+<li>less the public support it receives in the year it converts: the support share times ${eur(K, 2)} (equipment ${eur(SC.equip_cost_cagefree, 2)}, buildings ${eur(SC.building_cost_cagefree, 2)}). The farm does not add the ${eur(K, 2)} itself, because the yearly charge for housing and equipment is already in the ${eur(e, 2)} a year.</li>
+</ul>
+<p>Costs in later years are discounted at ${nf(r * 100, 0)}% a year, and the farm picks the year with the lowest total; a tie goes to the year it would convert without support. When the box is not ticked, every farm converts in the year it would without support, and support changes only who pays.</p>
+<p>Support moves a farm's year only when waiting one more year loses more support than the costs that waiting saves. A farm that would otherwise buy new cages saves about ${eur(thr, 2)} by waiting through the first year after its cage wears out (the ${eur(e, 2)} extra yearly cost less ${eur(u, 3)} of upkeep; the saving falls by ${eur(u, 3)} for each further year), before discounting. It converts a year earlier only if support falls by more than that from one year to the next: ${nf(thrPP, 1)} percentage points of the ${eur(K, 2)} cost of converting. For a farm whose cage still works the bar is higher, ${eur(thrW, 2)} or ${nf(thrWPP, 1)} points, because it also gives up cage life. A farm that would go cage-free anyway when its cage wears out saves nothing by waiting past that year; it waits for support that is announced but not yet paid if the support rises by more than one more year of upkeep, ${eur(u, 3)} or ${nf(thrA, 1)} points. If such a farm bears none of the extra cost before its cage wears out (second choice of the setting), its bar for converting a year early falls to ${eur(cl, 2)} or ${nf(thrA0, 1)} points.</p>
+<p>Why the same support in every year moves no farm here: a one-off grant is worth the same whichever year it is paid in, apart from discounting. Getting it one year earlier is worth about ${eur(early(0.5), 2)} per hen place at 50% support and ${eur(early(1), 2)} at 100%, while waiting one more year saves about ${eur(thr, 2)}. This holds at the current inputs. In Carpenter and Kanepajs (2026), a 35% subsidy brings investment in free farrowing systems for sows forward: there the subsidy lowers the yearly average cost of each housing system, and so changes which system a farm builds and when. Here the yearly charge for housing is part of the ${eur(e, 2)} extra cost and is the same whichever year a farm converts, so support enters only as a one-off payment in the year of conversion.</p>`;
+
+    const T0 = DATA.T[0], aShare = DATA.A[0] / T0;
+    const d0 = defaults()[0];
+    const iD = yearIdx[d0.D], iH = yearIdx[HORIZON];
+    const mPlace = SC.eggs_per_place * SC.extra_cost_cents_per_egg / 100;
+    $("#assumptions").innerHTML = `
+<ul>
+<li>Places are hen places (maximum capacity); money is in 2025 prices. In 2025 the EU had ${nf(T0 / 1e6, 1)} million caged hen places. The chart shows hens: caged hen places times ${nf(HPP, 2)} hens per place.</li>
+<li>Without a new EU law (national phase-outs included), caged hen places in each member state follow their ${rng(2019, 2025)} trend. When a cage reaches replacement age, farms holding ${nf(aShare * 100, 1)}% of the 2025 caged hen places choose cage-free (the share differs between western and eastern member states); the others buy new cages. On this path ${nf(noLawShare[iD] * 100, 1)}% of the 2025 caged hen places are out of cages by ${d0.D} and ${nf(noLawShare[iH] * 100, 1)}% by ${HORIZON}.</li>
+<li>Cages reach replacement age after ${nf(SC.life_mean, 0)} years on average (normal distribution, standard deviation ${nf(SC.life_sd, 1)} years), counted from the year each cage was installed.</li>
+<li>With a new EU law, no new cages may be installed from the ${NB} year and no cages are used from the ${NC} year. Without support, farms that would choose cage-free at replacement age convert then, or in the ${NC} year if that comes first. Farms that would buy new cages keep a worn-out cage for up to ${P} more years after it wears out, then convert, at the latest in the ${NC} year; those whose cages wore out before the ${NB} year bought new cages and convert in the ${NC} year.</li>
+<li>Moving an egg from a cage to a barn or free-range system costs ${nf(SC.extra_cost_cents_per_egg, 2)} cents more to produce, including the yearly charge for housing and equipment. At ${nf(SC.eggs_per_place, 1)} eggs per hen place a year this is ${eur(mPlace, 2)} per hen place a year. Farms that convert because of the law get no price premium for cage-free eggs in their own calculation: they bear the full extra cost. A premium would make support move more farms.</li>
+<li>A worn-out cage kept going costs ${eur(u, 3)} per hen place more for each year past replacement age. A cage taken out before replacement age loses its remaining value: years of life left divided by ${nf(L, 0)}, times ${eur(c, 2)}, the price of a new cage per hen place.</li>
+<li>Hen-cage-days avoided are the caged hen place-years avoided from ${SC.base_year} to ${HORIZON}, compared with no new EU law, times ${nf(HPP, 2)} hens per place times 365 days. The extra cost per egg in the ${NC} year is spread over all ${nf(SC.eggs_total_million, 0)} million EU eggs a year.</li>
+<li>Present values are discounted to ${SC.base_year} at ${nf(SC.discount_rate * 100, 0)}% a year; a farm discounts its own costs at ${nf(r * 100, 0)}% a year.</li>
+<li>Public support pays a share of the cost of converting, ${eur(K, 2)} per hen place (equipment ${eur(SC.equip_cost_cagefree, 2)} and buildings ${eur(SC.building_cost_cagefree, 2)}), on every hen place that leaves cages in a year with support: including places that leave on the member-state trend or under national phase-outs, and places that would have left cages without a new EU law. It is zero before the year farms are told about it and after the ${NC} year. Farms learn the whole schedule in the year they are told; a farm that converted before then does not change.</li>
+<li>Farms that leave cages on the trend of their member state (retailer demand, national phase-outs) are spread evenly over all farms. When a group of farms converts earlier, the trend leavers in that group move with it.</li>
+<li>There is no limit on how many houses can be refitted in one year, so results in which many farms convert in a single year are an upper bound.</li>
+<li>When farms are told about support before it starts, a farm whose cage wears out before support starts may keep it going until then. The model charges it only the upkeep of the worn-out cage for this, so the loss of hen-cage-days from telling farms early is the largest the farm rule allows.</li>
+<li>With ${NC} only one or two years after ${NB}, and farms told before the ban year, farms whose cage wears out between the year they are told and the ban skip buying a new cage and convert when it wears out, even with no support. In those cases the \u201cNo support\u201d results differ from the master workbook.</li>
+<li>Not modelled: cages bought after 2025 are not replaced a second time; the master workbook has the ban year 2029 only, and the same rules are applied to other years.</li>
+</ul>
+<p>Model inputs from the master workbook of 21 December 2026 (Carpenter and Kanepajs). The farm rule borrows from Carpenter and Kanepajs (2026), \u201cWhen to ban farrowing crates: Analysing EU policy options for ban dates and transition periods\u201d, the idea that support changes the year in which farms invest; the cost structure differs, as explained above.</p>`;
+
+    $("#chartnote").textContent = `Hens in cages are caged hen places times ${nf(HPP, 2)} hens per place. The chart runs to ${X1}; the results table counts to ${HORIZON}.`;
+    const bm = {}; BM.levels.forEach((b) => { bm[b.id] = b; });
+    $("#costnote").textContent = `The extra cost per egg in a year is that year\u2019s extra production cost plus the upkeep of worn-out cages, compared with no new EU law, spread over all ${nf(SC.eggs_total_million, 0)} million EU eggs a year. In the ${NC} year it is the figure in the results table. A value below zero means farms keep hens in cages longer than they would without a new EU law, because they wait for support. The right-hand axis shows the same cost per household a year, at ${nf(EHH, 1)} eggs per household. The dashed lines are cost levels from the European Commission\u2019s impact assessment (SWD(2026) 1188) and proposal (COM(2026) 1187): the cage ban over 12 years, ${eur(BM.cage_ban_12y_eur_million, 1)} million a year over ${nf(BM.eggs_billion, 1)} billion eggs, or ${nf(bm.cage12.cents, 2)} cents per egg, which the proposal says \u201climits economic impacts\u201d; all its measures for laying hens, ${eur(BM.all_egg_measures_eur_million, 0)} million a year, or ${nf(bm.all_egg.cents, 2)} cents per egg, with impacts \u201cexpected to remain limited\u201d; and, for pigs, the highest consumer cost it models for ending farrowing crates, about ${eur(BM.pig_eur_per_person, 2)} per person a year, with consumer impacts \u201cexpected to remain marginal\u201d, shown here at ${nf(EHH / SC.persons_per_household, 0)} eggs per person a year (${nf(bm.pig.cents, 2)} cents per egg).`;
+    $("#presetnote").textContent = "Staggered presets: the five-step shape follows the compensation in Poland's 2025 law ending fur farming (25, 20, 15, 10, and 5% of average revenue, by closing date) and the three-step shape follows Lithuania's 2023 law (\u20ac3, \u20ac2, and \u20ac1 per animal). Both are payments for closing a farm, with a different base from an investment grant, so only the shape is borrowed; the levels are our choice. CAP presets: the rates are the ceilings of Regulation (EU) 2021/2115, Article 73(4). CAP rules limit support for investments to meet a new EU requirement to 24 months from the day it becomes binding on the farm (36 months in the Commission proposal for after 2027); the presets do not apply this limit. Presets count from the year farms are told about the support.";
+  }
+
+  // ---------- link ----------
+  function encodeState() {
+    const z = state.map((s) => {
+      const each = []; for (let t = YMIN; t <= YMAX_END; t++) each.push(s.each[t] || 0);
+      return {n: s.name, v: s.show ? 1 : 0, S: s.S, D: s.D, Y: s.Y, m: s.mode === "same" ? 0 : 1, s: s.same, e: each, r: s.respond ? 1 : 0, p: s.preset};
+    });
+    return "#s=" + encodeURIComponent(JSON.stringify(z)) + "&a=" + (anyway === 0 ? 0 : 1);
+  }
+  function decodeState(hash) {
+    try {
+      const m = /^#s=([^&]+)(?:&a=([01]))?$/.exec(hash || "");
+      if (!m) return null;
+      const z = JSON.parse(decodeURIComponent(m[1]));
+      if (!Array.isArray(z) || z.length !== N) return null;
+      const int = (v, lo, hi, d) => { v = parseInt(v, 10); return Number.isFinite(v) && v >= lo && v <= hi ? v : d; };
+      const st = z.map((q, i) => {
+        const d = defaults()[i];
+        const S = int(q.S, S_MIN, S_MAX, d.S), D = int(q.D, S + 1, YMAX_END, Math.max(S + 1, d.D)), Y = int(q.Y, YMIN, D, Math.min(S, D));
+        const each = blankEach();
+        if (Array.isArray(q.e)) q.e.forEach((v, k) => { if (YMIN + k <= YMAX_END) each[YMIN + k] = int(v, 0, 100, 0); });
+        return {name: typeof q.n === "string" ? q.n.slice(0, 80) : d.name, show: q.v !== 0, S, D, Y, mode: q.m === 1 ? "each" : "same",
+          same: int(q.s, 0, 100, 0), each, respond: q.r !== 0, preset: PRESETS.some((p) => p.id === q.p) ? q.p : ""};
+      });
+      return {state: st, anyway: m[2] === undefined ? ANYWAY_DEFAULT : +m[2]};
+    } catch (err) { return null; }
+  }
+  function copyLink() {
+    const h = encodeState();
+    try { history.replaceState(null, "", h); } catch (err) { location.hash = h; }
+    const url = location.href;
+    const done = (msg) => { $("#copied").textContent = msg; setTimeout(() => { $("#copied").textContent = ""; }, 4000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => done("Link copied."), () => { window.prompt("Copy this link:", url); });
+    } else { window.prompt("Copy this link:", url); }
+  }
+
+  // ---------- wiring ----------
+  function update() { compute(); renderLegend(); drawChart(); drawCost(); renderTable(); }
+
+  const restored = decodeState(location.hash);
+  if (restored) { state = restored.state; anyway = restored.anyway; }
+  syncSetting();
+  settingNote();
+  renderCards();
+  renderText();
+  update();
+  $("#cards").addEventListener("change", onChange);
+  $("#cards").addEventListener("input", (ev) => { if (ev.target.dataset.k === "name") { state[+ev.target.dataset.i].name = ev.target.value; renderLegend(); renderTable(); if (hoverYear !== null) showTip(hoverYear); if (hoverYear2 !== null) showTip2(hoverYear2); } });
+  $("#setting").addEventListener("change", (ev) => { if (ev.target.name === "anyway") { anyway = +ev.target.value; update(); } });
+  $("#tgV").addEventListener("change", () => { drawChart(); drawCost(); });
+  $("#tgH").addEventListener("change", drawChart);
+  $("#tgC").addEventListener("change", drawCost);
+  $("#copylink").addEventListener("click", copyLink);
+  window.addEventListener("hashchange", () => { const s = decodeState(location.hash); if (s) { state = s.state; anyway = s.anyway; syncSetting(); renderCards(); update(); } });
+  let rt = null; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { drawChart(); drawCost(); }, 120); });
+  const svg2 = $("#chart2");
+  svg2.addEventListener("focus", () => { showTip2(hoverYear2 !== null ? hoverYear2 : (state.find((s) => s.show) || state[0]).D); });
+  svg2.addEventListener("blur", hideTip2);
+  svg2.addEventListener("keydown", (ev) => {
+    if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return;
+    ev.preventDefault();
+    const t = (hoverYear2 === null ? (state.find((s) => s.show) || state[0]).D : hoverYear2) + (ev.key === "ArrowRight" ? 1 : -1);
+    showTip2(Math.min(X1, Math.max(X0, t)));
+  });
+  const svg = $("#chart");
+  svg.addEventListener("focus", () => { showTip(hoverYear !== null ? hoverYear : (state.find((s) => s.show) || state[0]).D); });
+  svg.addEventListener("blur", hideTip);
+  svg.addEventListener("keydown", (ev) => {
+    if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return;
+    ev.preventDefault();
+    const t = (hoverYear === null ? (state.find((s) => s.show) || state[0]).D : hoverYear) + (ev.key === "ArrowRight" ? 1 : -1);
+    showTip(Math.min(X1, Math.max(X0, t)));
+  });
+})();
+</script>
+</body>
+</html>
