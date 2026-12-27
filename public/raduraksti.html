@@ -17,7 +17,7 @@ h3 { font-size:18px; line-height:1.35; margin:0 0 6px; }
 p { margin:0; } .lead { max-width:68ch; } .map { margin-top:12px; font-weight:600; }
 a { color:var(--green); text-underline-offset:3px; }
 .tree { overflow-x:auto; margin:22px 0 14px; }
-.tree svg { display:block; width:100%; min-width:2480px; height:auto; }
+.tree svg { display:block; width:100%; min-width:2960px; height:auto; }
 .ln { fill:none; stroke:#7C8983; stroke-width:5; } .ln.q { stroke:#A3A9A6; stroke-dasharray:18 12; }
 .bx { fill:#fff; stroke:var(--ink); stroke-width:3; }
 .bx.pub { stroke:var(--green); stroke-width:7; } .bx.fam { stroke:#B08A4A; stroke-width:4; }
@@ -32,6 +32,7 @@ text { text-anchor:middle; fill:var(--ink); } .nm { font-size:35px; font-weight:
 .key .r { border:3px solid #3F6C94; } .key .f { border:0; background:#D3E6D9; }
 .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr)); gap:14px; }
 article { background:#fff; border:1px solid #DDD8CB; border-radius:12px; padding:16px 18px; scroll-margin-top:16px; }
+@media (min-width:740px) { #krisj { grid-column:span 2; } }
 article:target { border-color:var(--green); box-shadow:0 0 0 2px var(--green); }
 article p { font-size:16px; } footer { margin-top:40px; color:var(--mute); font-size:15px; max-width:75ch; }
 </style>
@@ -41,39 +42,42 @@ article p { font-size:16px; } footer { margin-top:40px; color:var(--mute); font-
 <p class="lead">Artūra Kaņepāja priekšteči. Tēva pusē pamatā ir radinieces 2013. gada dzimtas saraksts, papildināts ar publiskiem avotiem. Mammas puse un Dzidras vecāki ir no miršanas reģistra ierakstiem. Koku var ritināt uz sāniem: mammas puse ir pa kreisi.</p>
 <p class="map"><a href="/dzimtsraksti/karte">Karte: no kurienes radi nāk un uz kurieni pārcēlās</a></p>
 <div class="tree" tabindex="0" role="region" aria-label="Dzimtas koks, ritināms uz sāniem">
-<svg viewBox="0 0 7373 2340" role="group" aria-label="Kaņepāju dzimtas koks">
+<svg viewBox="0 0 8798 2340" role="group" aria-label="Kaņepāju dzimtas koks">
 <path class="ln" d="M1666 1230 L1666 1172 L2140 1172 L2140 1230"/>
-<path class="ln" d="M4278 208 L4278 272 L4278 272 L4278 330"/>
-<path class="ln" d="M4488 413 L4543 413"/>
-<path class="ln" d="M4488 425 L4543 425"/>
-<path class="ln" d="M4516 425 L4516 572 L4753 572 L4753 630"/>
-<path class="ln" d="M5533 413 L5588 413"/>
-<path class="ln" d="M5533 425 L5588 425"/>
-<path class="ln" d="M5560 425 L5560 572 L5228 572 L5228 630"/>
-<path class="ln" d="M4963 713 L5018 713"/>
-<path class="ln" d="M4963 725 L5018 725"/>
-<path class="ln" d="M4990 725 L4990 872 L4990 872 L4990 930"/>
-<path class="ln" d="M4726 1013 L4780 1013"/>
-<path class="ln" d="M4726 1025 L4780 1025"/>
-<path class="ln" d="M4753 1025 L4753 1172 L4040 1172 L4040 1230"/>
-<path class="ln" d="M4753 1025 L4753 1172 L4516 1172 L4516 1230"/>
-<path class="ln" d="M5200 1013 L5256 1013"/>
-<path class="ln" d="M5200 1025 L5256 1025"/>
-<path class="ln" d="M5228 1025 L5228 1172 L5466 1172 L5466 1230"/>
-<path class="ln" d="M6269 1013 L6324 1013"/>
-<path class="ln" d="M6269 1025 L6324 1025"/>
-<path class="ln" d="M6297 1025 L6297 1172 L5940 1172 L5940 1230"/>
-<path class="ln" d="M5200 1313 L5256 1313"/>
-<path class="ln" d="M5200 1325 L5256 1325"/>
-<path class="ln" d="M5676 1313 L5730 1313"/>
-<path class="ln" d="M5676 1325 L5730 1325"/>
-<path class="ln" d="M5703 1325 L5703 1472 L4278 1472 L4278 1530"/>
-<path class="ln" d="M5703 1325 L5703 1472 L4872 1472 L4872 1530"/>
-<path class="ln" d="M5703 1325 L5703 1472 L5466 1472 L5466 1530"/>
-<path class="ln" d="M5703 1325 L5703 1472 L6059 1472 L6059 1530"/>
+<path class="ln" d="M4990 208 L4990 272 L4990 272 L4990 330"/>
+<path class="ln" d="M5200 413 L5256 413"/>
+<path class="ln" d="M5200 425 L5256 425"/>
+<path class="ln" d="M5228 425 L5228 572 L5466 572 L5466 630"/>
+<path class="ln" d="M6246 413 L6300 413"/>
+<path class="ln" d="M6246 425 L6300 425"/>
+<path class="ln" d="M6273 425 L6273 572 L5940 572 L5940 630"/>
+<path class="ln" d="M5676 713 L5730 713"/>
+<path class="ln" d="M5676 725 L5730 725"/>
+<path class="ln" d="M5703 725 L5703 872 L5703 872 L5703 930"/>
+<path class="ln" d="M5438 1013 L5493 1013"/>
+<path class="ln" d="M5438 1025 L5493 1025"/>
+<path class="ln" d="M5466 1025 L5466 1172 L4040 1172 L4040 1230"/>
+<path class="ln" d="M5466 1025 L5466 1172 L4516 1172 L4516 1230"/>
+<path class="ln" d="M5466 1025 L5466 1172 L4990 1172 L4990 1230"/>
+<path class="ln" d="M5466 1025 L5466 1172 L5466 1172 L5466 1230"/>
+<path class="ln" d="M5913 1013 L5968 1013"/>
+<path class="ln" d="M5913 1025 L5968 1025"/>
+<path class="ln" d="M5940 1025 L5940 1172 L5940 1172 L5940 1230"/>
+<path class="ln" d="M5940 1025 L5940 1172 L6890 1172 L6890 1230"/>
+<path class="ln" d="M7694 1013 L7749 1013"/>
+<path class="ln" d="M7694 1025 L7749 1025"/>
+<path class="ln" d="M7722 1025 L7722 1172 L7366 1172 L7366 1230"/>
+<path class="ln" d="M6626 1313 L6680 1313"/>
+<path class="ln" d="M6626 1325 L6680 1325"/>
+<path class="ln" d="M7100 1313 L7156 1313"/>
+<path class="ln" d="M7100 1325 L7156 1325"/>
+<path class="ln" d="M7128 1325 L7128 1472 L5703 1472 L5703 1530"/>
+<path class="ln" d="M7128 1325 L7128 1472 L6297 1472 L6297 1530"/>
+<path class="ln" d="M7128 1325 L7128 1472 L6890 1472 L6890 1530"/>
+<path class="ln" d="M7128 1325 L7128 1472 L7484 1472 L7484 1530"/>
 <path class="ln" d="M926 1613 L980 1613"/>
 <path class="ln" d="M926 1625 L980 1625"/>
-<path class="ln" d="M953 1625 L953 1772 L3566 1772 L3566 1830"/>
+<path class="ln" d="M953 1625 L953 1772 L4990 1772 L4990 1830"/>
 <path class="ln" d="M450 1313 L506 1313"/>
 <path class="ln" d="M450 1325 L506 1325"/>
 <path class="ln" d="M478 1325 L478 1472 L716 1472 L716 1530"/>
@@ -82,40 +86,40 @@ article p { font-size:16px; } footer { margin-top:40px; color:var(--mute); font-
 <path class="ln" d="M1428 1325 L1428 1472 L1190 1472 L1190 1530"/>
 <path class="ln" d="M2826 1313 L2880 1313"/>
 <path class="ln" d="M2826 1325 L2880 1325"/>
-<path class="ln" d="M2853 1325 L2853 1472 L3803 1472 L3803 1530"/>
-<path class="ln" d="M4013 1613 L4068 1613"/>
-<path class="ln" d="M4013 1625 L4068 1625"/>
-<path class="ln" d="M4040 1625 L4040 1772 L4040 1772 L4040 1830"/>
-<path class="ln" d="M4040 1625 L4040 1772 L4634 1772 L4634 1830"/>
-<path class="ln" d="M6269 1613 L6324 1613"/>
-<path class="ln" d="M6269 1625 L6324 1625"/>
-<path class="ln" d="M6297 1625 L6297 1772 L6059 1772 L6059 1830"/>
-<path class="ln" d="M6297 1625 L6297 1772 L6653 1772 L6653 1830"/>
-<path class="ln" d="M3776 1913 L3830 1913"/>
-<path class="ln" d="M3776 1925 L3830 1925"/>
-<path class="ln" d="M3803 1925 L3803 2072 L3566 2072 L3566 2130"/>
-<path class="ln" d="M3803 1925 L3803 2072 L4040 2072 L4040 2130"/>
-<path class="ln" d="M5794 1913 L5849 1913"/>
-<path class="ln" d="M5794 1925 L5849 1925"/>
-<path class="ln" d="M5822 1925 L5822 2072 L5822 2072 L5822 2130"/>
-<path class="ln" d="M6863 1913 L6918 1913"/>
-<path class="ln" d="M6863 1925 L6918 1925"/>
-<path class="ln" d="M6890 1925 L6890 2072 L6653 2072 L6653 2130"/>
-<path class="ln" d="M6890 1925 L6890 2072 L7128 2072 L7128 2130"/>
+<path class="ln" d="M2853 1325 L2853 1472 L5228 1472 L5228 1530"/>
+<path class="ln" d="M5438 1613 L5493 1613"/>
+<path class="ln" d="M5438 1625 L5493 1625"/>
+<path class="ln" d="M5466 1625 L5466 1772 L5466 1772 L5466 1830"/>
+<path class="ln" d="M5466 1625 L5466 1772 L6059 1772 L6059 1830"/>
+<path class="ln" d="M7694 1613 L7749 1613"/>
+<path class="ln" d="M7694 1625 L7749 1625"/>
+<path class="ln" d="M7722 1625 L7722 1772 L7484 1772 L7484 1830"/>
+<path class="ln" d="M7722 1625 L7722 1772 L8078 1772 L8078 1830"/>
+<path class="ln" d="M5200 1913 L5256 1913"/>
+<path class="ln" d="M5200 1925 L5256 1925"/>
+<path class="ln" d="M5228 1925 L5228 2072 L4990 2072 L4990 2130"/>
+<path class="ln" d="M5228 1925 L5228 2072 L5466 2072 L5466 2130"/>
+<path class="ln" d="M7219 1913 L7274 1913"/>
+<path class="ln" d="M7219 1925 L7274 1925"/>
+<path class="ln" d="M7247 1925 L7247 2072 L7247 2072 L7247 2130"/>
+<path class="ln" d="M8288 1913 L8343 1913"/>
+<path class="ln" d="M8288 1925 L8343 1925"/>
+<path class="ln" d="M8316 1925 L8316 2072 L8078 2072 L8078 2130"/>
+<path class="ln" d="M8316 1925 L8316 2072 L8553 2072 L8553 2130"/>
 <path class="ln" d="M3776 1313 L3830 1313"/>
 <path class="ln" d="M3776 1325 L3830 1325"/>
-<g><rect class="bx fam dir" x="4068" y="30" width="420" height="178" rx="22"/><text class="nm" x="4278" y="92">Klāvs</text><text class="yr" x="4278" y="134">gadi nav zināmi</text><text class="ro" x="4278" y="171">no Bincāniem</text></g>
-<g><rect class="bx fam dir" x="4068" y="330" width="420" height="178" rx="22"/><text class="nm" x="4278" y="392">Jānis Kaņepājs</text><text class="yr" x="4278" y="434">1760–1860</text><text class="ro" x="4278" y="471">Bincāni; gadi jāpārbauda</text></g>
-<g><rect class="bx fam dir" x="4543" y="330" width="420" height="178" rx="22"/><text class="nm" x="4753" y="392">Minna</text><text class="yr" x="4753" y="434">gadi nav zināmi</text><text class="ro" x="4753" y="471">no Ormaņiem</text></g>
-<g><rect class="bx fam dir" x="5113" y="330" width="420" height="178" rx="22"/><text class="nm" x="5323" y="392">Fricis Zvejnieks</text><text class="yr" x="5323" y="434">gadi nav zināmi</text><text class="ro" x="5323" y="471">no Balceriem</text></g>
-<g><rect class="bx fam dir" x="5588" y="330" width="420" height="178" rx="22"/><text class="nm" x="5798" y="392">Darte</text><text class="yr" x="5798" y="434">gadi nav zināmi</text><text class="ro" x="5798" y="471">uzvārds neskaidrs</text></g>
-<g><rect class="bx fam dir" x="4543" y="630" width="420" height="178" rx="22"/><text class="ro" x="4753" y="667">vecvecvecvectēvs</text><text class="nm" x="4753" y="710">Jānis Kaņepājs</text><text class="yr" x="4753" y="752">1800–1869/70</text><text class="ro" x="4753" y="789">no Bincāniem</text></g>
-<g><rect class="bx fam dir" x="5018" y="630" width="420" height="178" rx="22"/><text class="nm" x="5228" y="692">Līze, dzim. Zvejniece</text><text class="yr" x="5228" y="734">1822–1895</text><text class="ro" x="5228" y="771">no Balceriem</text></g>
-<a href="#annaO"><rect class="bx pub" x="4306" y="930" width="420" height="178" rx="22"/><text class="ro" x="4516" y="967">Andreja 2. sieva</text><text class="nm" x="4516" y="1010">Anna, dzim. Ormane</text><text class="yr" x="4516" y="1052">1864–1971</text><text class="ro" x="4516" y="1089">mirusi ASV</text></a>
-<a href="#andrejs"><rect class="bx pub dir" x="4780" y="930" width="420" height="178" rx="22"/><text class="ro" x="4990" y="967">vecvecvectēvs</text><text class="nm" x="4990" y="1010">Andrejs Kaņepājs</text><text class="yr" x="4990" y="1052">dz. 10.12.1852.</text><text class="ro" x="4990" y="1089">Balceri, Sauka</text></a>
-<g><rect class="bx pub dir" x="5256" y="930" width="420" height="178" rx="22"/><text class="ro" x="5466" y="967">1. sieva</text><text class="nm" x="5466" y="1010">Anna, dzim. Buclere</text><text class="yr" x="5466" y="1052">1860–1888</text><text class="ro" x="5466" y="1089">no Buculāniem</text></g>
-<g><rect class="bx fam dir" x="5849" y="930" width="420" height="178" rx="22"/><text class="nm" x="6059" y="1010">Kārlis Bērziņš</text><text class="yr" x="6059" y="1052">gadi nav zināmi</text></g>
-<g><rect class="bx fam dir" x="6324" y="930" width="420" height="178" rx="22"/><text class="nm" x="6534" y="992">Anna, dzim. Tulpe</text><text class="yr" x="6534" y="1034">mir. 1928</text><text class="ro" x="6534" y="1071">no Grasītes</text></g>
+<g><rect class="bx fam dir" x="4780" y="30" width="420" height="178" rx="22"/><text class="nm" x="4990" y="92">Klāvs</text><text class="yr" x="4990" y="134">gadi nav zināmi</text><text class="ro" x="4990" y="171">no Bincāniem</text></g>
+<g><rect class="bx fam dir" x="4780" y="330" width="420" height="178" rx="22"/><text class="nm" x="4990" y="392">Jānis Kaņepājs</text><text class="yr" x="4990" y="434">1760–1860</text><text class="ro" x="4990" y="471">Bincāni; gadi jāpārbauda</text></g>
+<g><rect class="bx fam dir" x="5256" y="330" width="420" height="178" rx="22"/><text class="nm" x="5466" y="392">Minna</text><text class="yr" x="5466" y="434">gadi nav zināmi</text><text class="ro" x="5466" y="471">no Ormaņiem</text></g>
+<g><rect class="bx fam dir" x="5826" y="330" width="420" height="178" rx="22"/><text class="nm" x="6036" y="392">Fricis Zvejnieks</text><text class="yr" x="6036" y="434">gadi nav zināmi</text><text class="ro" x="6036" y="471">no Balceriem</text></g>
+<g><rect class="bx fam dir" x="6300" y="330" width="420" height="178" rx="22"/><text class="nm" x="6510" y="392">Darte</text><text class="yr" x="6510" y="434">gadi nav zināmi</text><text class="ro" x="6510" y="471">uzvārds neskaidrs</text></g>
+<g><rect class="bx pub dir" x="5256" y="630" width="420" height="178" rx="22"/><text class="ro" x="5466" y="667">vecvecvecvectēvs</text><text class="nm" x="5466" y="710">Jānis Kaņepājs</text><text class="yr" x="5466" y="752">1800–1869/70</text><text class="ro" x="5466" y="789">no Bincāniem</text></g>
+<g><rect class="bx pub dir" x="5730" y="630" width="420" height="178" rx="22"/><text class="nm" x="5940" y="692">Līze, dzim. Zvejniece</text><text class="yr" x="5940" y="734">1822–1895</text><text class="ro" x="5940" y="771">no Balceriem</text></g>
+<a href="#annaO"><rect class="bx pub" x="5018" y="930" width="420" height="178" rx="22"/><text class="ro" x="5228" y="967">Andreja 2. sieva</text><text class="nm" x="5228" y="1010">Anna, dzim. Ormane</text><text class="yr" x="5228" y="1052">1864–1971</text><text class="ro" x="5228" y="1089">mirusi ASV</text></a>
+<a href="#andrejs"><rect class="bx pub dir" x="5493" y="930" width="420" height="178" rx="22"/><text class="ro" x="5703" y="967">vecvecvectēvs</text><text class="nm" x="5703" y="1010">Andrejs Kaņepājs</text><text class="yr" x="5703" y="1052">dz. 10.12.1852.</text><text class="ro" x="5703" y="1089">Balceri, Sauka</text></a>
+<g><rect class="bx pub dir" x="5968" y="930" width="420" height="178" rx="22"/><text class="ro" x="6178" y="967">1. sieva</text><text class="nm" x="6178" y="1010">Anna, dzim. Buclere</text><text class="yr" x="6178" y="1052">1860–1888</text><text class="ro" x="6178" y="1089">no Buculāniem</text></g>
+<g><rect class="bx fam dir" x="7274" y="930" width="420" height="178" rx="22"/><text class="nm" x="7484" y="1010">Kārlis Bērziņš</text><text class="yr" x="7484" y="1052">gadi nav zināmi</text></g>
+<g><rect class="bx fam dir" x="7749" y="930" width="420" height="178" rx="22"/><text class="nm" x="7959" y="992">Anna, dzim. Tulpe</text><text class="yr" x="7959" y="1034">mir. 1928</text><text class="ro" x="7959" y="1071">no Grasītes</text></g>
 <g><rect class="bx reg dir" x="30" y="1230" width="420" height="178" rx="22"/><text class="ro" x="240" y="1285">vecvectēvs</text><text class="nm" x="240" y="1328">Julijans Keirišs</text><text class="yr" x="240" y="1370">gadi nav zināmi</text></g>
 <g><rect class="bx reg dir" x="506" y="1230" width="420" height="178" rx="22"/><text class="ro" x="716" y="1285">vecvecmāmiņa</text><text class="nm" x="716" y="1328">Ieva Keiriša</text><text class="yr" x="716" y="1370">gadi nav zināmi</text></g>
 <g><rect class="bx reg dir" x="980" y="1230" width="420" height="178" rx="22"/><text class="ro" x="1190" y="1285">vecvectēvs</text><text class="nm" x="1190" y="1328">Vilis Neimanis</text><text class="yr" x="1190" y="1370">gadi nav zināmi</text></g>
@@ -124,35 +128,38 @@ article p { font-size:16px; } footer { margin-top:40px; color:var(--mute); font-
 <g><rect class="bx reg dir" x="2406" y="1230" width="420" height="178" rx="22"/><text class="ro" x="2616" y="1285">vecvectēvs</text><text class="nm" x="2616" y="1328">Kārlis Ramans</text><text class="yr" x="2616" y="1370">gadi nav zināmi</text></g>
 <g><rect class="bx reg dir" x="2880" y="1230" width="420" height="178" rx="22"/><text class="ro" x="3090" y="1285">vecvecmāmiņa</text><text class="nm" x="3090" y="1328">Emma Ramane</text><text class="yr" x="3090" y="1370">gadi nav zināmi</text></g>
 <a href="#elvira"><rect class="bx pub" x="3356" y="1230" width="420" height="178" rx="22"/><text class="ro" x="3566" y="1267">Krišjāņa sieva</text><text class="nm" x="3566" y="1310">Elvīra, dzim. Šampāne</text><text class="yr" x="3566" y="1352">1918–1990</text><text class="ro" x="3566" y="1389">dzim. Pleskavā, mir. ASV</text></a>
-<a href="#krisj"><rect class="bx pub" x="3830" y="1230" width="420" height="178" rx="22"/><text class="ro" x="4040" y="1267">Jāņa pusbrālis</text><text class="nm" x="4040" y="1310">Krišjānis Kaņepājs</text><text class="yr" x="4040" y="1352">1911–2003</text><text class="ro" x="4040" y="1389">ASV, vēlāk Lone, Sauka</text></a>
+<a href="#krisj"><rect class="bx pub" x="3830" y="1230" width="420" height="178" rx="22"/><text class="ro" x="4040" y="1267">Jāņa pusbrālis</text><text class="nm" x="4040" y="1310">Krišjānis Kaņepājs</text><text class="yr" x="4040" y="1352">1911/12–2003</text><text class="ro" x="4040" y="1389">ASV, vēlāk Lone, Sauka</text></a>
 <a href="#marija"><rect class="bx pub" x="4306" y="1230" width="420" height="178" rx="22"/><text class="ro" x="4516" y="1267">Jāņa pusmāsa</text><text class="nm" x="4516" y="1310">Marija, dzim. Kaņepāja</text><text class="yr" x="4516" y="1352">1899–1985</text><text class="ro" x="4516" y="1389">Bagātais; mirusi ASV</text></a>
-<a href="#nad"><rect class="bx pub" x="4780" y="1230" width="420" height="178" rx="22"/><text class="ro" x="4990" y="1267">Jāņa 2. sieva</text><text class="nm" x="4990" y="1310" textLength="386" lengthAdjust="spacingAndGlyphs">Nadežda, dzim. Sazanova</text><text class="yr" x="4990" y="1352">1887–1981</text><text class="ro" x="4990" y="1389">dzim. Krievijā</text></a>
-<a href="#jan1881"><rect class="bx pub dir" x="5256" y="1230" width="420" height="178" rx="22"/><text class="ro" x="5466" y="1267">vecvectēvs</text><text class="nm" x="5466" y="1310">Jānis Kaņepājs</text><text class="yr" x="5466" y="1352">1881–1966</text><text class="ro" x="5466" y="1389">Balceri, Sauka</text></a>
-<a href="#zelma"><rect class="bx fam dir" x="5730" y="1230" width="420" height="178" rx="22"/><text class="ro" x="5940" y="1267">1. sieva, zobārste</text><text class="nm" x="5940" y="1310">Zelma, dzim. Bērziņa</text><text class="yr" x="5940" y="1352">1881–1919</text><text class="ro" x="5940" y="1389">Jelgava – Tomska</text></a>
+<a href="#antonija"><rect class="bx pub" x="4780" y="1230" width="420" height="178" rx="22"/><text class="ro" x="4990" y="1267">Jāņa pusmāsa</text><text class="nm" x="4990" y="1310">Antonija Kaņepāja</text><text class="yr" x="4990" y="1352">dz. 1897</text><text class="ro" x="4990" y="1389">ticami prec. Ozoliņa</text></a>
+<a href="#nikolajs"><rect class="bx fam" x="5256" y="1230" width="420" height="178" rx="22"/><text class="ro" x="5466" y="1285">Jāņa pusbrālis</text><text class="nm" x="5466" y="1328">Nikolajs Kaņepājs</text><text class="yr" x="5466" y="1370">1894–1924</text></a>
+<a href="#anna1884"><rect class="bx fam" x="5730" y="1230" width="420" height="178" rx="22"/><text class="ro" x="5940" y="1267">Jāņa māsa</text><text class="nm" x="5940" y="1310">Anna, dzim. Kaņepāja</text><text class="yr" x="5940" y="1352">dz. 1884</text><text class="ro" x="5940" y="1389">no Balceriem</text></a>
+<a href="#nad"><rect class="bx pub" x="6206" y="1230" width="420" height="178" rx="22"/><text class="ro" x="6416" y="1267">Jāņa 2. sieva</text><text class="nm" x="6416" y="1310" textLength="386" lengthAdjust="spacingAndGlyphs">Nadežda, dzim. Sazanova</text><text class="yr" x="6416" y="1352">1887–1981</text><text class="ro" x="6416" y="1389">dzim. Krievijā</text></a>
+<a href="#jan1881"><rect class="bx pub dir" x="6680" y="1230" width="420" height="178" rx="22"/><text class="ro" x="6890" y="1267">vecvectēvs</text><text class="nm" x="6890" y="1310">Jānis Kaņepājs</text><text class="yr" x="6890" y="1352">1881–1966</text><text class="ro" x="6890" y="1389">Balceri, Sauka</text></a>
+<a href="#zelma"><rect class="bx reg dir" x="7156" y="1230" width="420" height="178" rx="22"/><text class="ro" x="7366" y="1267">1. sieva, zobārste</text><text class="nm" x="7366" y="1310">Zelma, dzim. Bērziņa</text><text class="yr" x="7366" y="1352">1881–1919</text><text class="ro" x="7366" y="1389">Jelgava – Tomska</text></a>
 <a href="#kairiss"><rect class="bx reg dir" x="506" y="1530" width="420" height="178" rx="22"/><text class="ro" x="716" y="1567">vectēvs</text><text class="nm" x="716" y="1610">Jānis Kairišs</text><text class="yr" x="716" y="1652">1928–2003</text><text class="ro" x="716" y="1689">dzim. Nirzas pagastā</text></a>
 <a href="#neimane"><rect class="bx reg dir" x="980" y="1530" width="420" height="178" rx="22"/><text class="ro" x="1190" y="1567">vecmāmiņa</text><text class="nm" x="1190" y="1610">Mirdza, dzim. Neimane</text><text class="yr" x="1190" y="1652">1930–2010</text><text class="ro" x="1190" y="1689">mirusi Rīgā</text></a>
-<a href="#dzidra"><rect class="bx pub dir" x="3593" y="1530" width="420" height="178" rx="22"/><text class="ro" x="3803" y="1567">vecmāmiņa</text><text class="nm" x="3803" y="1610">Dzidra, dzim. Ramane</text><text class="yr" x="3803" y="1652">1925–2009</text><text class="ro" x="3803" y="1689">Jaunciema kapsēta</text></a>
-<a href="#tali"><rect class="bx pub dir" x="4068" y="1530" width="420" height="178" rx="22"/><text class="ro" x="4278" y="1567">vectēvs</text><text class="nm" x="4278" y="1610">Tālivaldis Kaņepājs</text><text class="yr" x="4278" y="1652">1912–2004</text><text class="ro" x="4278" y="1689">Perma – Rīga</text></a>
-<a href="#jan1909"><rect class="bx pub" x="4662" y="1530" width="420" height="178" rx="22"/><text class="nm" x="4872" y="1592">Jānis Kaņepājs</text><text class="yr" x="4872" y="1634">1909–194?</text><text class="ro" x="4872" y="1671">miris padomju gūstā</text></a>
-<a href="#andr1918"><rect class="bx pub" x="5256" y="1530" width="420" height="178" rx="22"/><text class="nm" x="5466" y="1592">Andrejs Kaņepājs</text><text class="yr" x="5466" y="1634">dz. 1918</text><text class="ro" x="5466" y="1671">pazudis vai miris karā</text></a>
-<a href="#dainaB"><rect class="bx pub" x="5849" y="1530" width="420" height="178" rx="22"/><text class="ro" x="6059" y="1567">Tālivalža māsa</text><text class="nm" x="6059" y="1610">Daina, dzim. Kaņepāja</text><text class="yr" x="6059" y="1652">1914–1990</text><text class="ro" x="6059" y="1689">dzim. Permā</text></a>
-<g><rect class="bx fam" x="6324" y="1530" width="420" height="178" rx="22"/><text class="nm" x="6534" y="1610">Roberts Bluķis</text><text class="yr" x="6534" y="1652">1913–1998</text></g>
-<g><rect class="bx liv dir" x="3356" y="1830" width="420" height="178" rx="22"/><text class="ro" x="3566" y="1885">mamma</text><text class="nm" x="3566" y="1928">Daina Kaņepāja</text><text class="yr" x="3566" y="1970">dzim. Kairiša</text></g>
-<g><rect class="bx liv dir" x="3830" y="1830" width="420" height="178" rx="22"/><text class="ro" x="4040" y="1905">tētis</text><text class="nm" x="4040" y="1948">Ojārs Kaņepājs</text></g>
-<g><rect class="bx liv" x="4424" y="1830" width="420" height="178" rx="22"/><text class="nm" x="4634" y="1930">Gunārs Kaņepājs</text></g>
-<g><rect class="bx fam" x="5374" y="1830" width="420" height="178" rx="22"/><text class="nm" x="5584" y="1892">Erol Onat</text><text class="yr" x="5584" y="1934">1936–2004</text><text class="ro" x="5584" y="1971">no Stambulas</text></g>
-<g><rect class="bx liv" x="5849" y="1830" width="420" height="178" rx="22"/><text class="ro" x="6059" y="1885">Ojāra māsīca</text><text class="nm" x="6059" y="1928">Astrīda Ruta Onat</text><text class="yr" x="6059" y="1970">dzim. Bluķe</text></g>
-<g><rect class="bx liv" x="6443" y="1830" width="420" height="178" rx="22"/><text class="nm" x="6653" y="1930">Ivars Romāns Bluķis</text></g>
-<g><rect class="bx liv" x="6918" y="1830" width="420" height="178" rx="22"/><text class="ro" x="7128" y="1885">Ivara sieva</text><text class="nm" x="7128" y="1928">Marion Morrissey</text><text class="yr" x="7128" y="1970">ASV</text></g>
-<g><rect class="bx liv" x="6443" y="2130" width="420" height="178" rx="22"/><text class="nm" x="6653" y="2210">Gordon</text><text class="yr" x="6653" y="2252">ASV</text></g>
-<g><rect class="bx liv" x="6918" y="2130" width="420" height="178" rx="22"/><text class="nm" x="7128" y="2210">Audrey</text><text class="yr" x="7128" y="2252">ASV</text></g>
-<g><rect class="bx liv" x="3356" y="2130" width="420" height="178" rx="22"/><text class="ro" x="3566" y="2205">māsa</text><text class="nm" x="3566" y="2248">Ildze</text></g>
-<g><rect class="bx hero" x="3830" y="2130" width="420" height="178" rx="22"/><text class="nm" x="4040" y="2230">Artūrs Kaņepājs</text></g>
-<g><rect class="bx liv" x="5612" y="2130" width="420" height="178" rx="22"/><text class="nm" x="5822" y="2230">Selçuk Mark Onat</text></g>
+<a href="#dzidra"><rect class="bx pub dir" x="5018" y="1530" width="420" height="178" rx="22"/><text class="ro" x="5228" y="1567">vecmāmiņa</text><text class="nm" x="5228" y="1610">Dzidra, dzim. Ramane</text><text class="yr" x="5228" y="1652">1925–2009</text><text class="ro" x="5228" y="1689">Jaunciema kapsēta</text></a>
+<a href="#tali"><rect class="bx pub dir" x="5493" y="1530" width="420" height="178" rx="22"/><text class="ro" x="5703" y="1567">vectēvs</text><text class="nm" x="5703" y="1610">Tālivaldis Kaņepājs</text><text class="yr" x="5703" y="1652">1912–2004</text><text class="ro" x="5703" y="1689">Perma – Rīga</text></a>
+<a href="#jan1909"><rect class="bx pub" x="6087" y="1530" width="420" height="178" rx="22"/><text class="nm" x="6297" y="1592">Jānis Kaņepājs</text><text class="yr" x="6297" y="1634">1909–194?</text><text class="ro" x="6297" y="1671">miris padomju gūstā</text></a>
+<a href="#andr1918"><rect class="bx pub" x="6680" y="1530" width="420" height="178" rx="22"/><text class="nm" x="6890" y="1592">Andrejs Kaņepājs</text><text class="yr" x="6890" y="1634">dz. 1918</text><text class="ro" x="6890" y="1671">pazudis vai miris karā</text></a>
+<a href="#dainaB"><rect class="bx pub" x="7274" y="1530" width="420" height="178" rx="22"/><text class="ro" x="7484" y="1567">Tālivalža māsa</text><text class="nm" x="7484" y="1610">Daina, dzim. Kaņepāja</text><text class="yr" x="7484" y="1652">1914–1990</text><text class="ro" x="7484" y="1689">dzim. Permā</text></a>
+<g><rect class="bx fam" x="7749" y="1530" width="420" height="178" rx="22"/><text class="nm" x="7959" y="1610">Roberts Bluķis</text><text class="yr" x="7959" y="1652">1913–1998</text></g>
+<g><rect class="bx liv dir" x="4780" y="1830" width="420" height="178" rx="22"/><text class="ro" x="4990" y="1885">mamma</text><text class="nm" x="4990" y="1928">Daina Kaņepāja</text><text class="yr" x="4990" y="1970">dzim. Kairiša</text></g>
+<g><rect class="bx liv dir" x="5256" y="1830" width="420" height="178" rx="22"/><text class="ro" x="5466" y="1905">tētis</text><text class="nm" x="5466" y="1948">Ojārs Kaņepājs</text></g>
+<g><rect class="bx liv" x="5849" y="1830" width="420" height="178" rx="22"/><text class="nm" x="6059" y="1930">Gunārs Kaņepājs</text></g>
+<g><rect class="bx fam" x="6799" y="1830" width="420" height="178" rx="22"/><text class="nm" x="7009" y="1892">Erol Onat</text><text class="yr" x="7009" y="1934">1936–2004</text><text class="ro" x="7009" y="1971">no Stambulas</text></g>
+<g><rect class="bx liv" x="7274" y="1830" width="420" height="178" rx="22"/><text class="ro" x="7484" y="1885">Ojāra māsīca</text><text class="nm" x="7484" y="1928">Astrīda Ruta Onat</text><text class="yr" x="7484" y="1970">dzim. Bluķe</text></g>
+<g><rect class="bx liv" x="7868" y="1830" width="420" height="178" rx="22"/><text class="nm" x="8078" y="1930">Ivars Romāns Bluķis</text></g>
+<g><rect class="bx liv" x="8343" y="1830" width="420" height="178" rx="22"/><text class="ro" x="8553" y="1885">Ivara sieva</text><text class="nm" x="8553" y="1928">Marion Morrissey</text><text class="yr" x="8553" y="1970">ASV</text></g>
+<g><rect class="bx liv" x="7868" y="2130" width="420" height="178" rx="22"/><text class="nm" x="8078" y="2210">Gordon</text><text class="yr" x="8078" y="2252">ASV</text></g>
+<g><rect class="bx liv" x="8343" y="2130" width="420" height="178" rx="22"/><text class="nm" x="8553" y="2210">Audrey</text><text class="yr" x="8553" y="2252">ASV</text></g>
+<g><rect class="bx liv" x="4780" y="2130" width="420" height="178" rx="22"/><text class="ro" x="4990" y="2205">māsa</text><text class="nm" x="4990" y="2248">Ildze</text></g>
+<g><rect class="bx hero" x="5256" y="2130" width="420" height="178" rx="22"/><text class="nm" x="5466" y="2230">Artūrs Kaņepājs</text></g>
+<g><rect class="bx liv" x="7037" y="2130" width="420" height="178" rx="22"/><text class="nm" x="7247" y="2230">Selçuk Mark Onat</text></g>
 </svg></div>
 <script>
 const t = document.querySelector('.tree');
-t.scrollLeft = t.scrollWidth * 0.548 - t.clientWidth / 2;
+t.scrollLeft = t.scrollWidth * 0.621 - t.clientWidth / 2;
 </script>
 <ul class="key">
 <li><i class="g"></i>atrasts arī publiskā avotā</li>
@@ -168,17 +175,20 @@ t.scrollLeft = t.scrollWidth * 0.548 - t.clientWidth / 2;
 <article id="neimane"><h3>Mirdza Kairiša, dzim. Neimane, 1930–2010</h3><p>Vecmāmiņa, Jāņa Kairiša sieva. Mirusi Rīgā. Vecāki: Vilis Neimanis un Alma Neimane (miršanas reģistrs).</p></article>
 <article id="lidija"><h3>Lidija</h3><p>Vecvecmāmiņas Almas Neimanes māsa. Uzaudzināja Mirdzu (Artūra ziņa). Uzvārds un gadi nav zināmi.</p></article>
 <article id="dzidra"><h3>Dzidra Kaņepāja, dzim. Ramane, 1925–2009</h3><p>Vecmāmiņa. Dzimusi 03.10.1925., mirusi 13.03.2009. Rīgā. Vecāki: Kārlis Ramans un Emma Ramane (miršanas reģistrs). Apbedīta 2009. gadā <a href="https://www.cemety.lv/public/deceaseds/1554729?type=unrecognized_deceased">Jaunciema kapsētā</a>.</p></article>
-<article id="jan1881"><h3>Jānis Kaņepājs, 1881–1966</h3><p>Vecvectēvs, no Balceriem Saukas pagastā. Dzimis 05.11.1881. (pēc vecā kalendāra 24.10.), Balceru Andreja un Annas dēls: <a href="https://raduraksti.arhivi.lv/objects/1:4:11:2055:2493:24735">Saukas draudzes 1881. gada grāmata</a>, Nr. 163. Tas pats datums ir pasu sarakstā (<a href="http://pases.arhivi.lv/index.php?temavb=lv">pasu saraksts 1918–1940</a>). Apbedīts <a href="https://www.cemety.lv/public/deceaseds/821409?type=deceased">Rīgas I Meža kapos</a> 29.04.1966.; kapsētas datubāzē miršanas gads kļūdaini ir 1968.</p></article>
-<article id="zelma"><h3>Zelma Kaņepāja, dzim. Bērziņa, 1881–1919</h3><p>Vecvecmāmiņa, zobārste no Jelgavas. Mirusi Sibīrijā, apglabāta Tomskā.</p></article>
+<article id="jan1881"><h3>Jānis Kaņepājs, 1881–1966</h3><p>Vecvectēvs, no Balceriem Saukas pagastā. Dzimis 05.11.1881. (pēc vecā kalendāra 24.10.), Balceru Andreja un Annas dēls: <a href="https://raduraksti.arhivi.lv/objects/1:4:11:2055:2493:24735">Saukas draudzes 1881. gada grāmata</a>, Nr. 163. Tas pats datums ir pasu sarakstā (<a href="http://pases.arhivi.lv/index.php?temavb=lv">pasu saraksts 1918–1940</a>). 1902. gada jūnijā avīzē starp Rīgas pilsētas reālskolas papildu klases beidzējiem minēts Jānis Kaņepājs no Saukas (<a href="https://periodika.lv/viewerOpener?id=11980514&amp;isArticle=true">“Mājas Viesis”, 12.06.1902.</a>). Ticams, ka tas ir viņš, bet Saukā bija arī citi Jāņi Kaņepāji. Apbedīts <a href="https://www.cemety.lv/public/deceaseds/821409?type=deceased">Rīgas I Meža kapos</a> 29.04.1966.; kapsētas datubāzē miršanas gads kļūdaini ir 1968.</p></article>
+<article id="zelma"><h3>Zelma Kaņepāja, dzim. Bērziņa, 1881–1919</h3><p>Vecvecmāmiņa, zobārste no Jelgavas. Mirusi Sibīrijā, apglabāta Tomskā. Miršanas reģistrā (tas nav publisks) viņa norādīta kā Tālivalža māte. Pārējās ziņas ir tikai no dzimtas saraksta.</p></article>
 <article id="nad"><h3>Nadežda Kaņepāja, dzim. Sazanova, 1887–1981</h3><p>Jāņa otrā sieva (<a href="http://pases.arhivi.lv/index.php?temavb=lv">pasu saraksts 1918–1940</a>). Apbedīta <a href="https://www.cemety.lv/public/deceaseds/821408?type=deceased">tajā pašā vietā</a>.</p></article>
 <article id="jan1909"><h3>Jānis Kaņepājs, 1909–194?</h3><p>Tālivalža brālis, miris padomju gūstā. LU datubāzē ir Ķīmijas fakultātes students Jānis Kaņepājs, dz. 28.10.1909.; ticami tas pats cilvēks (<a href="https://www.archiv.org.lv/studenti/index.php?id=2">LU studentu datubāze</a>).</p></article>
 <article id="andr1918"><h3>Andrejs Kaņepājs, dz. 1918</h3><p>Tālivalža brālis, dzimis Krievijā (<a href="http://pases.arhivi.lv/index.php?temavb=lv">pasu saraksts 1918–1940</a>). Kara laikā pazudis vai miris.</p></article>
 <article id="dainaB"><h3>Daina Bluķe, dzim. Kaņepāja, 1914–1990</h3><p>Tālivalža māsa, dzimusi Krievijā (<a href="http://pases.arhivi.lv/index.php?temavb=lv">pasu saraksts 1918–1940</a>).</p></article>
 <article id="andrejs"><h3>Andrejs Kaņepājs, dz. 1852</h3><p>Vecvecvectēvs. Dzimis 10.12.1852. (pēc vecā kalendāra 28.11.), Balceru Jāņa un Līzes dēls: <a href="https://raduraksti.arhivi.lv/objects/1:4:11:2055:2493:24722">Saukas draudzes 1851.–1856. gada grāmata</a>, 1852. gada Nr. 222. Ar pirmo sievu Annu, dzim. Bucleri, salaulāts 19.12.1880. (pēc vecā kalendāra 07.12.): <a href="https://raduraksti.arhivi.lv/objects/1:4:11:2055:2493:24734">Saukas draudzes 1880. gada grāmata</a>, laulību Nr. 47. Miršanas gads nav zināms.</p></article>
-<article id="annaO"><h3>Anna Kaņepāja, dzim. Ormane, 1864–1971</h3><p>Andreja otrā sieva. 1969. gada janvārī Sogertijā, ASV, nosvinēja 105. dzimšanas dienu (<a href="https://periodika.lv/viewerOpener?id=61614193&amp;isArticle=true">“Laiks”, 08.02.1969.</a>). Mirusi 03.03.1971. Sogertijā (<a href="https://periodika.lv/viewerOpener?id=51953878&amp;isArticle=true">“Laiks”, 13.03.1971.</a>).</p></article>
-<article id="krisj"><h3>Krišjānis Kaņepājs, 1911–2003</h3><p>Jāņa pusbrālis. Ar sievu Elvīru pie Sogertijas, ASV, nopirka meža gabalu un uzcēla māju, ko nosauca par “Straumēniem” (<a href="https://periodika.lv/viewerOpener?id=22187975&amp;isArticle=true">“Latvija Amerikā”, 17.03.1990.</a>). Vēlāk atgriezās Latvijā un dzīvoja Lonē, Saukas pagastā (<a href="https://periodika.lv/viewerOpener?id=56642065&amp;isArticle=true">“Brīvā Latvija”, 10.06.2000.</a>).</p></article>
-<article id="elvira"><h3>Elvīra Kaņepāja, dzim. Šampāne, 1918–1990</h3><p>Krišjāņa sieva. Dzimusi 16.05.1918. Pleskavā, mirusi 05.02.1990. Olbani, ASV (<a href="https://periodika.lv/viewerOpener?id=22187975&amp;isArticle=true">“Latvija Amerikā”, 17.03.1990.</a>).</p></article>
+<article id="annaO"><h3>Anna Kaņepāja, dzim. Ormane, 1864–1971</h3><p>Andreja otrā sieva. Dzimusi 20.01.1864. Saukas pagastā. Mūža lielo daļu nodzīvoja Saukas-Elkšņu draudzes “Balceros” kā čakla saimniece, kopjot lielu lauku sētu. Mūža vakarā dzīvoja dēla Krišjāņa ģimenē “Straumēnos”. 1969. gada janvārī Sogertijā, ASV, nosvinēja 105. dzimšanas dienu (<a href="https://periodika.lv/viewerOpener?id=61614193&amp;isArticle=true">“Laiks”, 08.02.1969.</a>). Atverot šo saiti, var apskatīt fotogrāfiju, kurā viņa redzama 105 gadu vecumā. Mirusi 03.03.1971. Sogertijā (<a href="https://periodika.lv/viewerOpener?id=51953878&amp;isArticle=true">“Laiks”, 13.03.1971.</a>).</p></article>
+<article id="krisj"><h3>Krišjānis Hugo Kaņepājs, 1911/12–2003</h3><p>Jāņa pusbrālis. Pēc dzimtas saraksta dzimis 01.10.1911., bet 2001. gada rakstā minēts, ka dzimis 1912. gadā Saukā. Viņš ierunāja savu dzīvesstāstu Nacionālās mutvārdu vēstures arhīvam (NMV-1060). Par bēgļu gaitām uz Krieviju Pirmajā pasaules karā un ceļu atpakaļ viņš stāsta: “Turp bijām aizbraukuši pa nepilnām 24 stundām un atpakaļ 6 nedēļas. Es tāds puika, septiņi gadi jau.” Par 1944. gadu: “Mēs 8. augustā atstājām mājas” (<a href="https://periodika.lv/viewerOpener?id=85232782&amp;isArticle=true">M. Zirnīte, “Latvijas Zinātņu Akadēmijas Vēstis”, 2001</a>). Ar sievu Elvīru pie Sogertijas, ASV, nopirka meža gabalu un uzcēla māju, ko nosauca par “Straumēniem” (<a href="https://periodika.lv/viewerOpener?id=22187975&amp;isArticle=true">“Latvija Amerikā”, 17.03.1990.</a>). Vēlāk atgriezās Latvijā un dzīvoja Lonē, Saukas pagastā (<a href="https://periodika.lv/viewerOpener?id=56642065&amp;isArticle=true">“Brīvā Latvija”, 10.06.2000.</a>). Par saviem līdzekļiem uzcēla tiltu pār Dienvidsusējas upi (<a href="https://periodika.lv/viewerOpener?id=4478874&amp;isArticle=true">“Latvija Amerikā”, 26.10.2002.</a>). 2003. gada janvārī minēts kā “Balceru” īpašnieks Saukas un Rites pagastā (<a href="https://periodika.lv/viewerOpener?id=32001308&amp;isArticle=true">“Latvijas Vēstnesis”, 15.01.2003.</a>). Miršanas gads (2003) minēts tikai dzimtas sarakstā.</p></article>
+<article id="elvira"><h3>Elvīra Kaņepāja, dzim. Šampāne, 1918–1990</h3><p>Krišjāņa sieva. Dzimusi 16.05.1918. Pleskavā, mirusi 05.02.1990. Olbani, ASV. Viņa rūpējās par saviem lielajiem puķu dārziem. Jau no pirmajiem gadiem uz Brāļu kapiem Katskiļos veda ziedu vezumus. Nekrologā rakstīts: “Vismaz kādus pussimts kapus, kam puķu trūka, Elvīra aprūpēja.” Viņu mājās “Straumēnos” bija ierīkota arī siltumnīca ziediem (<a href="https://periodika.lv/viewerOpener?id=22187975&amp;isArticle=true">“Latvija Amerikā”, 17.03.1990.</a>).</p></article>
 <article id="marija"><h3>Marija Bagātais, dzim. Kaņepāja, 1899–1985</h3><p>Krišjāņa māsa, Kārļa Bagātā sieva (<a href="https://periodika.lv/viewerOpener?id=51953878&amp;isArticle=true">mātes sēru ziņa, “Laiks”, 13.03.1971.</a>). Dzimusi 26.12.1899., mirusi 19.08.1985. Sogertijā, ASV (<a href="http://www.thrall.org/obitdb/search.pl?query=Kanepajs">ASV nekrologu rādītājs</a>).</p></article>
+<article id="antonija"><h3>Antonija Kaņepāja, dz. 1897</h3><p>Andreja un viņa otrās sievas Annas meita, Jāņa pusmāsa (dzimtas saraksts). <a href="http://pases.arhivi.lv/index.php?temavb=lv">Pasu sarakstā</a> ir Antonija, Andreja meita, dzimusi 08.06.1897. Saukas pagastā; ticams, ka tā ir viņa. 1931. gada jūnijā Rīgā reģistrēta laulība: Antonija Kaņepāja no Saukas un Augusts Ozoliņš (<a href="https://periodika.lv/viewerOpener?id=82757978&amp;isArticle=true">“Brīvā Zeme”, 25.06.1931.</a>). Ticams, ka arī tā ir viņa. Miršanas gads nav zināms.</p></article>
+<article id="nikolajs"><h3>Nikolajs Kaņepājs, 1894–1924</h3><p>Andreja un viņa otrās sievas Annas (dzim. Ormanes) dēls, Jāņa pusbrālis. Ziņas ir tikai no dzimtas saraksta.</p></article>
+<article id="anna1884"><h3>Anna, dzim. Kaņepāja, dz. 1884</h3><p>Andreja un viņa pirmās sievas Annas (dzim. Bucleres) meita no “Balceriem”, Jāņa (1881–1966) māsa. Vīra uzvārds un miršanas gads nav zināmi. Ziņas ir tikai no dzimtas saraksta.</p></article>
 </div>
 <footer>Sastādīts 2026. gada 27. decembrī ar Claude palīdzību. Baznīcas grāmatās pārbaudītas Andreja (1852) un Jāņa (1881) kristības un Andreja un Annas laulība (1880). Kur avots nav norādīts, ziņas ir tikai no ģimenes.</footer>
 </main></body></html>
