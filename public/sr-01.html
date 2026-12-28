@@ -42,7 +42,7 @@ p { margin: 0 0 12px; color: var(--text-secondary); font-size: 14px; }
 </style></head>
 <body><main>
 <h1>Marine recreational fishing by visitors (SR-01)</h1>
-<p>Calculation trace checked 5 December 2026 against the workbook. Results are annual fish and marine invertebrates (crustaceans, cephalopods, echinoderms, jellyfish) killed by visiting recreational fishers and harvesters, shown as low / central / high. Molluscs are a separate line in no total. Every central is the geometric midpoint of the low and high results.</p>
+<p>Calculation trace checked 28 December 2026 against the workbook. Results are annual fish and marine invertebrates (crustaceans, cephalopods, echinoderms, jellyfish) killed by visiting recreational fishers and harvesters, shown as low / central / high. Molluscs are a separate line in no total. Every central is the geometric midpoint of the low and high results.</p>
 <div class="w">
 <div class="h">1. United States (columns I:K)</div>
 <div class="g3"><div class="col"><div class="lab">Fish caught and the share that die</div>
@@ -120,7 +120,7 @@ p { margin: 0 0 12px; color: var(--text-secondary); font-size: 14px; }
 <div class="col"><div class="lab">World</div>
 <div class="b"><b>Molluscs per tonne of catch</b>151.25 / 244.12 / 394.04 = 1,000 × 0.75% ÷ 0.0495 to 0.019 kg per mollusc.<span class="c">O41 = 1000*O32/Q38 · Dataset rows 1335, 1345–1346</span></div>
 <div class="b res"><b>Molluscs taken by visitors</b>8,167,306 / 58,954,863 / 425,559,638<span class="c">O50 = O23*O33*O41*O25 · P50 = SQRT(O50*Q50)</span></div></div></div>
-<div class="a">The EU and Latvia have no mollusc line. The Rollup carries these on a separate row (Rollup!G63:U63) outside every total.</div>
+<div class="a">The EU and Latvia have no mollusc line. The Rollup carries these on a separate row (Rollup!G64:U64) outside every total.</div>
 <div class="h">6. Species groups and checks</div>
 <div class="b asm"><b>Species split</b>Each jurisdiction uses fixed shares, typed in the Dataset from the group centrals: North Carolina fish 94.92%, crustaceans 5.08%; US fish 90.49%, crustaceans 9.51%; World fish 90.92%, crustaceans 6.83%, cephalopods 1.71%, other invertebrates 0.55%; the EU and Latvia 100% fish. The same shares multiply the low and the high, so group lows and highs are not the group lines above.<span class="c">rows 58–61 = row 46 × share (T58:X61) · Dataset rows 1372–1381</span></div>
 <div class="g2"><div class="col"><div class="lab">World by species group</div>
